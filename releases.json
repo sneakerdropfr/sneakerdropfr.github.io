@@ -85,7 +85,8 @@
         "url": "https://geturbrick.com/products/nike-air-force-1-mid-lil-yachty-concrete-boys-scarlet-deep-royal-blue?variant=56128888176977&utm_source=whentocop&utm_medium=geturbrick-IW9834-600-wtc-tech",
         "price": "455€"
       }
-    ]
+    ],
+    "silhouette": "Air Force 1"
   },
   {
     "id": "new-balance-991v1-made-in-uk-black-silver-m991lk1",
@@ -163,7 +164,9 @@
         "url": "https://geturbrick.com/products/new-balance-992-miusa-sport-green-arctic-grey?variant=56226454045009&utm_source=whentocop&utm_medium=geturbrick-U992GP-wtc-tech",
         "price": "475€"
       }
-    ]
+    ],
+    "silhouette": "New Balance 992",
+    "colorway": "Green/Grey"
   },
   {
     "id": "tekken-nike-air-max-1-low-poly-french-blue-iw1290-001",
@@ -288,7 +291,9 @@
         "url": "https://geturbrick.com/products/nike-air-max-95-sb-varsity-maize?variant=56030666654033&utm_source=whentocop&utm_medium=geturbrick-HF7545-003-wtc-tech",
         "price": "200€"
       }
-    ]
+    ],
+    "silhouette": "Air Max 95",
+    "colorway": "Black/Varsity Maize"
   },
   {
     "id": "air-jordan-4-retro-wmns-pink-thunder-hv0823-001",
@@ -354,7 +359,9 @@
         "url": "https://geturbrick.com/products/jordan-4-retro-rust-pink-thunder-womens?variant=55366420070737&utm_source=whentocop&utm_medium=geturbrick-HV0823-001-wtc-tech",
         "price": "265€"
       }
-    ]
+    ],
+    "silhouette": "Air Jordan 4",
+    "colorway": "Pink"
   },
   {
     "id": "corteiz-nike-shox-r419-black-iq9951-002",
@@ -375,7 +382,8 @@
         "url": "https://geturbrick.com/products/nike-shox-r419-corteiz-black?variant=55584731365713&utm_source=whentocop&utm_medium=geturbrick-IQ9951-002-wtc-tech",
         "price": "270€"
       }
-    ]
+    ],
+    "colorway": "BLACK"
   },
   {
     "id": "cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
