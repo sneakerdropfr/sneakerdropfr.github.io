@@ -228,19 +228,6 @@
     "updated_at": "2026-09-26"
   },
   {
-    "slug": "nike-air-force-1-low-wmns-white-bow",
-    "sku": "DV4244-111",
-    "title": "Nike Air Force 1 Low WMNS WHITE BOW",
-    "brand": "Nike",
-    "date": "2026-12-31",
-    "date_display": "TBD",
-    "price": null,
-    "image_url": "/images/restocks/DV4244-111.webp",
-    "retailers": [],
-    "wtc_url": "https://www.whentocop.fr/drops/nike-air-force-1-low-wmns-white-bow",
-    "updated_at": "2026-09-26"
-  },
-  {
     "slug": "nike-dunk-low-bling",
     "sku": "",
     "title": "Nike Dunk Low BLING",
@@ -257,7 +244,7 @@
       }
     ],
     "wtc_url": "https://www.whentocop.fr/drops/nike-dunk-low-bling",
-    "updated_at": "2026-09-26"
+    "updated_at": "2026-12-19"
   },
   {
     "slug": "union-air-jordan-1-low-og-union",
@@ -276,6 +263,19 @@
       }
     ],
     "wtc_url": "https://www.whentocop.fr/drops/union-air-jordan-1-low-og-union",
-    "updated_at": "2026-09-26"
+    "updated_at": "2026-12-19"
+  },
+  {
+    "slug": "nike-air-force-1-low-wmns-white-bow",
+    "sku": "DV4244-111",
+    "title": "Nike Air Force 1 Low WMNS WHITE BOW",
+    "brand": "Nike",
+    "date": "2027-12-31",
+    "date_display": "2027-12-31",
+    "price": null,
+    "image_url": "/images/restocks/DV4244-111.webp",
+    "retailers": [],
+    "wtc_url": "https://www.whentocop.fr/drops/nike-air-force-1-low-wmns-white-bow",
+    "updated_at": "2026-12-19"
   }
 ]
