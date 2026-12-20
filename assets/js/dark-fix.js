@@ -71,7 +71,7 @@
         var r = el.getBoundingClientRect();
         if (r.width * r.height > ri.width * ri.height * 2.6 + 4000) break;
         var c = rgb(getComputedStyle(el).backgroundColor);
-        if (c && (c.length < 4 || c[3] > .5)) { best = el; if (lum(c) > .6) { best = null; break; } }
+        if (c && (c.length < 4 || c[3] > .5)) { best = lum(c) > .6 ? null : el; break; } // premier fond opaque = cadre de la photo, on ne remonte pas jusqu'à la carte
       }
       if (!best) best = im.parentElement;
       if (best && !best.hasAttribute('data-sdf-ph')) {
