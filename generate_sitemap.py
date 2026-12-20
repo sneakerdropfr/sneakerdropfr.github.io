@@ -50,10 +50,17 @@ for fpath in sorted(glob.glob("blog/*.html")):
         "priority": "0.6"
     })
 
-# Pages sorties/ individuelles
+# Pages sorties/ individuelles (fiches en noindex : retirées du sitemap, voir scripts/fiches_noindex.json)
+import json
+try:
+    NOINDEX = set(json.load(open("scripts/fiches_noindex.json", encoding="utf-8")))
+except Exception:
+    NOINDEX = set()
 for fpath in sorted(glob.glob("sorties/*.html")):
     fname = os.path.basename(fpath)
     slug = fname.replace(".html", "")
+    if slug in NOINDEX:
+        continue
     urls.append({
         "loc": f"{BASE_URL}/sorties/{slug}.html",
         "lastmod": TODAY,
