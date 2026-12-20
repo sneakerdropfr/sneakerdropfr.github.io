@@ -691,9 +691,73 @@ def main():
     apply_noindex()
     strip_resell_html()
     try:
+        light_cards()
+    except Exception as e:
+        print("  cartes claires : erreur", e)
+    try:
+        inject_hide_script()
+    except Exception as e:
+        print("  sorties masquées : erreur", e)
+    try:
         uniformize_layout()
     except Exception as e:
         print("  charte commune : erreur", e)
+
+
+# ─── Fiches : cartes « Paires similaires » claires (var(--bg)), mode nuit conservé ───
+CARD_CSS = ('<style id="sdf-cards">'
+            '.related-card{background:var(--bg);border:1px solid var(--border)}'
+            '.related-card:hover{border-color:var(--text)}'
+            '.related-card__brand{color:var(--muted)}'
+            '.related-card__title{color:var(--text)}'
+            'html[data-theme="dark"] .related-card{background:#1A1A1A;border-color:#2C2C2C}'
+            'html[data-theme="dark"] .related-card__title{color:#F0F0F0}'
+            'html[data-theme="dark"] .related-card__brand{color:rgba(255,255,255,.45)}'
+            '</style>')
+
+def light_cards():
+    d = os.path.join(ROOT, "sorties")
+    n = 0
+    if not os.path.isdir(d):
+        return
+    for fn in os.listdir(d):
+        if not fn.endswith(".html"):
+            continue
+        p = os.path.join(d, fn)
+        h = open(p, encoding="utf-8").read()
+        if "related-card" not in h or 'id="sdf-cards"' in h or "</head>" not in h:
+            continue
+        open(p, "w", encoding="utf-8").write(h.replace("</head>", CARD_CSS + "</head>", 1))
+        n += 1
+    print(f"  cartes claires : {n} fiche(s)")
+
+
+# ─── Sorties masquées à l'affichage (assets/js/sdf-hide.js), releases.json intact ───
+def inject_hide_script():
+    tag = '<script src="/assets/js/sdf-hide.js"></script>'
+    n = 0
+    for dp, dns, fns in os.walk(ROOT):
+        rel = os.path.relpath(dp, ROOT)
+        if rel.split(os.sep)[0] in ("sorties", ".git", "images", "node_modules", "tests"):
+            continue
+        for fn in fns:
+            if not fn.endswith(".html"):
+                continue
+            p = os.path.join(dp, fn)
+            if os.path.relpath(p, ROOT) == "index.html":
+                continue  # index.html : balise posée à la main, jamais réécrit ici
+            h = open(p, encoding="utf-8").read()
+            if "sdf-hide.js" in h or not re.search(r"releases(_past)?\.json|weekly_data\.json|releases-main\.js", h):
+                continue
+            if "</title>" in h:
+                h = h.replace("</title>", "</title>\n  " + tag, 1)
+            elif "<head>" in h:
+                h = h.replace("<head>", "<head>\n  " + tag, 1)
+            else:
+                continue
+            open(p, "w", encoding="utf-8").write(h)
+            n += 1
+    print(f"  sorties masquées : script ajouté sur {n} page(s)")
 
 
 # ─── Charte commune : même en-tête, même pied de page et même police que les fiches ───
