@@ -741,11 +741,13 @@ def apply_noindex():
 
 
 _RESELL_SEC = re.compile(r'<div class="retailers-section"><h3 class="retailers-section__title">[^<]*Resell</h3><div class="retailers-list">.*?</div></div>', re.S)
+_RESELL_CMP = re.compile(r'<div class="price-comparator">(?:(?!price-comparator__source).)*?<span class="price-comparator__saving"[^>]*>[^<]*</span><span class="price-comparator__source">[^<]*</span></div>', re.S)
+_BANNED_BUY = re.compile(r'\s*<a class="article__buy" href="https?://[^"]*(?:goat\.com|stockx\.com|klekt|laced\.|flightclub|stadiumgoods|restocks\.net|geturbrick|alias\.)[^"]*"[^>]*>.*?</a>', re.S | re.I)
 _BANNED_A = re.compile(r'<a class="retailer"[^>]*>(?:(?!</a>).)*?retailer__name">(?:StockX|GOAT|Limited Resell|Klekt|Restocks|Laced|Stadium Goods|Flight Club|Alias|Bump|Geturbrick)<(?:(?!</a>).)*</a>', re.S | re.I)
 
 
 def strip_resell_html():
-    """Au déploiement : retire des fiches toute section « Resell » et tout lien vers un revendeur banni."""
+    """Au déploiement : retire des fiches toute section « Resell », tout comparateur de prix de revente et tout lien vers un revendeur banni."""
     n = 0
     d = os.path.join(ROOT, "sorties")
     for fn in os.listdir(d):
@@ -753,7 +755,7 @@ def strip_resell_html():
             continue
         p = os.path.join(d, fn)
         s = open(p, encoding="utf-8").read()
-        s2 = _BANNED_A.sub("", _RESELL_SEC.sub("", s))
+        s2 = _BANNED_BUY.sub("", _BANNED_A.sub("", _RESELL_SEC.sub("", _RESELL_CMP.sub("", s))))
         s2 = re.sub(r'\s*<section class="article__retailers"><h2>Où <span>acheter</span></h2>\s*</section>', "", s2)
         if s2 != s:
             open(p, "w", encoding="utf-8").write(s2); n += 1
