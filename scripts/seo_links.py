@@ -687,6 +687,34 @@ def main():
     add_nav_links()
     fix_product_offers()
     add_affiliate_sort()
+    deals_meta()
+
+
+DEALS_TITLE = "Soldes BSTN, Snipes et Solebox : sneakers en promo | SneakerDropFR"
+DEALS_DESC = ("Soldes BSTN, Snipes et Solebox : les sneakers en promo chez nos magasins partenaires, "
+              "mises à jour chaque jour, avec les prix et les liens directs vers les boutiques officielles.")
+
+
+def deals_meta():
+    """deals.html est régénéré chaque jour hors du dépôt : titre, description et canonical réappliqués au déploiement."""
+    p = os.path.join(ROOT, "deals.html")
+    if not os.path.exists(p):
+        return
+    s = open(p, encoding="utf-8").read()
+    o = s
+    s = re.sub(r"<title>.*?</title>", lambda m: "<title>" + DEALS_TITLE + "</title>", s, count=1, flags=re.S)
+    tags = ('<meta name="description" content="' + DEALS_DESC + '">\n'
+            '<link rel="canonical" href="https://sneakerdropfr.fr/deals.html">\n'
+            '<meta property="og:title" content="' + DEALS_TITLE + '">\n'
+            '<meta property="og:description" content="' + DEALS_DESC + '">\n'
+            '<meta property="og:url" content="https://sneakerdropfr.fr/deals.html">')
+    s = re.sub(r'<meta name="description"[^>]*>\s*', "", s)
+    s = re.sub(r'<link rel="canonical"[^>]*>\s*', "", s)
+    s = re.sub(r'<meta property="og:(?:title|description|url)"[^>]*>\s*', "", s)
+    s = s.replace("</title>", "</title>\n" + tags, 1)
+    if s != o:
+        open(p, "w", encoding="utf-8").write(s)
+        print("  deals.html : titre et description SEO appliqués")
 
 
 if __name__ == "__main__":
