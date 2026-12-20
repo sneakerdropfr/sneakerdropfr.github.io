@@ -1,314 +1,201 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comment authentifier une paire de sneakers : le guide anti-fakes | SneakerDropFR</title>
-  <meta name="description" content="Guide complet pour authentifier ses sneakers et repérer les fakes. Jordan 1, Yeezy, Samba, Dunk : les points de contrôle par modèle. Applications et services recommandés.">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f5f5f5; color: #1a1a1a; line-height: 1.7; }
-    .container { max-width: 820px; margin: 0 auto; padding: 0 20px 60px; }
-    header { background: #ffffff; color: #fff; padding: 18px 0; }
-    header .inner { max-width: 820px; margin: 0 auto; padding: 0 20px; }
-    header a { color: #fff; text-decoration: none; font-size: 1.1rem; font-weight: 700; }
-    .hero { background: linear-gradient(135deg, #1a0000 0%, #3d0000 100%); color: #fff; padding: 52px 20px; text-align: center; margin-bottom: 48px; }
-    .hero .tag { display: inline-block; background: #dc3545; color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 2px; margin-bottom: 18px; }
-    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 900; line-height: 1.2; max-width: 700px; margin: 0 auto 16px; }
-    .hero .meta { font-size: 0.85rem; color: #aaa; }
-    article h2 { font-size: 1.5rem; font-weight: 800; margin: 48px 0 16px; padding-bottom: 10px; border-bottom: 3px solid #dc3545; }
-    article h3 { font-size: 1.15rem; font-weight: 700; margin: 30px 0 12px; color: #222; }
-    article p { margin-bottom: 18px; font-size: 1.02rem; }
-    article ul, article ol { margin: 0 0 20px 22px; }
-    article li { margin-bottom: 9px; font-size: 1rem; }
-    .warning-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 20px 24px; margin: 32px 0; border-radius: 0 8px 8px 0; }
-    .warning-box strong { display: block; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: #856404; margin-bottom: 8px; }
-    .danger-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 20px 24px; margin: 32px 0; border-radius: 0 8px 8px 0; }
-    .danger-box strong { display: block; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: #721c24; margin-bottom: 8px; }
-    .success-box { background: #d4edda; border-left: 4px solid #28a745; padding: 20px 24px; margin: 32px 0; border-radius: 0 8px 8px 0; }
-    .success-box strong { display: block; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: #155724; margin-bottom: 8px; }
-    .check-list { background: #fff; border-radius: 10px; padding: 24px; margin: 28px 0; box-shadow: 0 2px 10px rgba(0,0,0,.07); }
-    .check-list h4 { font-size: 1rem; font-weight: 700; color: #dc3545; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-    .check-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #f5f5f5; }
-    .check-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .check-icon { min-width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
-    .check-icon.ok { background: #28a745; color: #fff; }
-    .check-icon.warn { background: #ffc107; color: #000; }
-    .check-icon.bad { background: #dc3545; color: #fff; }
-    .check-text h5 { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; }
-    .check-text p { font-size: 0.85rem; color: #555; margin: 0; }
-    .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 28px 0; }
-    .app-card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.07); }
-    .app-card .app-name { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
-    .app-card .verdict { font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 3px; display: inline-block; margin-bottom: 10px; }
-    .app-card .verdict.top { background: #d4edda; color: #155724; }
-    .app-card .verdict.good { background: #fff3cd; color: #856404; }
-    .app-card p { font-size: 0.85rem; color: #555; margin: 0; }
-    .price-check { background: #ffffff; color: #fff; border-radius: 10px; padding: 24px; margin: 28px 0; }
-    .price-check h4 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; color: #ffc107; }
-    .price-range { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #333; font-size: 0.9rem; }
-    .price-range:last-child { border-bottom: none; }
-    .price-range .range { color: #28a745; font-weight: 700; }
-    .red { color: #dc3545; font-weight: 700; }
-    footer { background: #ffffff; color: #888; text-align: center; padding: 28px; font-size: 0.85rem; margin-top: 60px; }
-    footer a { color: #ccc; }
-    @media(max-width:600px){
-      .tip-grid{grid-template-columns:1fr}
-      .retailer-table{font-size:.8rem}
-      .retailer-table th,.retailer-table td{padding:8px 10px}
-      h1{font-size:1.6rem}
-      h2{font-size:1.2rem}
-      .hero{padding:32px 16px}
-    }
-  </style>
-  <script src="/assets/js/common.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment authentifier une paire de sneakers : le guide anti-contrefaçon — SneakerDropFR</title>
+<meta name="description" content="Les signes d'alerte publiés par la douane et la DGCCRF, les repères officiels de Nike et les recours si tu as acheté une contrefaçon.">
+<link rel="canonical" href="https://sneakerdropfr.fr/blog/comment-authentifier-sneakers-fake-vs-real.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Comment authentifier une paire de sneakers : le guide anti-contrefaçon">
+<meta property="og:description" content="Les signes d'alerte publiés par la douane et la DGCCRF, les repères officiels de Nike et les recours si tu as acheté une contrefaçon.">
+<meta property="og:url" content="https://sneakerdropfr.fr/blog/comment-authentifier-sneakers-fake-vs-real.html">
+<meta property="og:image" content="https://sneakerdropfr.fr/images/JA1868-001.webp">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <script>(function(){var s=localStorage.getItem('theme-pref');if(s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<script src="/assets/js/common.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Comment authentifier une paire de sneakers : le guide anti-contrefaçon", "description": "Les signes d'alerte publiés par la douane et la DGCCRF, les repères officiels de Nike et les recours si tu as acheté une contrefaçon.", "image": "https://sneakerdropfr.fr/images/JA1868-001.webp", "inLanguage": "fr-FR", "mainEntityOfPage": "https://sneakerdropfr.fr/blog/comment-authentifier-sneakers-fake-vs-real.html", "datePublished": "2026-06-01", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "SneakerDropFR"}, "publisher": {"@type": "Organization", "name": "SneakerDropFR", "url": "https://sneakerdropfr.fr"}}</script>
+<style>
+:root{--bg:#fff;--bg2:#f6f6f4;--card:#fff;--ink:#0a0a0a;--mut:#6b6b6b;--line:rgba(0,0,0,.09);--red:#FF2D2D;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+--fd:'Bebas Neue',sans-serif;--fc:'Barlow Condensed',sans-serif;--fb:'Barlow',system-ui,sans-serif}
+html[data-theme="dark"]{--bg:#0b0b0c;--bg2:#141416;--card:#151517;--ink:#f3f3f3;--mut:#a0a0a6;--line:rgba(255,255,255,.1);--shadow:0 8px 24px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+/* header */
+.b-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.b-head .wrap{display:flex;align-items:center;gap:16px;height:62px}
+.b-logo{display:flex;align-items:center;gap:9px;font-family:var(--fd);font-size:1.55rem;letter-spacing:.02em}
+.b-logo img{width:30px;height:30px}
+.b-logo b{color:var(--red);font-weight:400}
+.b-nav{display:flex;gap:4px;margin-left:auto}
+.b-nav a{font-family:var(--fc);font-weight:700;font-size:.98rem;letter-spacing:.04em;text-transform:uppercase;padding:8px 12px;border-radius:8px;color:var(--mut)}
+.b-nav a:hover{color:var(--ink);background:var(--bg2)}
+.b-nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red);border-radius:0}
+.b-ic{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.b-ic:hover{border-color:var(--ink)}
+#theme-toggle .moon{display:none}html[data-theme="dark"] #theme-toggle .sun{display:none}html[data-theme="dark"] #theme-toggle .moon{display:block}
+.b-menu{display:none}
+@media(max-width:860px){.b-nav{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 14px}.b-nav.open{display:flex}.b-menu{display:grid;margin-left:auto}.b-nav a.on{box-shadow:none;color:var(--red)}}
+/* media */
+.b-card__media,.b-feat__media,.b-mini__media{background:linear-gradient(180deg,#fff,#f3f3f1);position:relative;overflow:hidden}
+html[data-theme="dark"] .b-card__media,html[data-theme="dark"] .b-feat__media,html[data-theme="dark"] .b-mini__media{background:#f4f4f2}
+.b-card__media img,.b-feat__media img,.b-mini__media img{width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1);mix-blend-mode:multiply}
+/* tags */
+.b-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-family:var(--fc);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.74rem;padding:4px 9px;border-radius:6px;background:rgba(255,45,45,.1);color:var(--red)}
+.b-tag--raffles{background:rgba(124,58,237,.11);color:#7c3aed}
+.b-tag--culture{background:rgba(217,119,6,.13);color:#b45309}
+.b-tag--resell{background:rgba(5,150,105,.12);color:#047857}
+.b-tag--sorties{background:rgba(37,99,235,.11);color:#2563eb}
+html[data-theme="dark"] .b-tag--raffles{color:#a78bfa}html[data-theme="dark"] .b-tag--culture{color:#fbbf24}html[data-theme="dark"] .b-tag--resell{color:#34d399}html[data-theme="dark"] .b-tag--sorties{color:#60a5fa}html[data-theme="dark"] .b-tag--guides{color:#ff6b6b}
+/* grid */
+.b-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+.b-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+.b-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+.b-card__media{aspect-ratio:16/10}.b-card__media img{padding:7%}
+.b-card__body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.b-card__title{font-family:var(--fc);font-weight:700;font-size:1.28rem;line-height:1.12;letter-spacing:.005em}
+.b-card__desc{color:var(--mut);font-size:.92rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.b-card__foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--mut)}
+.b-read{display:inline-flex;align-items:center;gap:6px}
+.b-go{display:inline-flex;align-items:center;gap:5px;font-family:var(--fc);font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.b-card:hover .b-go{color:var(--red)}
+.b-card[hidden]{display:none}
+@media(max-width:900px){.b-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.b-grid{grid-template-columns:1fr}.b-card{flex-direction:row}.b-card__media{aspect-ratio:auto;width:38%;flex:none}.b-card__desc{display:none}.b-card__title{font-size:1.1rem}.b-card__body{padding:12px 14px;gap:7px}.b-card__foot{padding-top:8px}.b-go{display:none}.b-ess{gap:10px}.b-mini h3{font-size:1rem}.b-hero{padding:30px 0 20px}}
+/* cta */
+.b-cta{margin:46px 0 10px;border-radius:20px;background:#0a0a0a;color:#fff;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden}
+html[data-theme="dark"] .b-cta{background:#1a1a1d;border:1px solid var(--line)}
+.b-cta:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,45,45,.35),transparent 70%)}
+.b-cta h3{font-family:var(--fd);font-weight:400;font-size:2rem;line-height:1}
+.b-cta p{color:rgba(255,255,255,.7);margin-top:6px}
+.b-cta a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;background:#fff;color:#0a0a0a;font-family:var(--fc);font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:13px 20px;border-radius:10px}
+footer.b-foot{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:.88rem}
+footer.b-foot .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer.b-foot nav{display:flex;gap:16px;flex-wrap:wrap}
+footer.b-foot a:hover{color:var(--ink)}
+/* article */
+.a-hero{border-bottom:1px solid var(--line);background:radial-gradient(1200px 300px at 85% -40%,rgba(255,45,45,.09),transparent 60%)}
+.a-hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center;padding-top:34px;padding-bottom:34px}
+.a-crumb{font-size:.85rem;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.a-crumb a:hover{color:var(--ink)}
+.a-hero h1{font-family:var(--fd);font-weight:400;font-size:clamp(2.3rem,5vw,3.7rem);line-height:.98;letter-spacing:.01em;margin:14px 0 14px}
+.a-lead{color:var(--mut);font-size:1.06rem;line-height:1.6;max-width:600px}
+.a-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:.88rem;color:var(--mut)}
+.a-meta span{display:inline-flex;align-items:center;gap:6px}
+.a-cover{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(180deg,#fff,#f3f3f1);border:1px solid var(--line);box-shadow:var(--shadow)}
+html[data-theme="dark"] .a-cover{background:#f4f4f2}
+.a-cover img{width:100%;height:100%;object-fit:contain;padding:8%;mix-blend-mode:multiply}
+.a-body{max-width:760px;margin:0 auto;padding:34px 0 10px;font-size:1.07rem;line-height:1.75}
+.a-body>p:first-child{font-size:1.16rem;color:var(--ink)}
+.a-body p{margin:0 0 18px}
+.a-body h2{font-family:var(--fd);font-weight:400;font-size:2.05rem;line-height:1.05;letter-spacing:.015em;margin:46px 0 14px;display:flex;align-items:center;gap:10px}
+.a-body h2:before{content:"";flex:none;width:7px;height:24px;background:var(--red);border-radius:2px}
+.a-body h3{font-family:var(--fc);font-weight:700;font-size:1.32rem;margin:28px 0 10px}
+.a-body ul,.a-body ol{margin:0 0 20px 22px}.a-body li{margin-bottom:8px}
+.a-body a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.a-body strong{font-weight:700}
+.highlight-box{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--red);padding:18px 22px;margin:28px 0;border-radius:0 14px 14px 0}
+.highlight-box strong:first-child{display:block;font-family:var(--fc);font-weight:800;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.tip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.tip-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;transition:transform .2s,box-shadow .2s}
+.tip-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.tip-card .num{font-family:var(--fd);font-size:2.3rem;line-height:1;color:var(--red)}
+.tip-card h4{font-family:var(--fc);font-weight:700;font-size:1.12rem;margin:6px 0 6px}
+.tip-card p{font-size:.93rem;color:var(--mut);margin:0;line-height:1.55}
+.a-tablewrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:14px}
+.retailer-table{width:100%;border-collapse:collapse;background:var(--card);font-size:.95rem}
+.retailer-table th{background:var(--ink);color:var(--bg);text-align:left;padding:12px 16px;font-family:var(--fc);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.88rem}
+.retailer-table td{padding:12px 16px;border-top:1px solid var(--line)}
+.badge{display:inline-block;padding:3px 9px;border-radius:6px;font-family:var(--fc);font-weight:800;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.badge-green{background:rgba(5,150,105,.12);color:#047857}.badge-orange{background:rgba(217,119,6,.14);color:#b45309}.badge-red{background:rgba(255,45,45,.12);color:#d61f1f}
+html[data-theme="dark"] .badge-green{color:#34d399}html[data-theme="dark"] .badge-orange{color:#fbbf24}html[data-theme="dark"] .badge-red{color:#ff6b6b}
+.maillage-interne{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:36px 0 0}
+.maillage-interne h2{font-size:1.5rem;margin:0 0 8px}.maillage-interne h3{font-size:1.05rem;margin:12px 0 6px}
+.maillage-interne ul{list-style:none;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.maillage-interne li{margin:0}
+.maillage-interne a{display:inline-flex;text-decoration:none;color:var(--ink);font-family:var(--fc);font-weight:700;font-size:.95rem;letter-spacing:.03em;text-transform:uppercase;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.maillage-interne a:hover{border-color:var(--ink)}
+.a-rel{padding:30px 0 0}.a-rel h2{font-family:var(--fd);font-weight:400;font-size:2rem;display:flex;align-items:center;gap:10px}
+.a-rel h2 span{display:inline-block;width:8px;height:26px;background:var(--red);border-radius:2px}
+@media(max-width:820px){.a-hero .wrap{grid-template-columns:1fr;gap:20px;padding-top:22px}.a-cover{order:-1;aspect-ratio:16/10}.a-body{font-size:1.02rem}.a-body h2{font-size:1.7rem}}
+
+</style>
 </head>
 <body>
-
-<header>
-  <div class="inner">
-    <a href="https://sneakerdropfr.fr">🔴 SneakerDropFR</a>
-  </div>
-</header>
-
-<div class="hero">
-  <div style="max-width:820px;margin:0 auto;">
-    <span class="tag">Guide Anti-Fakes</span>
-    <h1>Comment authentifier une paire de sneakers : le guide anti-fakes</h1>
-    <p class="meta">Publié le 4 juin 2026 · 15 min de lecture</p>
-  </div>
+<header class="b-head"><div class="wrap">
+<a class="b-logo" href="/"><img src="/assets/images/sneakerdropfr-logo.svg" alt="" width="30" height="30">SNEAKERDROP<b>FR</b></a>
+<nav class="b-nav" id="b-nav">
+<a href="/">Accueil</a><a href="/sorties.html">Sorties</a><a href="/restocks.html">Restocks</a><a href="/raffles.html">Raffles</a><a href="/deals.html">Promos</a><a class="on" href="/blog/">Le Mag</a>
+</nav>
+<button class="b-ic" id="theme-toggle" aria-label="Changer de thème" title="Mode nuit"><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="b-ic b-menu" id="b-menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+</div></header>
+<main>
+<section class="a-hero"><div class="wrap">
+<div>
+<nav class="a-crumb"><a href="/">Accueil</a><span>›</span><a href="/blog/">Le Mag</a></nav>
+<span class="b-tag b-tag--guides"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Guide</span>
+<h1>Comment authentifier une paire de sneakers : le guide anti-contrefaçon</h1>
+<p class="a-lead">Les signes d'alerte publiés par la douane et la DGCCRF, les repères officiels de Nike et les recours si tu as acheté une contrefaçon.</p>
+<div class="a-meta"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Mis à jour le 20 décembre 2026</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 min de lecture</span></div>
 </div>
+<div class="a-cover"><img src="/images/JA1868-001.webp" alt="Comment authentifier une paire de sneakers : le guide anti-contrefaçon" decoding="async"></div>
+</div></section>
+<div class="wrap">
+<article class="a-body">
+<p>Aucune vérification à distance n'est infaillible. La seule vraie garantie d'authenticité, c'est d'acheter auprès de la marque ou d'un magasin agréé. Si tu as un doute sur une paire, ce guide rassemble les repères publiés par les autorités françaises et par Nike, puis nos conseils.</p>
 
-<div class="container">
-<article>
+<div class="highlight-box"><strong>À retenir</strong>En France, détenir une contrefaçon est interdit, même si tu l'as achetée de bonne foi. Achète au prix retail, auprès de magasins officiels, et garde toujours ta facture.</div>
 
-<p>Le marché des fausses sneakers n'a jamais été aussi sophistiqué. En 2026, certains "super fakes" (SF) sont capables de tromper l'œil nu d'acheteurs expérimentés. Les productions chinoises ont tellement progressé que même des détails autrefois discriminants — l'odeur de la colle, la rigidité de la semelle — ne suffisent plus toujours. Ce guide te donne les outils et les méthodes pour t'en sortir.</p>
+<h2>Ce que dit la loi</h2>
+<p><strong>Information officielle</strong> : pour la douane française, la contrefaçon est un délit douanier. Elle est punie de la confiscation des marchandises, d'une amende d'une à deux fois la valeur des objets (jusqu'à dix fois en bande organisée) et de trois ans de prison au plus (dix ans en bande organisée). La douane précise que la simple détention de contrefaçons est interdite (<a href="https://www.douane.gouv.fr/comment-eviter-les-contrefacons" target="_blank" rel="noopener">douane.gouv.fr</a>). La DGCCRF ajoute que les sanctions pénales peuvent aller jusqu'à 300 000 € d'amende et trois ans de prison (<a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/la-contrefacon" target="_blank" rel="noopener">DGCCRF</a>).</p>
 
-<p>Que tu achètes sur StockX, GOAT, Vinted, Instagram ou à un particulier, les mêmes règles de base s'appliquent. Plus tu connais la paire, plus tu es protégé.</p>
-
-<div class="danger-box">
-  <strong>Attention</strong>
-  Acheter ou revendre sciemment des fausses sneakers est illégal en France (contrefaçon). Ce guide est exclusivement destiné à t'aider à identifier des fakes pour te protéger en tant qu'acheteur.
-</div>
-
-<h2>Les points de contrôle universels</h2>
-
-<p>Avant d'entrer dans le détail par modèle, voici les vérifications qui s'appliquent à quasiment toutes les sneakers du marché.</p>
-
-<div class="check-list">
-  <h4>🔍 Checklist universelle d'authentification</h4>
-
-  <div class="check-item">
-    <div class="check-icon ok">✓</div>
-    <div class="check-text">
-      <h5>L'étiquette intérieure (tag)</h5>
-      <p>Doit être cousue nette, droite, avec le même fil que l'empiècement. La typographie doit être précise et lisible. Le pays de fabrication doit correspondre à ce que Nike/Adidas produit réellement (ex: Jordan 1 = Chine, Made in USA 992 = USA).</p>
-    </div>
-  </div>
-
-  <div class="check-item">
-    <div class="check-icon ok">✓</div>
-    <div class="check-text">
-      <h5>Le numéro de style (style code)</h5>
-      <p>Indiqué sur la boîte ET sur le tag intérieur. Les deux doivent correspondre exactement. Un seul code pour un coloris donné. Vérifie sur SneakerNews ou SBD que le code est réel.</p>
-    </div>
-  </div>
-
-  <div class="check-item">
-    <div class="check-icon ok">✓</div>
-    <div class="check-text">
-      <h5>La boîte</h5>
-      <p>Police correcte, code-barres fonctionnel, étiquette bien collée, sans bulle. La paire doit correspondre à la pointure sur la boîte. Les papiers de soie Nike sont spécifiques et souvent mal imités.</p>
-    </div>
-  </div>
-
-  <div class="check-item">
-    <div class="check-icon warn">!</div>
-    <div class="check-text">
-      <h5>La couture et les finitions</h5>
-      <p>Points serrés et réguliers sur les authentiques. Les fakes ont souvent des fils qui dépassent, des coutures irrégulières ou légèrement tordues. Examine les zones sous la languette et les renforts de talon.</p>
-    </div>
-  </div>
-
-  <div class="check-item">
-    <div class="check-icon warn">!</div>
-    <div class="check-text">
-      <h5>Le bruit de la semelle</h5>
-      <p>Les semelles authentiques de qualité (React, Zoom, Boost) ont une souplesse et un rebond spécifiques. Appuie dessus — les fakes utilisent souvent du mousse moins dense qui s'effondre différemment.</p>
-    </div>
-  </div>
-
-  <div class="check-item">
-    <div class="check-icon bad">✗</div>
-    <div class="check-text">
-      <h5>Prix trop beau pour être vrai</h5>
-      <p>Une Air Jordan 1 "Royal Toe" neuves à 150€ en 2026, ça n'existe pas. Toujours vérifier le prix marché actuel sur StockX ou GOAT avant d'acheter. Moins de 70% du prix marché = red flag systématique.</p>
-    </div>
-  </div>
-</div>
-
-<h2>Par modèle : les points de contrôle spécifiques</h2>
-
-<h3>Air Jordan 1 High</h3>
-
-<p>Le Jordan 1 est le modèle le plus contrefait au monde. Les fakes ont atteint un niveau de sophistication très élevé. Voici les zones où les falsificateurs trébuchent encore.</p>
-
-<div class="check-list">
-  <h4>🏀 Jordan 1 : vérifications clés</h4>
-  <div class="check-item">
-    <div class="check-icon bad">✗</div>
-    <div class="check-text">
-      <h5>Le Swoosh</h5>
-      <p>Sur un Jordan 1 authentique, le Swoosh est légèrement courbé vers le haut à son extrémité. Les fakes ont souvent un Swoosh trop droit ou dont la pointe s'incurve dans le mauvais sens. Étudie des photos de référence.</p>
-    </div>
-  </div>
-  <div class="check-item">
-    <div class="check-icon bad">✗</div>
-    <div class="check-text">
-      <h5>Le Wings logo</h5>
-      <p>Le logo ailé au niveau de la cheville doit être parfaitement centré et symmétrique. La police "NIKE AIR" en dessous est souvent mal reproduite — les lettres trop larges ou trop espacées.</p>
-    </div>
-  </div>
-  <div class="check-item">
-    <div class="check-icon warn">!</div>
-    <div class="check-text">
-      <h5>La semelle en caoutchouc</h5>
-      <p>La texture de la semelle varie selon les coloris et les années. Comparer avec des photos de vérification (sneakerbardetroit, solereview). L'épaisseur et le motif doivent être exacts.</p>
-    </div>
-  </div>
-  <div class="check-item">
-    <div class="check-icon ok">✓</div>
-    <div class="check-text">
-      <h5>Le padded collar</h5>
-      <p>Le col rembourré doit être uniformément épais sur tout le pourtour. Les fakes ont souvent des zones plus minces ou des bosses irrégulières. Appuie partout et compare.</p>
-    </div>
-  </div>
-</div>
-
-<h3>Nike Air Force 1</h3>
-
-<p>L'AF1 est tellement produite en masse qu'on pourrait croire les fakes faciles à repérer. En pratique, la profusion de coloris légitimes complique l'exercice.</p>
-
+<h2>Les signes d'alerte</h2>
+<p><strong>Information officielle</strong> : la douane et la DGCCRF listent ces signes (<a href="https://www.douane.gouv.fr/comment-eviter-les-contrefacons" target="_blank" rel="noopener">douane</a>, <a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/la-contrefacon" target="_blank" rel="noopener">DGCCRF</a>) :</p>
 <ul>
-  <li><strong>Le Swoosh piqué :</strong> Les points de couture autour du Swoosh sont visibles et réguliers sur un authentique. Les fakes les effacent souvent ou les rendent trop uniformes.</li>
-  <li><strong>La semelle outsole :</strong> Le motif damier de la semelle Nike doit être net et profond. Les contrefaçons ont des motifs aplatis.</li>
-  <li><strong>"NIKE AIR" sur la semelle intérieure :</strong> Police spécifique. Les "A" et les "R" ont des formes caractéristiques.</li>
-  <li><strong>L'arrière :</strong> La bande de renfort de talon doit être parfaitement centrée et le logo Air bien imprimé.</li>
+<li><strong>Le lieu de vente</strong> : privilégie les commerces officiels. En ligne, vérifie la fiabilité du site et du vendeur, et lis les avis.</li>
+<li><strong>Le vendeur</strong> : le site doit afficher le nom du professionnel et ses coordonnées complètes (adresse postale, téléphone, e-mail), pas seulement un formulaire de contact ou une boîte postale.</li>
+<li><strong>Le prix</strong> : méfie-toi d'un prix anormalement bas.</li>
+<li><strong>La conformité</strong> : compare l'article reçu avec les photos de l'annonce et avec celles publiées sur le site de la marque.</li>
+<li><strong>La qualité</strong> : regarde la symétrie des lignes, les coutures, les finitions et la solidité des matériaux.</li>
+<li><strong>Les étiquettes</strong> : impression de mauvaise qualité ou fautes d'orthographe.</li>
+<li><strong>L'emballage</strong> : un emballage de mauvaise qualité doit t'alerter.</li>
+<li><strong>Les conditions de vente</strong> : prix TTC, livraison, paiement, retours, droit de rétractation et garanties doivent être clairement indiqués. En boutique, demande toujours une facture.</li>
 </ul>
 
-<h3>Adidas Yeezy (encore présentes sur le marché)</h3>
+<h2>Les repères officiels de Nike</h2>
+<p><strong>Information officielle</strong> : chaque paire Nike a une référence (style code) de neuf caractères au format xxxxxx-xxx, inscrite sur la boîte ou sur l'étiquette. La date de fabrication figure sur l'étiquette du produit. La garantie Nike ne couvre pas les articles achetés chez des revendeurs non agréés (<a href="https://www.nike.com/help/a/shoe-warranty/app" target="_blank" rel="noopener">garantie des chaussures Nike</a>). Les retours à Nike excluent les contrefaçons et exigent un achat chez un revendeur Nike agréé (<a href="https://www.nike.com/help/claims/guidelines" target="_blank" rel="noopener">conditions de retour Nike</a>).</p>
+<p><strong>Observation</strong> : la référence de la boîte et celle de l'étiquette intérieure doivent correspondre au coloris annoncé. Tu peux la comparer avec la fiche officielle de la marque ou avec la fiche de la paire sur SneakerDropFR.</p>
 
-<p>Même si Kanye West a quitté Adidas en 2022, le stock de Yeezy continue de se vendre et d'être contrefait. Les Boost 350 V2 et 700 restent les plus copiées.</p>
-
-<ul>
-  <li><strong>La semelle Boost :</strong> Sur un authentic, les perles Boost sont irrégulières et légèrement translucides. Les fakes ont des perles trop uniformes et opaques.</li>
-  <li><strong>Le "SPLY-350" (350 V2) :</strong> L'espacement et la typographie sont très précis. Les fakes sur-utilisent souvent la couleur de contraste.</li>
-  <li><strong>La languette :</strong> L'intégration de la languette dans l'empeigne Primeknit doit être parfaitement fondue. Un gap = fake.</li>
-  <li><strong>L'odeur :</strong> Le Primeknit authentique a une légère odeur textile spécifique. Les fakes sentent souvent davantage la colle ou le plastique.</li>
-</ul>
-
-<h3>New Balance Made in USA</h3>
-
-<div class="success-box">
-  <strong>Bonne nouvelle</strong>
-  Les New Balance Made in USA (990, 992, 1300) sont moins contrefaites que les Nike/Jordan/Adidas — le marché est plus restreint et les connaisseurs les achètent directement chez les retailers officiels. Mais elles existent.
+<h2>Conseil SneakerDropFR</h2>
+<div class="tip-grid">
+<div class="tip-card"><div class="num">01</div><h4>Achète en magasin officiel</h4><p>Nike, adidas, BSTN, Solebox, Snipes, Courir… Nos fiches listent les magasins officiels qui proposent chaque paire.</p></div>
+<div class="tip-card"><div class="num">02</div><h4>Vérifie la référence</h4><p>Compare la référence de la boîte, celle de l'étiquette et celle de la fiche officielle.</p></div>
+<div class="tip-card"><div class="num">03</div><h4>Méfie-toi des prix bas</h4><p>Une paire très demandée vendue sous le prix retail par un vendeur inconnu est un signal d'alerte.</p></div>
+<div class="tip-card"><div class="num">04</div><h4>Garde la facture</h4><p>Elle prouve l'origine de la paire et te permet de faire jouer la garantie.</p></div>
 </div>
 
-<ul>
-  <li>Le label "Made in USA" avec le numéro de stock intérieur</li>
-  <li>Le cuir doit être souple mais ferme, pas cartonneux</li>
-  <li>La broderie "N" est précise et légèrement surélevée</li>
-  <li>La semelle ENCAP (mousse colorée visible sur le côté) doit être lisse et bien définie</li>
-</ul>
+<h2>Si tu penses avoir acheté une contrefaçon</h2>
+<p><strong>Information officielle</strong> : la douane recommande de ne pas utiliser le produit. Retourne-le et demande le remboursement au vendeur ou à la plateforme, en expliquant tes doutes. Préviens aussi le service client de la plateforme et celui de la marque. Tu peux signaler le site sur PHAROS, la plateforme de signalement des contenus illicites, ou appeler Info Escroqueries au 0 805 805 817, du lundi au vendredi de 9 h à 18 h 30 (appel gratuit) (<a href="https://www.douane.gouv.fr/comment-eviter-les-contrefacons" target="_blank" rel="noopener">douane.gouv.fr</a>). Les directions départementales de la protection des populations (DDPP) reçoivent aussi les réclamations des consommateurs pour contrefaçon de marque (<a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/la-contrefacon" target="_blank" rel="noopener">DGCCRF</a>).</p>
 
-<h2>Le prix comme premier indicateur : tableau de référence</h2>
-
-<div class="price-check">
-  <h4>⚠️ Prix en dessous de ces seuils = méfiance maximale</h4>
-  <div class="price-range">
-    <span>Air Jordan 1 High OG (collab/rétro)</span>
-    <span class="range">Marché : 200–600€+ | Seuil : 170€</span>
-  </div>
-  <div class="price-range">
-    <span>Nike Air Force 1 (standard)</span>
-    <span class="range">Retail : 110–130€ | Neuf &lt;90€ = suspect</span>
-  </div>
-  <div class="price-range">
-    <span>Nike Dunk Low (collab/rare)</span>
-    <span class="range">Marché : 150–400€ | Seuil : 130€</span>
-  </div>
-  <div class="price-range">
-    <span>Adidas Yeezy Boost 350 V2</span>
-    <span class="range">Marché : 150–300€ | Seuil : 130€</span>
-  </div>
-  <div class="price-range">
-    <span>New Balance 990v4/v6</span>
-    <span class="range">Retail : 200–220€ | Neuf &lt;160€ = suspect</span>
-  </div>
-</div>
-
-<h2>Les applications d'authentification</h2>
-
-<div class="app-grid">
-  <div class="app-card">
-    <div class="app-name">CheckCheck</div>
-    <span class="verdict top">Top pick</span>
-    <p>Application française leader de l'authentification photo. Envoi de photos, verdict en 24h par des experts. Fiable à &gt;95% sur les modèles courants. ~6€ par authentification.</p>
-  </div>
-  <div class="app-card">
-    <div class="app-name">Legit App</div>
-    <span class="verdict top">Top pick</span>
-    <p>Concurrent sérieux de CheckCheck. Interface similaire, bonne couverture des Jordan, Dunk et Yeezy. Service rapide et prixcompétitif.</p>
-  </div>
-  <div class="app-card">
-    <div class="app-name">StockX</div>
-    <span class="verdict good">Intégré</span>
-    <p>Toutes les paires vendues via StockX passent par leur système d'authentification physique. Fiable pour les achats directs — moins pour vérifier une paire achetée ailleurs.</p>
-  </div>
-  <div class="app-card">
-    <div class="app-name">GOAT</div>
-    <span class="verdict good">Intégré</span>
-    <p>Même principe que StockX. Authentification physique intégrée au processus de vente. Pour les pièces rares &gt;300€, vaut la peine de passer par GOAT plutôt qu'un particulier.</p>
-  </div>
-</div>
-
-<h2>Les plateformes de revente : lesquelles sont sûres ?</h2>
-
-<h3>Les plateformes avec authentification intégrée</h3>
-<p><strong>StockX</strong>, <strong>GOAT</strong> et <strong>Stadium Goods</strong> sont les références. Chaque paire est physiquement inspectée avant livraison. Ce n'est pas infaillible (des fakes sont passés, c'est documenté), mais le risque est drastiquement réduit versus un achat entre particuliers.</p>
-
-<h3>Les plateformes sans garantie</h3>
-<p><strong>Vinted</strong>, <strong>Facebook Marketplace</strong>, <strong>Leboncoin</strong> et <strong>Instagram</strong> sont les terrains de jeu favoris des vendeurs de fakes. Ici, la responsabilité est entièrement tienne. Règles à appliquer :</p>
-<ul>
-  <li>Demande systématiquement des photos de l'étiquette, de la boîte, du tag et de la semelle</li>
-  <li>N'achète jamais "photo générique" — insiste sur des photos avec la date ou un objet spécifique visible</li>
-  <li>Pour toute paire au-dessus de 150€, exige une authentification via CheckCheck ou Legit App avant paiement</li>
-  <li>Méfie-toi des "photos trop parfaites" — des shots studio sur fond blanc pour une vente entre particuliers, ça ne tient pas la route</li>
-</ul>
-
-<div class="warning-box">
-  <strong>Piège classique</strong>
-  Sur Instagram et TikTok, des comptes proposent des "authentics" avec des photos très bien faites. Beaucoup sont des revendeurs de super-fakes qui investissent dans la mise en scène. La règle d'or : si le prix est anormalement bas pour un modèle rare, c'est presque certainement un fake, peu importe la qualité des photos.
-</div>
-
-<h2>Conclusion : la connaissance, meilleure protection</h2>
-
-<p>Il n'existe pas de méthode infaillible à 100% — les fakes de 2026 sont trop sophistiqués pour ça. Mais la combinaison d'une bonne connaissance du modèle + d'une application d'authentification + d'une vigilance sur le prix couvre 95%+ des situations. Investis du temps à apprendre les spécificités des modèles que tu recherches, utilise CheckCheck ou Legit App pour toute paire au-dessus de 150€, et privilégie les plateformes avec garantie pour les pièces rares. C'est le meilleur assurance anti-arnaque qui existe.</p>
-
-
-<div class="maillage-interne" style="background:#f5f5f5;border-radius:12px;padding:1.5rem;margin:2rem 0">
-  <h2 style="font-size:1.1rem;margin-bottom:1rem;color:#FF2D2D">🔗 À découvrir aussi</h2>
-  
-  <h3>Pages utiles</h3><ul><li><a href="/sorties.html">Acheter au retail</a></li><li><a href="/hype-picks.html">Hype Picks</a></li><li><a href="/blog/">Guides sneakers</a></li></ul>
-</div>
+<div class="maillage-interne"><h2>À découvrir aussi</h2><ul>
+<li><a href="/sorties.html">Prochaines sorties</a></li>
+<li><a href="/blog/meilleurs-sites-acheter-sneakers-france.html">Où acheter au prix retail</a></li>
+<li><a href="/blog/guide-complet-raffles-sneakers-2026.html">Guide des raffles</a></li>
+<li><a href="/blog/air-jordan-1-guide-achat-2026.html">Guide Air Jordan 1</a></li>
+</ul></div>
 </article>
+<section class="a-rel"><h2><span></span>À lire aussi</h2><div class="b-grid"><a class="b-card" href="/blog/air-jordan-1-guide-achat-2026.html" data-cat="guides"><div class="b-card__media"><img src="/images/IU4982-600.webp" alt="Air Jordan 1 : guide d'achat complet" loading="lazy" decoding="async"></div><div class="b-card__body"><span class="b-tag b-tag--guides"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Guide</span><h3 class="b-card__title">Air Jordan 1 : guide d'achat complet</h3><p class="b-card__desc">L'histoire de l'Air Jordan 1 selon Nike, les versions High, Mid et Low, des prix retail relevés sur nos fiches et les magasins où l'acheter.</p><div class="b-card__foot"><span class="b-read"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 min de lecture</span><span class="b-go">Lire <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div></a><a class="b-card" href="/blog/comment-ne-pas-rater-un-drop-nike-2026.html" data-cat="guides"><div class="b-card__media"><img src="/images/IF7380-001.webp" alt="Comment ne pas rater un drop Nike" loading="lazy" decoding="async"></div><div class="b-card__body"><span class="b-tag b-tag--guides"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Guide</span><h3 class="b-card__title">Comment ne pas rater un drop Nike</h3><p class="b-card__desc">Draw, Line, Exclusive Access : les règles officielles de SNKRS et nos conseils pour préparer ton compte avant une sortie Nike.</p><div class="b-card__foot"><span class="b-read"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 min de lecture</span><span class="b-go">Lire <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div></a><a class="b-card" href="/blog/comment-suivre-drops-sneakers-temps-reel.html" data-cat="guides"><div class="b-card__media"><img src="/images/IU0734-001.webp" alt="Comment suivre les drops sneakers en temps réel" loading="lazy" decoding="async"></div><div class="b-card__body"><span class="b-tag b-tag--guides"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Guide</span><h3 class="b-card__title">Comment suivre les drops sneakers en temps réel</h3><p class="b-card__desc">Les applications officielles, les comptes des magasins et les outils SneakerDropFR pour être prévenu de chaque sortie et de chaque raffle.</p><div class="b-card__foot"><span class="b-read"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 min de lecture</span><span class="b-go">Lire <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div></a></div></section>
+<section class="b-cta"><div style="position:relative;z-index:1"><h3>Ne ratez plus aucun drop</h3><p>Alertes sorties, restocks et codes promo en direct sur Telegram.</p></div><a href="https://t.me/SneakersDropsFR" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Rejoindre le canal</a></section>
 </div>
-
-<footer>
-  <p>© 2026 <a href="https://sneakerdropfr.fr">SneakerDropFR</a> — Tracking de drops sneakers en France</p>
-</footer>
-
-<button id="theme-toggle" onclick="(function(){var d=document.documentElement,i=d.getAttribute('data-theme')=='dark';d.setAttribute('data-theme',i?'light':'dark');localStorage.setItem('theme-pref',i?'light':'dark');this.textContent=i?'🌙':'☀️';}).call(this)" style="position:fixed;top:1rem;right:1rem;z-index:999;border:1px solid #ccc;background:none;border-radius:8px;padding:.3rem .6rem;cursor:pointer;font-size:1rem">🌙</button>
+</main>
+<footer class="b-foot"><div class="wrap"><span>© 2026 SneakerDropFR — Sorties sneakers en France</span><nav><a href="/sorties.html">Calendrier</a><a href="/raffles.html">Raffles</a><a href="/deals.html">Promos</a><a href="/privacy.html">Mentions légales</a></nav></div></footer>
+<script>(function(){var m=document.getElementById('b-menu'),n=document.getElementById('b-nav');m&&m.addEventListener('click',function(){n.classList.toggle('open')});})();</script>
 </body>
 </html>
