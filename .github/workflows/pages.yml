@@ -48,6 +48,10 @@ jobs:
       - name: SEO links
         run: python3 scripts/seo_links.py . || echo "seo_links a échoué, déploiement sans les liens"
 
+      # Photos allégées (1200 px max) dans le dossier de travail seulement : même adresse, originaux intacts
+      - name: Images
+        run: (pip install --quiet pillow && python3 scripts/optimize_images.py .) || echo "optimisation des images échouée, images d'origine"
+
       # Même moteur que l'ancien build "legacy" (Jekyll) → rendu identique
       - name: Build
         uses: actions/jekyll-build-pages@v1
