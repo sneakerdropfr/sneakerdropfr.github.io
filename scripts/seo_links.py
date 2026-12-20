@@ -704,6 +704,10 @@ SDU_CSS = """<style id="sdu-css">
 html body{font-family:'Barlow',sans-serif}
 .sdu-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid #E5E5E5;margin:0;padding:0;width:auto;box-shadow:none}
 .sdu-header *{box-sizing:border-box}
+.cal-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.cal-grid>*{min-width:0}
+.cat-card__ret-btn{font-size:.7rem!important}
+h1.cal-month-title{margin:0;font-weight:400}
 .sdu-header{display:block!important;max-width:none!important;justify-content:initial!important}
 .sdu-in{width:100%}
 html:not([data-theme="dark"]) .art-hero,html:not([data-theme="dark"]) .art-header{background:#F5F5F5;color:#0A0A0A;border-bottom:1px solid #E5E5E5}
@@ -809,6 +813,20 @@ def uniformize_layout():
             else:
                 i = body.rfind("</body>")
                 body = body[:i] + SDU_FOOTER + body[i:]
+            # Référencement : canonique, description et titre H1 manquants
+            if 'rel="canonical"' not in head and r != "404.html":
+                url = "https://sneakerdropfr.fr/" + ("" if r == "index.html" else r[:-10] if r.endswith("/index.html") else r)
+                head = head.replace("</head>", f'<link rel="canonical" href="{url}">' + "</head>", 1)
+            if not re.search(r'<meta\s+name="description"', head) and r != "404.html":
+                t = re.search(r"<title>(.*?)</title>", head, re.S)
+                if t:
+                    d = re.sub(r"\s+", " ", t.group(1)).replace(" | SneakerDrop FR", "").strip()
+                    head = head.replace("</head>", f'<meta name="description" content="{d} : les prix et les liens directs vers BSTN, mis à jour chaque jour sur SneakerDropFR.">' + "</head>", 1)
+            if "<h1" not in body:
+                if r == "calendar.html":
+                    body = re.sub(r'<div( class="cal-month-title" id="cal-month-title">[^<]*</)div>', r"<h1\1h1>", body, count=1)
+                elif r == "sorties.html":
+                    body = re.sub(r'<h2( class="section-title">[^<]*</)h2>', r"<h1\1h1>", body, count=1)
             add = SDU_CSS if "family=Barlow:" in head else SDU_FONTS + SDU_CSS
             head = head.replace("</head>", add + "</head>", 1)
             open(path, "w", encoding="utf-8").write(head + body)
