@@ -209,7 +209,7 @@
     var allData = [];
     var activeFilter = 'all';
 
-    var COLLABS = ['travis scott','nigel sylvester','off-white','patta','sacai','nocta','bad bunny','union','fragment','clot'];
+    var COLLABS = ['travis scott','nigel sylvester','off-white','patta','sacai','nocta','bad bunny','union','fragment','clot','corteiz','cactus plant flea market','cpfm','social status','a ma mani','supreme','stussy','stüssy','kaws','jjjjound','aime leon dore','aimé leon dore','salehe bembury'];
 
     function getScore(r) {
       var score = 0;
@@ -221,7 +221,7 @@
       else if (brand.indexOf('adidas') !== -1) score += 15;
       else if (brand.indexOf('new balance') !== -1) score += 15;
       for (var i = 0; i < COLLABS.length; i++) { if (title.indexOf(COLLABS[i]) !== -1) { score += 50; break; } }
-      var premium = ['jordan 4','jordan 1','jordan 11','jordan 3','jordan 12','dunk','990','991','2002'];
+      var premium = ['jordan 4','jordan 1','jordan 11','jordan 3','jordan 5','jordan 12','dunk','kobe','air max 1','990','991','2002'];
       for (var j = 0; j < premium.length; j++) { if (title.indexOf(premium[j]) !== -1) { score += 25; break; } }
       if (r.resell) score += 30;
       return score;
@@ -386,6 +386,15 @@
           }
           return false;
         });
+        // Jamais de page vide : on complète avec les sorties à venir les mieux notées
+        var futureCount = upcoming.filter(function(r){ return isFutureOrToday(r.date) && r.image_url; }).length;
+        if (futureCount < 6) {
+          var ids = {}; upcoming.forEach(function(r){ ids[r.id] = 1; });
+          var extra = data.filter(function(r) {
+            return r.id && !r.id.startsWith('test-') && !ids[r.id] && isFutureOrToday(r.date) && r.image_url && getScore(r) > 0;
+          }).sort(function(a, b) { return getScore(b) - getScore(a); }).slice(0, 6 - futureCount);
+          upcoming = upcoming.concat(extra);
+        }
         allData = upcoming.slice().sort(function(a, b) { return getScore(b) - getScore(a); });
         var grid = document.getElementById('hype-grid');
         if (!allData.length) { grid.innerHTML = '<p class="empty-msg">Aucun drop hype a venir pour l\'instant.</p>'; return; }
