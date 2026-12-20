@@ -689,6 +689,7 @@ def main():
     add_affiliate_sort()
     deals_meta()
     apply_noindex()
+    strip_resell_html()
 
 
 DEALS_TITLE = "Soldes BSTN, Snipes et Solebox : sneakers en promo | SneakerDropFR"
@@ -737,6 +738,26 @@ def apply_noindex():
             open(fp, "w", encoding="utf-8").write(s2)
             n += 1
     print(f"  noindex : {n} fiche(s)")
+
+
+_RESELL_SEC = re.compile(r'<div class="retailers-section"><h3 class="retailers-section__title">[^<]*Resell</h3><div class="retailers-list">.*?</div></div>', re.S)
+_BANNED_A = re.compile(r'<a class="retailer"[^>]*>(?:(?!</a>).)*?retailer__name">(?:StockX|GOAT|Limited Resell|Klekt|Restocks|Laced|Stadium Goods|Flight Club|Alias|Bump|Geturbrick)<(?:(?!</a>).)*</a>', re.S | re.I)
+
+
+def strip_resell_html():
+    """Au déploiement : retire des fiches toute section « Resell » et tout lien vers un revendeur banni."""
+    n = 0
+    d = os.path.join(ROOT, "sorties")
+    for fn in os.listdir(d):
+        if not fn.endswith(".html"):
+            continue
+        p = os.path.join(d, fn)
+        s = open(p, encoding="utf-8").read()
+        s2 = _BANNED_A.sub("", _RESELL_SEC.sub("", s))
+        s2 = re.sub(r'\s*<section class="article__retailers"><h2>Où <span>acheter</span></h2>\s*</section>', "", s2)
+        if s2 != s:
+            open(p, "w", encoding="utf-8").write(s2); n += 1
+    print(f"  revendeurs retirés : {n} fiche(s)")
 
 
 if __name__ == "__main__":
