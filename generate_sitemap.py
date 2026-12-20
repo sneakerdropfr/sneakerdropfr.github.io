@@ -61,6 +61,11 @@ for fpath in sorted(glob.glob("sorties/*.html")):
     slug = fname.replace(".html", "")
     if slug in NOINDEX:
         continue
+    try:
+        if 'http-equiv="refresh"' in open(fpath, encoding="utf-8").read(2000):
+            continue  # page de redirection
+    except Exception:
+        pass
     urls.append({
         "loc": f"{BASE_URL}/sorties/{slug}.html",
         "lastmod": TODAY,
