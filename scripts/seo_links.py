@@ -91,7 +91,7 @@ def grouped(items):
     return "".join(out)
 
 
-CSS = ("<style>.seo-links{max-width:1200px;margin:2.5rem auto;padding:0 1rem;font-family:var(--font-body,'Barlow',sans-serif)}"
+CSS = ("<style>.seo-links{max-width:1100px;margin:2.5rem auto;padding:0 1.5rem;box-sizing:border-box;font-family:var(--font-body,'Barlow',sans-serif)}"
        ".seo-links h2{font-family:var(--font-display,'Bebas Neue',sans-serif);font-size:1.6rem;letter-spacing:.03em;margin:0 0 .8rem;color:var(--text,#0A0A0A)}"
        ".seo-links h2 span{color:var(--accent,#FF2D2D)}"
        ".seo-links h3{font-family:var(--font-cond,'Barlow Condensed',sans-serif);font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;margin:1.2rem 0 .4rem;color:var(--muted,#666)}"
