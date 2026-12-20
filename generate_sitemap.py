@@ -19,6 +19,9 @@ PAGE_CONFIG = {
     "deals.html":        {"priority": "0.7", "changefreq": "weekly",  "path": "/deals.html"},
     "bstn-deals.html":   {"priority": "0.7", "changefreq": "daily",   "path": "/bstn-deals.html"},
     "bstn-promos.html":  {"priority": "0.7", "changefreq": "daily",   "path": "/bstn-promos.html"},
+    "restocks.html":     {"priority": "0.8", "changefreq": "daily",   "path": "/restocks.html"},
+    "code-promo-bstn.html": {"priority": "0.6", "changefreq": "weekly", "path": "/code-promo-bstn.html"},
+    "a-propos.html":     {"priority": "0.4", "changefreq": "monthly", "path": "/a-propos.html"},
     "privacy.html":      {"priority": "0.3", "changefreq": "monthly", "path": "/privacy.html"},
 }
 
