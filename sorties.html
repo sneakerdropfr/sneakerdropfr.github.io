@@ -8,6 +8,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sorties Sneakers 2026 — Dates de Sortie, Prix Retail &amp; Où Acheter | SneakerDropFR</title>
+  <script src="/assets/js/sdf-hide.js"></script>
   <meta name="description" content="Prochaines sorties sneakers 2026 en France — dates de sortie, prix retail, où acheter Jordan, Nike, Adidas, New Balance. Ne rate plus aucun drop." />
   <link rel="canonical" href="https://sneakerdropfr.fr/sorties.html" />
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
@@ -194,6 +195,23 @@
     html[data-theme="dark"] .hbtn--solid:hover{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
     html[data-theme="dark"] .hbtn--outline{color:#F0F0F0!important;border-color:#2C2C2C!important}
     html[data-theme="dark"] .hbtn--outline:hover{border-color:#F0F0F0!important;background:#F0F0F0!important;color:#0F0F0F!important}
+    /* Charte : cartes claires (var(--bg)) et badges 12 px — le mode nuit garde ses règles */
+    .drop-card,.top-pick__card{background:var(--bg);border:1px solid var(--border)}
+    .drop-card:hover{border-color:var(--text)}
+    .drop-card__title,.drop-card__price,.top-pick__title,.top-pick__price{color:var(--text)}
+    .drop-card__brand,.drop-card__date,.drop-card__resell,.drop-card__stock--upcoming,.retailers-label,.top-pick__brand,.top-pick__date,.top-pick__resell{color:var(--muted)}
+    .drop-card__resell::before{color:var(--text)}
+    .badge-upcoming{background:var(--black);color:#fff}
+    .btn-retailer--official,.btn-retailer--resell{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+    .btn-retailer--official:hover,.btn-retailer--resell:hover{background:var(--text);color:var(--bg)}
+    .btn-retailer--more{color:var(--muted);border-color:var(--border)}
+    .btn-retailer--more:hover{color:var(--text);border-color:var(--text);background:transparent}
+    .btn-cop--alert,.btn-cop-big--alert{color:var(--text);border-color:var(--border)}
+    .btn-cop--sold,.btn-cop-big--sold{background:var(--border);color:var(--muted)}
+    .top-pick__alert,.top-pick__alert--upcoming{background:transparent;border:1px solid var(--border);color:var(--text)}
+    .top-pick__tag{background:var(--black);color:#fff}
+    .drop-card__badge-top,.btn-retailer,.btn-retailer--more{font-size:12px}
+    .btn-retailer span{font-size:1em!important}
     html[data-theme="dark"] .drop-card{background:#1A1A1A!important;border-color:#2C2C2C!important}
     html[data-theme="dark"] .drop-card:hover{border-color:#444!important}
     html[data-theme="dark"] .drop-card__body{background:#1A1A1A!important;color:#F0F0F0!important}
