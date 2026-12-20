@@ -690,6 +690,130 @@ def main():
     deals_meta()
     apply_noindex()
     strip_resell_html()
+    try:
+        uniformize_layout()
+    except Exception as e:
+        print("  charte commune : erreur", e)
+
+
+# ─── Charte commune : même en-tête, même pied de page et même police que les fiches ───
+SDU_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com" />'
+             '<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;900'
+             '&family=Barlow+Condensed:wght@400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet" />')
+SDU_CSS = """<style id="sdu-css">
+html body{font-family:'Barlow',sans-serif}
+.sdu-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid #E5E5E5;margin:0;padding:0;width:auto;box-shadow:none}
+.sdu-header *{box-sizing:border-box}
+.sdu-header{display:block!important;max-width:none!important;justify-content:initial!important}
+.sdu-in{width:100%}
+html:not([data-theme="dark"]) .art-hero,html:not([data-theme="dark"]) .art-header{background:#F5F5F5;color:#0A0A0A;border-bottom:1px solid #E5E5E5}
+html:not([data-theme="dark"]) .art-hero__meta,html:not([data-theme="dark"]) .art-header__date,html:not([data-theme="dark"]) .art-header__back{color:#555}
+html:not([data-theme="dark"]) .art-hero__meta strong{color:#0A0A0A}
+html:not([data-theme="dark"]) .hero:has(> div > span.tag){background:#F5F5F5;color:#0A0A0A;border-bottom:1px solid #E5E5E5}
+.hero:has(> div > span.tag) .tag{background:#FF2D2D}
+html:not([data-theme="dark"]) .hero:has(> div > span.tag) .meta{color:#555}
+.sdu-in{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:.75rem;height:56px}
+.sdu-logo{display:flex;align-items:center;gap:.45rem;font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:900;letter-spacing:.04em;color:#0A0A0A;text-decoration:none;flex-shrink:0;text-transform:none}
+.sdu-logo img{display:block;width:30px;height:30px}
+.sdu-logo .sdu-fr{opacity:.45}
+.sdu-sp{flex:1}
+.sdu-nav{display:flex;align-items:center;gap:.5rem;margin:0;padding:0;background:none;border:0}
+.sdu-b{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:.42rem .9rem;border-radius:6px;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none;background:#0A0A0A;color:#fff;border:1px solid #0A0A0A;transition:background .15s,border-color .15s;line-height:1.2}
+.sdu-b:hover{background:#FF2D2D;border-color:#FF2D2D;color:#fff}
+.sdu-b.sdu-tg{background:#FF2D2D;border-color:#FF2D2D}
+.sdu-b.sdu-tg:hover{background:#cc2222;border-color:#cc2222}
+.sdu-theme{background:#fff;border:1px solid #E5E5E5;border-radius:6px;padding:.3rem .55rem;cursor:pointer;font-size:.9rem;line-height:1}
+@media(max-width:640px){.sdu-hide{display:none}}
+.sdu-footer{background:#F5F5F5;border-top:1px solid #E5E5E5;padding:2rem 0;margin:0;color:#777;text-align:left}
+.sdu-footer .sdu-fi{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.sdu-footer .sdu-logo{font-size:1rem}.sdu-footer .sdu-logo img{width:26px;height:26px}
+.sdu-copy{font-size:.82rem;color:#777;flex:1;min-width:200px;margin:0}
+.sdu-links{display:flex;gap:1rem}
+.sdu-links a{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#777;text-decoration:none}
+.sdu-links a:hover{color:#0A0A0A}
+.sdu-legal{max-width:1100px;margin:.75rem auto 0;padding:0 1.5rem;font-size:.75rem;color:#777}
+.sdu-legal a{color:#777}
+html[data-theme="dark"] .sdu-header{background:rgba(15,15,15,.97);border-color:#2a2a2a}
+html[data-theme="dark"] .sdu-logo{color:#F0F0F0}
+html[data-theme="dark"] .sdu-b{background:#F0F0F0;color:#0A0A0A;border-color:#F0F0F0}
+html[data-theme="dark"] .sdu-b.sdu-tg{background:#FF2D2D;color:#fff;border-color:#FF2D2D}
+html[data-theme="dark"] .sdu-theme{background:#1a1a1a;border-color:#2a2a2a}
+html[data-theme="dark"] .sdu-footer{background:#141414;border-color:#2a2a2a}
+html[data-theme="dark"] .sdu-links a:hover{color:#F0F0F0}
+</style>"""
+SDU_LOGO = ('<a href="/" class="sdu-logo"><img src="/assets/images/sneakerdropfr-logo.svg" alt="SneakerDropFR" '
+            'width="30" height="30"><span>SneakerDrop<span class="sdu-fr">FR</span></span></a>')
+SDU_HEADER = ('<header class="sdu-header"><div class="sdu-in">' + SDU_LOGO + '<div class="sdu-sp"></div>'
+              '<nav class="sdu-nav">'
+              '<a href="/deals.html" class="sdu-b sdu-hide">Sneakers Deals</a>'
+              '<a href="/sorties.html" class="sdu-b sdu-hide">Sorties</a>'
+              '<a href="/restocks.html" class="sdu-b sdu-hide">Restocks</a>'
+              '<a href="/blog/" class="sdu-b sdu-hide">Blog</a>'
+              '<a href="https://t.me/SneakersDropsFR" target="_blank" rel="noopener" class="sdu-b sdu-tg">Telegram</a>'
+              '{extra}</nav></div></header>')
+SDU_FOOTER = ('<footer class="sdu-footer"><div class="sdu-fi">' + SDU_LOGO +
+              '<p class="sdu-copy">Veille sneakers — alertes restocks, promos et drops en temps réel.</p>'
+              '<div class="sdu-links"><a href="https://t.me/SneakersDropsFR" target="_blank" rel="noopener">Telegram</a>'
+              '<a href="https://www.tiktok.com/@sneakerdropfr" target="_blank" rel="noopener">TikTok</a>'
+              '<a href="https://www.instagram.com/sneakerdropfr/" target="_blank" rel="noopener">Instagram</a></div></div>'
+              '<div class="sdu-legal"><a href="/privacy.html">Politique de confidentialité</a> — '
+              '<a href="/mentions-legales.html">Mentions légales</a> — <a href="/a-propos.html">À propos</a> — '
+              '<a href="/sitemap.xml">Sitemap</a></div></footer>')
+SDU_SKIP = {"index.html"}
+
+
+def uniformize_layout():
+    """Au déploiement (dossier de travail, sans commit) : en-tête, pied de page et police des fiches
+    sur toutes les autres pages (sauf l'accueil et les fiches, déjà conformes)."""
+    n = 0
+    for dp, dns, fns in os.walk(ROOT):
+        rel = os.path.relpath(dp, ROOT)
+        if rel.split(os.sep)[0] in ("images", ".git", "node_modules", "scripts", ".github", "sorties", "tests", "assets"):
+            dns[:] = []
+            continue
+        for f in fns:
+            if not f.endswith(".html"):
+                continue
+            path = os.path.join(dp, f)
+            r = os.path.relpath(path, ROOT).replace(os.sep, "/")
+            if r in SDU_SKIP:
+                continue
+            try:
+                s = open(path, encoding="utf-8").read()
+            except Exception:
+                continue
+            if "<body" not in s or "</body>" not in s or 'id="sdu-css"' in s:
+                continue
+            if re.search(r'<meta[^>]+http-equiv="refresh"', s, re.I):
+                continue
+            b = s.find(">", s.find("<body")) + 1
+            head, body = s[:b], s[b:]
+            m = re.search(r"<(header|nav)\b[^>]*>", body)
+            extra = ""
+            if m and m.start() < 3000:
+                tag = m.group(1)
+                j = body.find("</" + tag + ">", m.start())
+                old = body[m.start():j + len(tag) + 3]
+                ids = re.findall(r'id="([^"]+)"', old)
+                if "theme-toggle" in ids:
+                    extra = '<button id="theme-toggle" class="sdu-theme" type="button" aria-label="Mode sombre / clair">🌙</button>'
+                stubs = "".join(f'<span id="{i}" hidden></span>' for i in ids if i != "theme-toggle")
+                body = body[:m.start()] + SDU_HEADER.replace("{extra}", extra) + stubs + body[j + len(tag) + 3:]
+            else:
+                body = SDU_HEADER.replace("{extra}", "") + body
+                head = head.replace("<style>", "<style>body{padding-top:0!important}", 1) if "<style>" in head else head
+            k = body.rfind("<footer")
+            if k >= 0:
+                e = body.find("</footer>", k) + len("</footer>")
+                body = body[:k] + SDU_FOOTER + body[e:]
+            else:
+                i = body.rfind("</body>")
+                body = body[:i] + SDU_FOOTER + body[i:]
+            add = SDU_CSS if "family=Barlow:" in head else SDU_FONTS + SDU_CSS
+            head = head.replace("</head>", add + "</head>", 1)
+            open(path, "w", encoding="utf-8").write(head + body)
+            n += 1
+    print(f"  charte commune : {n} page(s) alignée(s) sur les fiches")
 
 
 DEALS_TITLE = "Soldes BSTN, Snipes et Solebox : sneakers en promo | SneakerDropFR"
