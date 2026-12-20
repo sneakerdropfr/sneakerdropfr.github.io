@@ -9,6 +9,9 @@ on:
       - 'releases.json'
       - 'releases_snapshot.json'
       - 'weekly_data.json'
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
 
 concurrency:
   group: sitemap
@@ -37,4 +40,13 @@ jobs:
         with:
           commit_message: "sitemap: mise a jour automatique [skip ci]"
           file_pattern: sitemap.xml
+        continue-on-error: true
+
+      - name: Sync sitemap sur perplexity
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SHA=$(gh api "repos/${{ github.repository }}/contents/sitemap.xml?ref=perplexity" --jq .sha)
+          python3 -c "import json,base64,sys;json.dump({'message':'sitemap: synchro perplexity [skip ci]','branch':'perplexity','sha':sys.argv[1],'content':base64.b64encode(open('sitemap.xml','rb').read()).decode()},open('/tmp/p.json','w'))" "$SHA"
+          gh api -X PUT "repos/${{ github.repository }}/contents/sitemap.xml" --input /tmp/p.json --jq .commit.sha
         continue-on-error: true
