@@ -688,6 +688,7 @@ def main():
     fix_product_offers()
     add_affiliate_sort()
     deals_meta()
+    apply_noindex()
 
 
 DEALS_TITLE = "Soldes BSTN, Snipes et Solebox : sneakers en promo | SneakerDropFR"
@@ -715,6 +716,27 @@ def deals_meta():
     if s != o:
         open(p, "w", encoding="utf-8").write(s)
         print("  deals.html : titre et description SEO appliqués")
+
+
+def apply_noindex():
+    """Fiches /sorties/ listées dans scripts/fiches_noindex.json : meta robots noindex, follow (appliqué au déploiement)."""
+    p = os.path.join(ROOT, "scripts", "fiches_noindex.json")
+    if not os.path.exists(p):
+        return
+    n = 0
+    for slug in json.load(open(p, encoding="utf-8")):
+        fp = os.path.join(ROOT, "sorties", slug + ".html")
+        if not os.path.exists(fp):
+            continue
+        s = open(fp, encoding="utf-8").read()
+        if 'name="robots"' in s:
+            s2 = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex, follow">', s, count=1)
+        else:
+            s2 = s.replace("<head>", '<head>\n  <meta name="robots" content="noindex, follow">', 1)
+        if s2 != s:
+            open(fp, "w", encoding="utf-8").write(s2)
+            n += 1
+    print(f"  noindex : {n} fiche(s)")
 
 
 if __name__ == "__main__":
