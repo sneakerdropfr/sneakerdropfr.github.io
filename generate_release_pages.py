@@ -320,6 +320,7 @@ def retailers_html(r: dict) -> str:
         ]
         retail_prices = [(n,v) for n,v in retail_prices if v is not None]
         resell_prices = [(n,v) for n,v in resell_prices if v is not None]
+        resell_prices = []  # jamais de prix de revente affiché (règle SneakerDropFR)
 
         # Besoin d'au moins 1 retail ET 1 resell avec des prix pour afficher le comparateur
         if not retail_prices:
