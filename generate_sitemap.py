@@ -37,9 +37,12 @@ for fname, cfg in PAGE_CONFIG.items():
             "priority": cfg["priority"]
         })
 
-# Pages blog/
+# Pages blog/ (articles archivés : fichiers conservés, retirés du sitemap)
+ARCHIVES = {"comment-fonctionnent-raffles-sneakers-france", "air-jordan-vs-adidas-quel-investissement-2026", "comment-revendre-sneakers-meilleur-prix", "top-10-sneakers-fort-resell-2026", "meilleurs-sneakers-nike-2026", "nike-kd19-orange-crush"}
 for fpath in sorted(glob.glob("blog/*.html")):
     slug = os.path.basename(fpath).replace(".html", "")
+    if slug in ARCHIVES:
+        continue
     urls.append({
         "loc": f"{BASE_URL}/blog/{slug}.html",
         "lastmod": TODAY,
