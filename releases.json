@@ -1,5 +1,46 @@
 [
   {
+    "id": "nike-first-sight-shadow-pens-an-ink-like-gridiron-colorway-hq2410-003",
+    "title": "Nike First Sight Shadow WMNS Gridiron",
+    "brand": "Nike",
+    "date": "2026-11-09",
+    "price": 140,
+    "sku": "HQ2410-003",
+    "image_url": "/images/HQ2410-003.jpg",
+    "source": "Sneaker News",
+    "added_at": "2026-09-25T06:00:01.936190+00:00",
+    "featured": false,
+    "year": 2026,
+    "slug": "nike-first-sight-shadow-pens-an-ink-like-gridiron-colorway-hq2410-003",
+    "retailers": [
+      {
+        "name": "BSTN",
+        "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=HQ2410-003&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fnike-wmns-first-sight-shadow-sp-hq2410-003-0360958",
+        "price": "145€"
+      },
+      {
+        "name": "Nike SNKRS",
+        "url": "https://www.nike.com/fr/launch/t/womens-first-sight-shadow-gridiron-and-black-1",
+        "price": "145€"
+      },
+      {
+        "name": "Afew",
+        "url": "https://en.afew-store.com/products/nike-wmns-first-sight-gridiron-black-black-metallic-silver",
+        "price": "145€"
+      },
+      {
+        "name": "Offspring",
+        "url": "https://www.offspring.co.uk/view/product/offspring_catalog/5,22/5590059061",
+        "price": "145€"
+      },
+      {
+        "name": "Slam Jam",
+        "url": "https://slamjam.com/en-fr/products/nike-footwear-wmns-nike-first-sight-shadow-blue-j370587",
+        "price": "140€"
+      }
+    ]
+  },
+  {
     "id": "nike-air-force-1-low-protro-lenticular-snakeskin-iv4920-001",
     "slug": "nike-air-force-1-low-protro-lenticular-snakeskin-iv4920-001",
     "featured": false,
@@ -790,6 +831,106 @@
     "colorway": "Pink"
   },
   {
+    "id": "air-jordan-1-mid-se-team-red-io7449-600",
+    "slug": "air-jordan-1-mid-se-team-red-io7449-600",
+    "featured": false,
+    "year": 2026,
+    "sku": "IO7449-600",
+    "title": "Air Jordan 1 Mid SE TEAM RED",
+    "brand": "Air Jordan",
+    "date": "2026-12-19",
+    "date_display": "19 décembre 2026",
+    "price": 150,
+    "image_url": "/images/IO7449-600.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/air-jordan-1-mid-se-team-red-io7449-600",
+    "retailers": [],
+    "silhouette": "Air Jordan 1",
+    "colorway": "RED",
+    "editorial": "Inspirée de l'Air Jordan 1 originale de 1985, la Mid SE garde la silhouette mi-montante et le cuir lisse, avec des coloris choisis qui lui donnent une identité propre. Cette version associe Team Red, Obsidian et Pale Vanilla. La Jordan 1 Mid taille normalement : garde ta pointure habituelle."
+  },
+  {
+    "id": "street-souk-nike-air-force-1-low-rage-green-io4366-300",
+    "slug": "street-souk-nike-air-force-1-low-rage-green-io4366-300",
+    "featured": false,
+    "year": 2026,
+    "sku": "IO4366-300",
+    "title": "Street Souk x Nike Air Force 1 Low Rage Green",
+    "brand": "Nike",
+    "date": "2026-12-21",
+    "date_display": "21 décembre 2026",
+    "price": 150,
+    "image_url": "/images/IO4366-300.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/street-souk-nike-air-force-1-low-rage-green-io4366-300",
+    "retailers": [
+      {
+        "name": "Nike SNKRS",
+        "url": "https://www.awin1.com/cread.php?awinmid=16328&awinaffid=737541&clickref=IO4366-300&ued=https%3A%2F%2Fwww.nike.com%2Ffr%2Flaunch%2Ft%2Fair-force-1-street-souk-slime-greens-rage-green-and-white",
+        "price": "150€"
+      },
+      {
+        "name": "Slam Jam",
+        "url": "https://www.dpbolvw.net/click-100169928-15439353?sid=IO4366-300&url=https://slamjam.com/en-fr/products/nike-footwear-nike-air-force-1-street-souk-green-j373337",
+        "price": "150€"
+      },
+      {
+        "name": "Offspring",
+        "url": "https://click.linksynergy.com/deeplink?id=Nt67yr1xdJU&mid=50689&murl=https://www.offspring.co.uk/view/product/offspring_catalog/5,22/4143268701&u1=IO4366-300",
+        "price": "150€"
+      },
+      {
+        "name": "Geturbrick",
+        "url": "https://geturbrick.com/products/nike-air-force-1-low-street-souk-rage-green?variant=56128715227473&utm_source=whentocop&utm_medium=geturbrick-IO4366-300-wtc-tech",
+        "price": "350€"
+      }
+    ]
+  },
+  {
+    "id": "feature-saucony-pro-grid-omni-9-lost-in-the-desert-s102021-1001",
+    "slug": "feature-saucony-pro-grid-omni-9-lost-in-the-desert-s102021-1001",
+    "featured": false,
+    "year": 2026,
+    "sku": "S102021-1001",
+    "title": "Feature x Saucony Pro Grid Omni 9 Lost in the Desert",
+    "brand": "Saucony",
+    "date": "2026-12-23",
+    "date_display": "23 décembre 2026",
+    "price": 180,
+    "image_url": "/images/S102021-1001.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/feature-saucony-pro-grid-omni-9-lost-in-the-desert-s102021-1001",
+    "retailers": [
+      {
+        "name": "FootDistrict",
+        "url": "https://assets.ikhnaie.link/click.html?wgcampaignid=1455575&wgprogramid=11969&clickref=S102021-1001&wgtarget=https://footdistrict.com/fr/products/saucony-x-feature-progrid-omni-9-s102021-1001",
+        "price": "180€"
+      },
+      {
+        "name": "BSTN",
+        "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=S102021-1001&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fr%2Fsaucony-x-feature-progrid-omni-9-s102021-1001-0369321",
+        "price": "180€"
+      },
+      {
+        "name": "43einhalb",
+        "url": "https://www.awin1.com/cread.php?awinmid=125690&awinaffid=737541&clickref=S102021-1001&ued=https%3A%2F%2Fwww.43einhalb.com%2Ffr%2Fp%2Fsaucony-x-feature-progrid-omni-9-whitecap-multi-1544348",
+        "price": "180€"
+      },
+      {
+        "name": "Asphaltgold",
+        "url": "https://assets.ikhnaie.link/click.html?wgcampaignid=1455575&wgprogramid=300900&clickref=S102021-1001&wgtarget=https://www.asphaltgold.com/fr/products/saucony-x-feature-pro-grid-omni-pro-9-white-cap-multi",
+        "price": "180€"
+      },
+      {
+        "name": "Suppa",
+        "url": "https://assets.ikhnaie.link/click.html?wgcampaignid=1455575&wgprogramid=13499&product=1&wglinkid=4899094&productid=204814.14&productname=x+FEATURE+ProGrid+Omni+9+%27LOST+IN+THE+DESERT%27+-+46&wgtarget=https://www.suppastore.com/de/product/saucony-x-feature-progrid-omni-9-lost-in-the-desert-s102021-1001?source=webgains&siteid=1455575&utm_source=webgains",
+        "price": "180€"
+      },
+      {
+        "name": "Geturbrick",
+        "url": "https://geturbrick.com/products/saucony-progrid-omni-9-feature-lost-in-the-desert?variant=56349130555729&utm_source=whentocop&utm_medium=geturbrick-S102021-1001-wtc-tech",
+        "price": "695€"
+      }
+    ]
+  },
+  {
     "id": "corteiz-nike-shox-r419-black-iq9951-002",
     "slug": "corteiz-nike-shox-r419-black-iq9951-002",
     "featured": false,
@@ -844,9 +985,61 @@
         "name": "Afew",
         "url": "https://assets.ikhnaie.link/click.html?wgcampaignid=1455575&wgprogramid=10319&clickref=IO6261-001&wgtarget=https://en.afew-store.com/products/nike-kobe-6-black-venom-green-purple-venom",
         "price": "190€"
+      },
+      {
+        "name": "Geturbrick",
+        "url": "https://geturbrick.com/products/nike-kobe-6-protro-coals?variant=56226556838225&utm_source=whentocop&utm_medium=geturbrick-IO6261-001-wtc-tech",
+        "price": "445€"
       }
     ],
     "silhouette": "Kobe 6"
+  },
+  {
+    "id": "air-jordan-4-retro-wild-west-ja3588-200",
+    "slug": "air-jordan-4-retro-wild-west-ja3588-200",
+    "featured": false,
+    "year": 2026,
+    "sku": "JA3588-200",
+    "title": "Air Jordan 4 Retro Wild West",
+    "brand": "Air Jordan",
+    "date": "2026-12-26",
+    "date_display": "26 décembre 2026",
+    "price": 350,
+    "image_url": "/images/JA3588-200.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/air-jordan-4-retro-wild-west-ja3588-200",
+    "retailers": [
+      {
+        "name": "Geturbrick",
+        "url": "https://geturbrick.com/products/jordan-4-retro-bin-23?variant=56331906515281&utm_source=whentocop&utm_medium=geturbrick-JA3588-200-wtc-tech",
+        "price": "1325€"
+      }
+    ]
+  },
+  {
+    "id": "air-jordan-1-high-wmns-antique-silver-ix6373-005",
+    "slug": "air-jordan-1-high-wmns-antique-silver-ix6373-005",
+    "featured": false,
+    "year": 2026,
+    "sku": "IX6373-005",
+    "title": "Air Jordan 1 High WMNS Antique Silver",
+    "brand": "Air Jordan",
+    "date": "2026-12-26",
+    "date_display": "26 décembre 2026",
+    "price": 180,
+    "image_url": "/images/IX6373-005.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/air-jordan-1-high-wmns-antique-silver-ix6373-005",
+    "retailers": [
+      {
+        "name": "Nike",
+        "url": "https://www.awin1.com/cread.php?awinmid=16328&awinaffid=737541&clickref=IX6373-005&ued=https%3A%2F%2Fwww.nike.com%2Ffr%2Ft%2Fchaussure-air-jordan-1-retro-high-og-pour-femme-PaBd7oSi%2FIX6373-005",
+        "price": "180€"
+      },
+      {
+        "name": "Geturbrick",
+        "url": "https://geturbrick.com/products/jordan-1-retro-high-og-black-antique-silver-womens?variant=56331901534545&utm_source=whentocop&utm_medium=geturbrick-IX6373-005-wtc-tech",
+        "price": "295€"
+      }
+    ]
   },
   {
     "id": "cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
@@ -869,24 +1062,6 @@
       }
     ],
     "colorway": "Cactus/GREEN"
-  },
-  {
-    "id": "air-jordan-1-mid-se-team-red-io7449-600",
-    "slug": "air-jordan-1-mid-se-team-red-io7449-600",
-    "featured": false,
-    "year": 2026,
-    "sku": "IO7449-600",
-    "title": "Air Jordan 1 Mid SE TEAM RED",
-    "brand": "Air Jordan",
-    "date": "2026-12-19",
-    "date_display": "19 décembre 2026",
-    "price": 150,
-    "image_url": "/images/IO7449-600.webp",
-    "wtc_url": "https://www.whentocop.fr/drops/air-jordan-1-mid-se-team-red-io7449-600",
-    "retailers": [],
-    "silhouette": "Air Jordan 1",
-    "colorway": "RED",
-    "editorial": "Inspirée de l'Air Jordan 1 originale de 1985, la Mid SE garde la silhouette mi-montante et le cuir lisse, avec des coloris choisis qui lui donnent une identité propre. Cette version associe Team Red, Obsidian et Pale Vanilla. La Jordan 1 Mid taille normalement : garde ta pointure habituelle."
   },
   {
     "id": "nike-air-max-95-gives-acg-energy-for-fall-ix6347-200",
@@ -960,46 +1135,5 @@
       }
     ],
     "colorway": "Cacao Wow/Black"
-  },
-  {
-    "id": "nike-first-sight-shadow-pens-an-ink-like-gridiron-colorway-hq2410-003",
-    "title": "Nike First Sight Shadow WMNS Gridiron",
-    "brand": "Nike",
-    "date": "2026-11-09",
-    "price": 140,
-    "sku": "HQ2410-003",
-    "image_url": "/images/HQ2410-003.jpg",
-    "source": "Sneaker News",
-    "added_at": "2026-09-25T06:00:01.936190+00:00",
-    "featured": false,
-    "year": 2026,
-    "slug": "nike-first-sight-shadow-pens-an-ink-like-gridiron-colorway-hq2410-003",
-    "retailers": [
-      {
-        "name": "BSTN",
-        "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=HQ2410-003&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fnike-wmns-first-sight-shadow-sp-hq2410-003-0360958",
-        "price": "145€"
-      },
-      {
-        "name": "Nike SNKRS",
-        "url": "https://www.nike.com/fr/launch/t/womens-first-sight-shadow-gridiron-and-black-1",
-        "price": "145€"
-      },
-      {
-        "name": "Afew",
-        "url": "https://en.afew-store.com/products/nike-wmns-first-sight-gridiron-black-black-metallic-silver",
-        "price": "145€"
-      },
-      {
-        "name": "Offspring",
-        "url": "https://www.offspring.co.uk/view/product/offspring_catalog/5,22/5590059061",
-        "price": "145€"
-      },
-      {
-        "name": "Slam Jam",
-        "url": "https://slamjam.com/en-fr/products/nike-footwear-wmns-nike-first-sight-shadow-blue-j370587",
-        "price": "140€"
-      }
-    ]
   }
 ]
