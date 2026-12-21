@@ -193,6 +193,42 @@
     ]
   },
   {
+    "id": "nike-air-force-1-low-protro-lenticular-snakeskin-iv4920-001",
+    "slug": "nike-air-force-1-low-protro-lenticular-snakeskin-iv4920-001",
+    "featured": false,
+    "year": 2026,
+    "sku": "IV4920-001",
+    "title": "Nike Air Force 1 Low Protro Lenticular Snakeskin",
+    "brand": "Nike",
+    "date": "2026-12-30",
+    "date_display": "30 décembre 2026",
+    "price": 150,
+    "image_url": "/images/IV4920-001.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/nike-air-force-1-low-protro-lenticular-snakeskin-iv4920-001",
+    "retailers": [
+      {
+        "name": "Nike SNKRS",
+        "url": "https://www.awin1.com/cread.php?awinmid=16328&awinaffid=737541&clickref=IV4920001&ued=https%3A%2F%2Fwww.nike.com%2Ffr%2Flaunch%2Ft%2Fair-force-1-low-protro-black-and-venom-green-snkrs",
+        "price": "150€"
+      },
+      {
+        "name": "FootDistrict",
+        "url": "https://assets.ikhnaie.link/click.html?wgcampaignid=1455575&wgprogramid=11969&clickref=IV4920001&wgtarget=https://footdistrict.com/fr/products/nike-x-kobe-bryant-air-force-1-low-protro-lenticular-coals-snakeskin-iv4920-001",
+        "price": "150€"
+      },
+      {
+        "name": "BSTN",
+        "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=IV4920-001&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fnike-air-force-1-low-protro-iv4920-001-0360950",
+        "price": "150€"
+      },
+      {
+        "name": "Afew",
+        "url": "https://assets.ikhnaie.link/click.html?wgcampaignid=1455575&wgprogramid=10319&clickref=IV4920-001&wgtarget=https://en.afew-store.com/products/nike-air-force-1-low-protro-lenticular-black-multi-color",
+        "price": "150€"
+      }
+    ]
+  },
+  {
     "id": "cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
     "slug": "cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
     "featured": false,
@@ -213,6 +249,69 @@
       }
     ],
     "colorway": "Cactus/GREEN"
+  },
+  {
+    "id": "new-balance-204l-turtledove-sea-salt-u204l3mj",
+    "slug": "new-balance-204l-turtledove-sea-salt-u204l3mj",
+    "featured": false,
+    "year": 2027,
+    "sku": "U204L3MJ",
+    "title": "New Balance 204L Turtledove Sea Salt",
+    "brand": "New Balance",
+    "date": "2027-01-01",
+    "date_display": "1 janvier 2027",
+    "price": 130,
+    "image_url": "/images/U204L3MJ.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/new-balance-204l-turtledove-sea-salt-u204l3mj",
+    "retailers": [
+      {
+        "name": "BSTN",
+        "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=U204L3MJ&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fnew-balance-204l-u204l3mj-0365821",
+        "price": "130€"
+      }
+    ]
+  },
+  {
+    "id": "new-balance-983-bright-sky-u9837di",
+    "slug": "new-balance-983-bright-sky-u9837di",
+    "featured": false,
+    "year": 2027,
+    "sku": "U9837DI",
+    "title": "New Balance 983 Bright Sky",
+    "brand": "New Balance",
+    "date": "2027-01-01",
+    "date_display": "1 janvier 2027",
+    "price": 190,
+    "image_url": "/images/U9837DI.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/new-balance-983-bright-sky-u9837di",
+    "retailers": [
+      {
+        "name": "BSTN",
+        "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=U9837DI&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fnew-balance-983-u9837di-0365832",
+        "price": "190€"
+      }
+    ]
+  },
+  {
+    "id": "air-jordan-4-retro-musik-ja8136-200",
+    "slug": "air-jordan-4-retro-musik-ja8136-200",
+    "featured": false,
+    "year": 2027,
+    "sku": "JA8136-200",
+    "title": "Air Jordan 4 Retro Musik",
+    "brand": "Air Jordan",
+    "date": "2027-01-30",
+    "date_display": "30 janvier 2027",
+    "price": 230,
+    "image_url": "/images/JA8136-200.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/air-jordan-4-retro-musik-ja8136-200",
+    "retailers": [
+      {
+        "name": "Nike SNKRS",
+        "url": "https://tidd.ly/32Hxuvd",
+        "price": "230€"
+      }
+    ]
   },
   {
     "id": "nike-air-max-95-gives-acg-energy-for-fall-ix6347-200",
