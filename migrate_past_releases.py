@@ -36,6 +36,14 @@ def is_past(date_str):
     except:
         return False
 
+def last_sale(r):
+    """Derniere date de vente : date de la paire ou dates des magasins (retailers[].date)."""
+    d = r.get("date", "")
+    if not d or d == "TBD":
+        return d
+    ds = [str(x.get("date") or "") for x in r.get("retailers") or []]
+    return max([d] + [x for x in ds if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x)])
+
 def clean_title(title):
     title = re.sub(r'\s+Releases\s+\w+\s+\d{4}$', '', title, flags=re.IGNORECASE)
     title = re.sub(r'\s+Returns\s+\w+\s+\d{4}$', '', title, flags=re.IGNORECASE)
@@ -51,8 +59,8 @@ def main():
 
     print(f"releases.json: {len(releases)} | releases_past.json: {len(past)}")
 
-    to_move = [r for r in releases if is_past(r.get("date", ""))]
-    to_keep = [r for r in releases if not is_past(r.get("date", ""))]
+    to_move = [r for r in releases if is_past(last_sale(r))]
+    to_keep = [r for r in releases if not is_past(last_sale(r))]
 
     if not to_move:
         print("Aucune paire a migrer.")
