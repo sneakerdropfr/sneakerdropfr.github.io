@@ -55,7 +55,9 @@
           "url": "https://www.nike.com/fr/t/chaussure-dhiver-nike-air-max-95-big-bubble-gore-tex-pour-homme-QlQscDJw/IO1877-200",
           "price": "210€"
         }
-      ]
+      ],
+      "silhouette": "Air Max 95",
+      "colorway": "Brown/Black"
     },
     {
       "id": "nike-air-max-90-premium-wmns-dalmatian-ja5947-001",
@@ -76,7 +78,8 @@
           "url": "https://www.nike.com/fr/t/chaussures-nike-air-max-90-premium-pour-femme-qeCBoyxB/JA5947-001",
           "price": "160€"
         }
-      ]
+      ],
+      "silhouette": "Air Max 90"
     },
     {
       "id": "nike-air-max-plus-black-green-mist-dm0032-048",
@@ -97,7 +100,9 @@
           "url": "https://www.nike.com/fr/t/chaussure-nike-air-max-plus-pour-homme-xasYwuKB/DM0032-048",
           "price": "190€"
         }
-      ]
+      ],
+      "silhouette": "Air Max Plus",
+      "colorway": "Black/Green"
     },
     {
       "id": "nike-air-max-metro-smoke-grey-iw4935-005",
@@ -118,7 +123,8 @@
           "url": "https://www.nike.com/fr/t/chaussure-nike-air-max-metro-pour-homme-ZWRWgSKO/IW4935-005",
           "price": "140€"
         }
-      ]
+      ],
+      "colorway": "Smoke/Grey"
     },
     {
       "id": "nike-court-vision-low-wmns-brown-iu4426-100",
@@ -139,7 +145,8 @@
           "url": "https://www.nike.com/fr/t/chaussures-nike-court-vision-low-premium-pour-femme-oNsgFqtR/IU4426-100",
           "price": "85€"
         }
-      ]
+      ],
+      "colorway": "Brown"
     },
     {
       "id": "feature-saucony-pro-grid-omni-9-lost-in-the-desert-s102021-1001",
@@ -284,5 +291,5 @@
       "colorway": "Silver"
     }
   ],
-  "generated_at": "2026-12-22T17:22:15.055111Z"
+  "generated_at": "2026-12-22T19:42:45.538046Z"
 }
