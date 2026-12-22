@@ -106,6 +106,12 @@ def github_get_file(filepath):
 
 def github_put_file(filepath, content_str, sha, commit_message):
     """Met à jour un fichier sur GitHub via l'API."""
+    try:  # controle des envois, mode alerte : ne bloque jamais (/root/controle_envois.py)
+        import sys; sys.path.append('/root')
+        from controle_envois import controler
+        controler(filepath, content_str, GITHUB_BRANCH, 'bstn_restock_sync.py')
+    except Exception:
+        pass
     encoded = base64.b64encode(content_str.encode("utf-8")).decode("ascii")
     body = {
         "message": commit_message,

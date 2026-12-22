@@ -195,6 +195,12 @@ def gh_get(file: str, branch: str = 'main'):
 
 def gh_put(file: str, data: list, sha: str, message: str, branch: str) -> str:
     """PUT avec retry automatique sur conflit SHA 409/422."""
+    try:  # controle des envois, mode alerte : ne bloque jamais (/root/controle_envois.py)
+        import sys; sys.path.append('/root')
+        from controle_envois import controler
+        controler(file, json.dumps(data, ensure_ascii=False, indent=2), branch, 'sneakernews_collector.py')
+    except Exception:
+        pass
     for attempt in range(MAX_RETRIES):
         content_b64 = base64.b64encode(
             json.dumps(data, ensure_ascii=False, indent=2).encode()
