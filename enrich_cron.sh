@@ -104,6 +104,8 @@ orphans = []
 for f in html_files:
     file_id = os.path.basename(f).replace('.html', '')
     if file_id not in valid_ids:
+        if 'http-equiv=\"refresh\"' in open(f, encoding='utf-8').read(2000):
+            continue  # page de redirection : a conserver
         orphans.append(f)
 
 if orphans:
