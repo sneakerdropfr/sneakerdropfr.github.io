@@ -379,54 +379,62 @@ def _wrap(u):
     return u
 
 
-def direct_url(u):
-    if not isinstance(u, str) or not u.startswith("http"):
-        return u
-    from urllib.parse import urlsplit, parse_qs, unquote
-    p = urlsplit(u); h = p.netloc.lower(); q = parse_qs(p.query)
-    g = lambda k: (q.get(k) or [""])[0]
-    t = None
-    if "awin1.com" in h:
-        if "cread.php" in p.path:
-            aff, mid = g("awinaffid"), g("awinmid")
-            if aff == MY_AWIN or mid in AWIN_OK:
-                from urllib.parse import quote
-                ued = g("ued")
-                ued2 = _strip(ued) if ued and re.search(r"737541|whentocop", ued, re.I) else ued
-                if aff == MY_AWIN and ued2 == ued:
-                    return u
-                t = f"https://www.awin1.com/cread.php?awinaffid={MY_AWIN}&awinmid={mid}"
-                return t + (f"&ued={quote(ued2, safe='')}" if ued2 else "")
-            t = g("ued") or g("p")
-        elif "pclick.php" in p.path:
-            if g("a") == MY_AWIN:
-                return u
-            t = _MAP.get(u)
-            if not t:
-                return u
-    elif "link.whentocop.fr" in h:
-        t = _MAP.get(u)
+# --- Liens de magasins : Awin 2855487 pour les 4 comptes acceptés, lien direct pour tous les autres ---
+AWIN_COMPTES = {'bstn.com': '104979', 'solebox.com': '20964', 'snipes.com': '122628', 'reebok.fr': '121522', 'reebok.eu': '121522', 'reebok.com': '121522'}
+_TRACE = re.compile(r'^(utm_.*|cp|cjevent|cjdata|im_ref|irclickid|irgwc|irpid|awc|sv1|sv_.*|ranmid|raneaid|ransiteid|siteid|'
+                    r'clickref|wgu|wgexpiry|wgcampaignid|sid|fbclid|gclid|gclsrc|gad_.*|gbraid|wbraid|dclid|msclkid|_ga|mc_.*|sharedid|afsrc|merchantid|channable|klar_.*|cid|intsrc|ns_.*)$', re.I)
+_RESEAUX = re.compile(r'(awin1\.com|zenaps\.com|webgains\.\w+|ikhnaie\.link|dpbolvw\.net|tkqlhce\.com|kqzyfj\.com|jdoqocy\.com|anrdoezrs\.net|'
+                      r'emjcd\.com|qksrv\.net|afcyhf\.com|ftjcfx\.com|lduhtrp\.net|linksynergy\.com|bbgqo9\.net|pxf\.io|sjv\.io|pvxt\.net|7eer\.net|evyy\.net|ojrq\.net|'
+                      r'prf\.hn|link\.whentocop\.fr)$', re.I)
+
+def lien_propre(u, resoudre=None):
+    """Lien final sans traceur tiers. None si la destination d'un lien d'affiliation est inconnue."""
+    from urllib.parse import urlsplit, urlunsplit, parse_qs, parse_qsl, urlencode, quote, unquote
+    if not isinstance(u, str) or not u.startswith('http'): return u
+    if 'awin1.com' in u and '2855487' in u:
+        m = re.search(r'[?&](?:awinmid|m)=(\d+)', u)
+        if m and m.group(1) in AWIN_COMPTES.values() and not re.search(r'737541|1455575|whentocop', u, re.I): return u
+    for _ in range(4):
+        p = urlsplit(u.strip()); h = p.netloc.lower().split(':')[0]
+        if not _RESEAUX.search(h): break
+        q = parse_qs(p.query); t = ''
+        for k in ('ued', 'wgtarget', 'murl', 'url', 'u', 'p'):
+            v = (q.get(k) or [''])[0]
+            if re.match(r'https?%3A', v, re.I): v = unquote(v)
+            if v.startswith('http'): t = v; break
         if not t:
-            return u
-    elif re.search(r"(dpbolvw\.net|tkqlhce\.com|kqzyfj\.com|jdoqocy\.com|anrdoezrs\.net)$", h):
-        t = g("url")
-    elif "linksynergy.com" in h:
-        t = g("murl")
-    elif h.endswith("pxf.io") or h.endswith("sjv.io"):
-        t = g("u")
-    elif h == "prf.hn" or h.endswith(".prf.hn"):
-        m = re.search(r"/destination:([^/?#]+)", p.path + ("?" + p.query if p.query else ""))
-        t = unquote(m.group(1)) if m else None
-    elif "ikhnaie" in h:
-        t = g("wgtarget")
-    if t:
-        t = unquote(t) if t.startswith("http%3A") or t.startswith("https%3A") else t
-        if not t.startswith("http"):
-            return u
-        return _wrap(_strip(t))
-    if re.search(r"whentocop|wtc-tech|irpid=2379306|737541", u, re.I) and "whentocop" not in h:
-        return _strip(u)
-    return u
+            m = re.search(r'/destination:([^?#]+)', p.path + ('?' + p.query if p.query else ''))
+            if m: t = unquote(m.group(1))
+        if not t and resoudre: t = resoudre(u) or ''
+        if not t.startswith('http'): return None
+        u = t
+    else: return None
+    p = urlsplit(u); h = p.netloc.lower()
+    q = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
+         if not _TRACE.match(k) and not (k.lower() == 'source' and v.lower() in ('aw', 'awin', 'webgains')) and not re.search(r'737541|1455575|whentocop|wtc-tech', v, re.I)]
+    chemin = quote(p.path, safe="/%:@!$&'()*+,;=~-._")
+    propre = urlunsplit((p.scheme, p.netloc, chemin, urlencode(q, safe=':/,') if q else '', p.fragment))
+    for dom, mid in AWIN_COMPTES.items():
+        if h == dom or h.endswith('.' + dom):
+            return f'https://www.awin1.com/cread.php?awinaffid=2855487&awinmid={mid}&ued={quote(propre, safe="")}'
+    return propre
+
+
+def magasin_banni(nom, u):
+    """Revendeur refusé, reconnu à son nom ou à l'adresse du lien, même cachée dans un lien d'affiliation."""
+    from urllib.parse import unquote
+    return (nom or '').strip().lower() in ('geturbrick', 'geturbrick.com', 'get ur brick') or 'geturbrick.com' in unquote(unquote(u or '')).lower()
+
+
+def direct_url(u):
+    """Filet de sécurité au déploiement : même règle que l'import. Un lien non résolu reste tel quel."""
+    if not isinstance(u, str) or not u.startswith("http") or "whentocop.fr/drops" in u:
+        return u
+    from urllib.parse import urlsplit
+    p = urlsplit(u)
+    if not _RESEAUX.search(p.netloc.lower()) and not re.search(r"737541|1455575|whentocop|wtc-tech|irpid=2379306", u, re.I):
+        return u
+    return lien_propre(u, _MAP.get) or u
 
 
 _URL_RE = re.compile(r"""(["'])(https?://(?:\\.|(?!\1)[^\\])*?)\1""")
