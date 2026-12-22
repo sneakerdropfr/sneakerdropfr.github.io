@@ -43635,11 +43635,6 @@
         "price": ""
       },
       {
-        "name": "Naked",
-        "url": "https://nakedcph.com/fr/products/new-balance-new-balance-abzorb-1890-slate-grey-u189045a",
-        "price": ""
-      },
-      {
         "name": "BSTN",
         "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&p=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fnew-balance-1890-u189093h-0353200",
         "price": "170€",
@@ -54005,11 +54000,6 @@
         "price": "300€"
       },
       {
-        "name": "Snipes",
-        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&ued=https%3A%2F%2Fwww.snipes.com%2Ffr-fr%2Fp%2Fjordan-air-jordan-4-retro-og-bred-toddler-noir-140831",
-        "price": "300€"
-      },
-      {
         "name": "Adidas Confirmed",
         "url": "https://www.adidas.fr/chaussure-pw-adistar-jellyfish/KH6730.html",
         "price": "300€"
@@ -58236,5 +58226,30 @@
     "colorway": "RED",
     "editorial": "Inspirée de l'Air Jordan 1 originale de 1985, la Mid SE garde la silhouette mi-montante et le cuir lisse, avec des coloris choisis qui lui donnent une identité propre. Cette version associe Team Red, Obsidian et Pale Vanilla. La Jordan 1 Mid taille normalement : garde ta pointure habituelle.",
     "past": true
+  },
+  {
+    "id": "air-jordan-1-high-wmns-antique-silver-ix6373-005",
+    "slug": "air-jordan-1-high-wmns-antique-silver-ix6373-005",
+    "featured": false,
+    "year": 2026,
+    "sku": "IX6373-005",
+    "title": "Air Jordan 1 High WMNS Antique Silver",
+    "brand": "Air Jordan",
+    "date": "2026-12-17",
+    "date_display": "17 décembre 2026",
+    "price": 180,
+    "image_url": "/images/IX6373-005.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/air-jordan-1-high-wmns-antique-silver-ix6373-005",
+    "retailers": [
+      {
+        "name": "Nike",
+        "url": "https://www.nike.com/fr/t/chaussure-air-jordan-1-retro-high-og-pour-femme-PaBd7oSi/IX6373-005",
+        "price": "180€"
+      }
+    ],
+    "silhouette": "Air Jordan 1",
+    "colorway": "Silver",
+    "past": true,
+    "still_available": true
   }
 ]
