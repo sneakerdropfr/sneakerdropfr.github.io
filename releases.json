@@ -33,6 +33,116 @@
     "colorway": "Green"
   },
   {
+    "id": "nike-air-max-plus-baroque-brown-pink-foam-im5983-200",
+    "slug": "nike-air-max-plus-baroque-brown-pink-foam-im5983-200",
+    "featured": false,
+    "year": 2026,
+    "sku": "IM5983-200",
+    "title": "Nike Air Max Plus Baroque Brown Pink Foam",
+    "brand": "Nike",
+    "date": "2026-12-21",
+    "date_display": "21 décembre 2026",
+    "price": 200,
+    "image_url": "/images/IM5983-200.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/nike-air-max-plus-baroque-brown-pink-foam-im5983-200",
+    "retailers": [
+      {
+        "name": "Nike",
+        "url": "https://www.nike.com/fr/t/chaussure-nike-air-max-plus-pour-homme-xasYwuKB/IM5983-200",
+        "price": "200€"
+      }
+    ]
+  },
+  {
+    "id": "nike-mind-002-geyser-grey-hq4308-005",
+    "slug": "nike-mind-002-geyser-grey-hq4308-005",
+    "featured": false,
+    "year": 2026,
+    "sku": "HQ4308-005",
+    "title": "Nike Mind 002 Geyser Grey",
+    "brand": "Nike",
+    "date": "2026-12-21",
+    "date_display": "21 décembre 2026",
+    "price": 140,
+    "image_url": "/images/HQ4308-005.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/nike-mind-002-geyser-grey-hq4308-005",
+    "retailers": [
+      {
+        "name": "Nike",
+        "url": "https://www.nike.com/fr/t/chaussures-davant-match-nike-mind-002-pour-homme-SWIJNeLu/HQ4308-005",
+        "price": "140€"
+      }
+    ]
+  },
+  {
+    "id": "nike-mind-001-palomino-tar-hq4307-201",
+    "slug": "nike-mind-001-palomino-tar-hq4307-201",
+    "featured": false,
+    "year": 2026,
+    "sku": "HQ4307-201",
+    "title": "Nike Mind 001 Palomino Tar",
+    "brand": "Nike",
+    "date": "2026-12-21",
+    "date_display": "21 décembre 2026",
+    "price": 90,
+    "image_url": "/images/HQ4307-201.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/nike-mind-001-palomino-tar-hq4307-201",
+    "retailers": [
+      {
+        "name": "Nike",
+        "url": "https://www.nike.com/fr/t/mules-davant-match-nike-mind-001-pour-homme-cirlAMAJ/HQ4307-201",
+        "price": "90€"
+      }
+    ]
+  },
+  {
+    "id": "nike-mind-001-wmns-light-orewood-brown-hyper-pink-hq4309-103",
+    "slug": "nike-mind-001-wmns-light-orewood-brown-hyper-pink-hq4309-103",
+    "featured": false,
+    "year": 2026,
+    "sku": "HQ4309-103",
+    "title": "Nike Mind 001 WMNS Light Orewood Brown Hyper Pink",
+    "brand": "Nike",
+    "date": "2026-12-21",
+    "date_display": "21 décembre 2026",
+    "price": 90,
+    "image_url": "/images/HQ4309-103.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/nike-mind-001-wmns-light-orewood-brown-hyper-pink-hq4309-103",
+    "retailers": [
+      {
+        "name": "Nike",
+        "url": "https://www.nike.com/fr/t/mules-davant-match-nike-mind-001-pour-femme-CX8HpGU9/HQ4309-103",
+        "price": "90€"
+      }
+    ]
+  },
+  {
+    "id": "nike-mind-001-electric-green-hq4307-702",
+    "slug": "nike-mind-001-electric-green-hq4307-702",
+    "featured": false,
+    "year": 2026,
+    "sku": "HQ4307-702",
+    "title": "Nike Mind 001 Electric Green",
+    "brand": "Nike",
+    "date": "2026-12-21",
+    "date_display": "21 décembre 2026",
+    "price": 90,
+    "image_url": "/images/HQ4307-702.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/nike-mind-001-electric-green-hq4307-702",
+    "retailers": [
+      {
+        "name": "Nike",
+        "url": "https://www.nike.com/fr/t/mules-davant-match-nike-mind-001-pour-homme-cirlAMAJ/HQ4307-702",
+        "price": "90€"
+      },
+      {
+        "name": "Afew",
+        "url": "https://en.afew-store.com/products/nike-mind-001-lemon-twist-mtlc-platinum-electric-green?variant=54403149889802",
+        "price": "90€"
+      }
+    ]
+  },
+  {
     "id": "nike-air-max-95-big-bubble-gore-tex-baroque-brown-black-io1877-200",
     "slug": "nike-air-max-95-big-bubble-gore-tex-baroque-brown-black-io1877-200",
     "featured": false,
