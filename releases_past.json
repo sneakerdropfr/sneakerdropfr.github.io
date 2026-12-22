@@ -1214,36 +1214,27 @@
     "retailers": []
   },
   {
-    "id": "air-jordan-3-utility-releases-spring-2027",
-    "title": "AIR JORDAN 3 “UTILITY”",
-    "brand": "Jordan Brand",
-    "date": "2027-03-21",
-    "price": "",
-    "image_url": "/images/IX0198-001.jpg",
-    "sku": "IX0198-001",
-    "buy_url": null,
-    "past": true,
-    "colorway": "UTILITY",
-    "year": 2027,
-    "silhouette": "Air Jordan 3",
-    "restocks": [],
-    "retailers": []
-  },
-  {
     "id": "une-nike-sb-dunk-low-prm-wc-spruce-metallic-gold-d-voil-e",
-    "title": "Nike SB Dunk Low “Green Patent”",
+    "title": "Nike SB Dunk Low Pro Champagne",
     "brand": "Nike",
-    "date": "2026-12-31",
-    "price": 130.0,
+    "date": "2026-12-02",
+    "price": 120,
     "image_url": "/images/IQ0431-300.jpg",
     "sku": "IQ0431-300",
     "buy_url": "https://www.nike.com/fr/",
     "past": true,
-    "colorway": "Green Patent",
+    "colorway": "Black Spruce/Metallic Gold",
     "year": 2026,
     "silhouette": "Dunk Low",
     "restocks": [],
-    "retailers": []
+    "retailers": [
+      {
+        "name": "Nike SNKRS",
+        "url": "https://www.nike.com/fr/launch/t/nike-sb-dunk-low-pro-black-spruce-and-metallic-gold",
+        "price": "120€"
+      }
+    ],
+    "wtc_url": "https://www.whentocop.fr/drops/nike-sb-dunk-low-pro-champagne-iq0431-300"
   },
   {
     "id": "nike-air-foamposite-one-mummy-releases-holiday-2026",
@@ -43595,35 +43586,6 @@
     ],
     "description": "La Corteiz x Nike Shox R419 Game Royal affiche les colonnes amorties Shox avec le branding CRTZ exclusif en colorway bleu royal. Sortie le mercredi 30 septembre 2026 à 180€.",
     "colorway": "GAME ROYAL",
-    "past": true
-  },
-  {
-    "id": "corteiz-nike-shox-r419-black-iq9951-002",
-    "sku": "IQ9951-002",
-    "brand": "Nike",
-    "title": "Corteiz x Nike Shox R419 BLACK",
-    "date": "2026-09-30",
-    "price": 180,
-    "year": 2026,
-    "image_url": "/images/IQ9951-002.webp",
-    "wtc_url": "https://www.whentocop.fr/drops/corteiz-nike-shox-r419-black-iq9951-002",
-    "featured": false,
-    "retailers": [
-      {
-        "name": "Nike",
-        "url": "https://www.nike.com/fr/",
-        "price": ""
-      },
-      {
-        "name": "Nike SNKRS",
-        "url": "https://www.nike.com/fr/launch",
-        "price": "180€",
-        "resell": false,
-        "raffle": false
-      }
-    ],
-    "description": "La Corteiz x Nike Shox R419 Black décline la collab CRTZ dans un colorway noir monochrome très sobre. Elle sort le mercredi 30 septembre 2026 au prix de 180€.",
-    "colorway": "BLACK",
     "past": true
   },
   {
