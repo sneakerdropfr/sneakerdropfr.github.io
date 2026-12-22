@@ -5,6 +5,7 @@
 #   1. git pull --ff-only  (pour sitemap.xml, sorties/, fichiers locaux UNIQUEMENT)
 #      ⚠️  releases.json N'EST PAS géré par git ici — il est lu/écrit via API GitHub
 #   2. enrich_new_releases.py --apply  (lit releases.json via API GitHub, push via gh_put)
+#   2.5. Récupération de la dernière version de main (l'étape 2 vient d'y écrire via l'API)
 #   3. Régénération des pages HTML si enrichissement
 #   4. git add + commit + push pour les fichiers locaux uniquement (sorties/, sitemap.xml)
 #      ⚠️  releases.json EXCLU du git add/commit — géré exclusivement via API GitHub
@@ -21,6 +22,23 @@ CHANGED=0
 
 log() {
     echo "${LOG_PREFIX} ${TIMESTAMP} $*"
+}
+
+# Échec d'envoi : journal + alerte Telegram, puis arrêt. Rien n'est forcé : le passage suivant refait le travail.
+alerte() {
+    if [ -n "${ENRICH_ALERTE:-}" ]; then "$ENRICH_ALERTE" "$1"; return; fi   # essais uniquement
+    python3 -c 'import sys; sys.path.insert(0, "/root"); import controle_envois as c; sys.exit(0 if c.telegram(sys.argv[1]) else 1)' "$1" >/dev/null 2>&1
+}
+echec() {
+    log "❌ ÉCHEC : $1"
+    if [ -n "${BASE:-}" ]; then git reset -q --hard "$BASE" || log "  ⚠ copie locale non remise en état"; fi
+    alerte "🔴 enrich_cron.sh : envoi non effectué
+
+$1
+
+Rien n'a été forcé. Le prochain passage refera le travail." || log "  ⚠ alerte Telegram non envoyée"
+    log "=== Pipeline arrêté ==="
+    exit 1
 }
 
 cd "$REPO_DIR"
@@ -55,9 +73,17 @@ if echo "$ENRICH_OUTPUT" | grep -q "champs remplis au total\." && \
     log "→ Des champs ont été enrichis"
 fi
 
+# ── 2.5. Dernière version de main, avant la régénération et le nettoyage ──────
+# Avance rapide uniquement : ne perd aucun commit local et n'écrase aucun fichier modifié (sinon, arrêt).
+log "Récupération de la dernière version de main..."
+SORTIE=$(git fetch origin main 2>&1) || echec "GitHub injoignable après l'enrichissement : $(echo "$SORTIE" | tail -1)"
+git checkout HEAD -- releases.json
+SORTIE=$(git merge --ff-only origin/main 2>&1) || echec "Copie locale impossible à aligner sur main : $(echo "$SORTIE" | tail -1)"
+BASE=$(git rev-parse HEAD)
+log "  copie locale alignée sur main ($(git rev-parse --short HEAD))"
+
 # ── 3. Régénération des pages HTML si enrichissement ────────────────────────
-# releases.json est relu depuis le fichier local (synchronisé par le script précédent)
-# Pour la génération HTML, on utilise le fichier local mis à jour via git pull
+# releases.json est relu depuis le fichier local, aligné sur main à l'étape 2.5
 if [ "$CHANGED" -eq 1 ]; then
     log "Régénération des pages HTML..."
     python3 -c "
@@ -150,9 +176,13 @@ else
     else
         COMMIT_MSG="pages: régénération pages statiques — $(date '+%Y-%m-%d %H:%M')"
     fi
-    git commit -m "$COMMIT_MSG" 2>&1 | \
-        while IFS= read -r line; do log "  git: $line"; done
-    git push 2>&1 | while IFS= read -r line; do log "  git: $line"; done
+    # Si GitHub a changé depuis l'étape 2.5, le contrôle avant commit ou l'envoi refuse : on s'arrête là.
+    if SORTIE=$(git commit -m "$COMMIT_MSG" 2>&1); then CODE=0; else CODE=$?; fi
+    echo "$SORTIE" | tail -20 | while IFS= read -r line; do log "  git: $line"; done
+    [ "$CODE" -eq 0 ] || echec "Commit refusé : $(echo "$SORTIE" | tail -1)"
+    if SORTIE=$(git push origin HEAD:main 2>&1); then CODE=0; else CODE=$?; fi
+    echo "$SORTIE" | sed -E 's#://[^@/ ]+@#://***@#g' | while IFS= read -r line; do log "  git: $line"; done
+    [ "$CODE" -eq 0 ] || echec "Envoi refusé par GitHub (main a peut-être changé entre-temps)"
     log "✅ Push effectué (releases.json exclu)"
 fi
 
