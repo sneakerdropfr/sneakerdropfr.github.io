@@ -59,8 +59,12 @@ def gh_put(file, data, sha, message, branch):
         import sys; sys.path.append('/root')
         from controle_envois import controler
         controler(file, json.dumps(data, ensure_ascii=False, indent=2), branch, 'enrich_new_releases.py')
-    except Exception:
-        pass
+    except Exception as e:  # controle en panne : journal + Telegram, l'envoi continue
+        try:
+            from alerte_controle import signaler
+            signaler('enrich_new_releases.py', branch, file, '%s : %s' % (type(e).__name__, e))
+        except Exception as e2:
+            print('CONTROLE EN PANNE :', type(e).__name__, '| alerte impossible :', type(e2).__name__)
     content_b64 = base64.b64encode(json.dumps(data, ensure_ascii=False, indent=2).encode()).decode()
     body = json.dumps({'message': message, 'content': content_b64, 'sha': sha, 'branch': branch}).encode()
     req = urllib.request.Request(
