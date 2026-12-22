@@ -257,7 +257,7 @@
     "id": "air-max-95-g",
     "title": "AIR MAX 95 G",
     "brand": "Nike",
-    "date": "TBD",
+    "date": "2025-12-22",
     "price": 199.0,
     "image_url": "/images/HV4696-600.jpg",
     "sku": "HV4696-600",
@@ -934,7 +934,7 @@
     "id": "nike-air-zoom-huarache-2k4-knicks-pe-releases-fall-2026",
     "title": "Nike Air Zoom Huarache 2K4 “Knicks” PE",
     "brand": "Nike",
-    "date": "TBD",
+    "date": "2026-09-10",
     "price": "",
     "image_url": "/images/IV0345-001.jpg",
     "sku": "IV0345-001",
@@ -3540,7 +3540,7 @@
     "hype_score": 60,
     "silhouette": "Nike Mind 001",
     "year": 2026,
-    "image_url": ""
+    "image_url": "/images/HQ4307-300.jpg"
   },
   {
     "id": "nike-mind-001-backened-blue",
@@ -3584,7 +3584,7 @@
     "silhouette": "Nike Mind 001",
     "year": 2026,
     "colorway": "Green",
-    "image_url": ""
+    "image_url": "/images/HQ4309-300.jpg"
   },
   {
     "id": "nike-mind-002-wmns-light-violet-ore",
@@ -3606,7 +3606,7 @@
     "silhouette": "Nike Mind 002",
     "year": 2026,
     "colorway": "Violet",
-    "image_url": ""
+    "image_url": "/images/HQ4310-200.jpg"
   },
   {
     "id": "nike-mind-002-thunder-blue",
@@ -30604,7 +30604,7 @@
     "brand": "Crocs",
     "date": "2026-07-14",
     "price": "70 €",
-    "image_url": "https://media.crocs.com/images/t_standard/f_auto%2Cq_auto/products/212134_90H_ALT100/crocs-mario-classic-clog-multi-side-view",
+    "image_url": "/images/212134-90H.jpg",
     "retailers": [
       {
         "name": "Snipes",
@@ -30623,7 +30623,7 @@
     "brand": "Crocs",
     "date": "2026-07-14",
     "price": "80 €",
-    "image_url": "https://media.crocs.com/images/t_standard/f_auto%2Cq_auto/products/212137_90H_ALT100/crocs-princess-peach-platform-clog-multi-side-view",
+    "image_url": "/images/212137-90H.jpg",
     "retailers": [
       {
         "name": "Snipes",
@@ -30643,7 +30643,7 @@
     "brand": "Crocs",
     "date": "2026-07-14",
     "price": "70 €",
-    "image_url": "https://media.crocs.com/images/t_standard/f_auto%2Cq_auto/products/212135_90H_ALT100/crocs-bowser-classic-clog-multi-side-view",
+    "image_url": "/images/212135-90H.jpg",
     "retailers": [
       {
         "name": "Snipes",
@@ -30674,7 +30674,7 @@
     "brand": "Nike",
     "date": "2026-07-14",
     "price": "135 €",
-    "image_url": "https://www.dtlr.com/cdn/shop/files/nike_IU7360_20600_W020.jpg?v=1783631934",
+    "image_url": "/images/IU7360-600.jpg",
     "retailers": [],
     "sku": "",
     "colorway": "University Red",
@@ -30686,7 +30686,7 @@
     "brand": "Crocs",
     "date": "2026-07-15",
     "price": "70 €",
-    "image_url": "https://media.crocs.com/images/t_standard/f_auto%2Cq_auto/products/212136_90H_ALT100/crocs-yoshi-classic-clog-multi-side-view",
+    "image_url": "/images/212136-90H.jpg",
     "retailers": [
       {
         "name": "Snipes",
@@ -30705,7 +30705,7 @@
     "brand": "Adidas",
     "date": "2026-07-15",
     "price": "150 €",
-    "image_url": "https://www.overkillshop.com/cdn/shop/files/KI1521_1.jpg?v=1783338235&width=5000",
+    "image_url": "/images/KI1521.jpg",
     "retailers": [],
     "sku": "KI1521",
     "colorway": "White/Grey/Silver",
@@ -30717,7 +30717,7 @@
     "brand": "Adidas",
     "date": "2026-07-15",
     "price": "150 €",
-    "image_url": "https://www.overkillshop.com/cdn/shop/files/KK2240_1.jpg?v=1783338539&width=5000",
+    "image_url": "/images/KK2240.jpg",
     "retailers": [],
     "sku": "KK2240",
     "colorway": "Black",
@@ -30729,7 +30729,7 @@
     "brand": "New Balance",
     "date": "2026-07-15",
     "price": "120 €",
-    "image_url": "https://justfreshkicks.com/wp-content/uploads/2026/07/new-balance-204v-fan-blue-u204vcmv-1.webp",
+    "image_url": "/images/U204VCMV.jpg",
     "retailers": [],
     "sku": "U204VCMV",
     "colorway": "Blue",
@@ -30741,7 +30741,7 @@
     "brand": "New Balance",
     "date": "2026-07-15",
     "price": "120 €",
-    "image_url": "https://justfreshkicks.com/wp-content/uploads/2026/07/new-balance-204v-neo-flame-u204vmcv-1.webp",
+    "image_url": "/images/U204VMCV.jpg",
     "retailers": [],
     "sku": "U204VMCV",
     "year": 2026
@@ -35495,7 +35495,7 @@
     "date": "2026-06-08",
     "price": 90,
     "colorway": "White Speed Red",
-    "image_url": "",
+    "image_url": "/images/HQ4307-101.jpg",
     "sku": "HQ4307-101",
     "retailers": [
       {
@@ -35530,7 +35530,7 @@
     "date": "2026-06-08",
     "price": 90,
     "colorway": "Light Smoke Grey",
-    "image_url": "",
+    "image_url": "/images/HQ4307-003.jpg",
     "sku": "HQ4307-003",
     "retailers": [
       {
@@ -35670,7 +35670,7 @@
     "date": "2026-06-08",
     "price": 140,
     "colorway": "Light Smoke Grey",
-    "image_url": "",
+    "image_url": "/images/HQ4310-003.jpg",
     "sku": "HQ4310-003",
     "retailers": [
       {
@@ -38445,7 +38445,7 @@
     "date": "2026-07-19",
     "price": 100,
     "year": 2026,
-    "image_url": "",
+    "image_url": "/images/UN340WVS.jpg",
     "wtc_url": "https://www.whentocop.fr/drops/new-balance-numeric-340-white-navy-un340wvs",
     "retailers": [],
     "featured": false,
@@ -38459,7 +38459,7 @@
     "date": "2026-07-19",
     "price": 100,
     "year": 2026,
-    "image_url": "",
+    "image_url": "/images/UN340YRW.jpg",
     "wtc_url": "https://www.whentocop.fr/drops/new-balance-numeric-340-black-white-un340yrw",
     "retailers": [],
     "featured": false,
@@ -38473,7 +38473,7 @@
     "date": "2026-07-19",
     "price": 100,
     "year": 2026,
-    "image_url": "",
+    "image_url": "/images/UN340NBA.jpg",
     "wtc_url": "https://www.whentocop.fr/drops/new-balance-nb-numeric-340-zinc-blue-nb-navy-un340nba",
     "retailers": [],
     "featured": false,
@@ -39249,7 +39249,7 @@
   },
   {
     "id": "nike-mind-001-old-royal",
-    "sku": "",
+    "sku": "HQ4309-400",
     "title": "Nike Mind 001 WMNS Old Royal",
     "brand": "Nike",
     "date": "2026-07-28",
@@ -39270,7 +39270,7 @@
   },
   {
     "id": "nike-mind-001-pink-smoke",
-    "sku": "",
+    "sku": "HQ4309-601",
     "title": "Nike Mind 001 WMNS Pink Smoke",
     "brand": "Nike",
     "date": "2026-07-28",
@@ -39811,7 +39811,7 @@
   },
   {
     "id": "brain-dead-crocs-echo-2-astro-blue-213557-5ep",
-    "sku": "",
+    "sku": "213557-5EP",
     "title": "Brain Dead x Crocs Echo II Astro Blue",
     "brand": "Crocs",
     "date": "2026-07-31",
