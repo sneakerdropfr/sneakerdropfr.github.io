@@ -4,11 +4,11 @@
 # Pipeline :
 #   1. git pull --ff-only  (pour sitemap.xml, sorties/, fichiers locaux UNIQUEMENT)
 #      ⚠️  releases.json N'EST PAS géré par git ici — il est lu/écrit via API GitHub
-#   2. enrich_new_releases.py --apply  (lit releases.json via API GitHub, push via gh_put)
+#   2. enrich_new_releases.py --apply  (releases.json et releases_past.json, via API GitHub, sur chaque branche)
 #   2.5. Récupération de la dernière version de main (l'étape 2 vient d'y écrire via l'API)
 #   3. Régénération des pages HTML si enrichissement
 #   4. git add + commit + push pour les fichiers locaux uniquement (sorties/, sitemap.xml)
-#      ⚠️  releases.json EXCLU du git add/commit — géré exclusivement via API GitHub
+#      ⚠️  releases.json et releases_past.json EXCLUS du git add/commit : via API GitHub, sur les deux branches
 #
 # Cron recommandé (toutes les 6h) :
 #   0 */6 * * * /bin/bash /var/www/sneakerdropfr/enrich_cron.sh >> /var/log/enrich_cron.log 2>&1
@@ -52,7 +52,7 @@ git fetch origin 2>&1 | while IFS= read -r line; do log "  git: $line"; done
 git checkout origin/main -- sitemap.xml sorties/ 2>/dev/null || true
 # git pull uniquement pour les autres fichiers (pas releases.json)
 # releases.json local n'est jamais une source de vérité : on jette toute modif locale (pas de stash)
-git checkout -- releases.json 2>/dev/null || true
+git checkout -- releases.json releases_past.json 2>/dev/null || true
 git pull --ff-only 2>&1 | while IFS= read -r line; do log "  git: $line"; done || {
     log "  ⚠ ff-only impossible, reset hard sur origin/main (hors releases.json)"
     git fetch origin
@@ -157,18 +157,18 @@ fi
 
 # ── 4. git add + commit + push (SANS releases.json) ──────────────────────────
 # releases.json est géré exclusivement via API GitHub — ne jamais le commiter ici
-log "Vérification des changements locaux (sorties/, sitemap.xml, releases_past.json)..."
+log "Vérification des changements locaux (sorties/, sitemap.xml)..."
 
 # S'assurer que releases.json n'est pas dans le staging
 git reset HEAD releases.json 2>/dev/null || true
 git checkout -- releases.json 2>/dev/null || true
 
-if git diff --quiet sorties/ sitemap.xml releases_past.json 2>/dev/null && \
-   git diff --cached --quiet sorties/ sitemap.xml releases_past.json 2>/dev/null; then
+if git diff --quiet sorties/ sitemap.xml 2>/dev/null && \
+   git diff --cached --quiet sorties/ sitemap.xml 2>/dev/null; then
     log "✓ Aucun changement local à commiter"
 else
-    log "Commit + push (sorties/, sitemap.xml, releases_past.json uniquement)..."
-    git add sorties/ sitemap.xml releases_past.json 2>/dev/null || true
+    log "Commit + push (sorties/, sitemap.xml uniquement)..."
+    git add sorties/ sitemap.xml 2>/dev/null || true
     git reset HEAD releases.json 2>/dev/null || true  # sécurité supplémentaire
     # [skip ci] sauf si des pages statiques (sorties/) ont été régénérées → ce commit doit déclencher le déploiement
     if git diff --cached --quiet -- sorties/; then

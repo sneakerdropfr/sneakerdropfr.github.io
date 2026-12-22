@@ -42,6 +42,18 @@ def log(msg):
     print(f"{LOG_PREFIX} {datetime.now().strftime('%H:%M:%S')} {msg}", flush=True)
 
 
+def alerte(msg):
+    """Journal + Telegram. Une alerte impossible n'arrête jamais le script."""
+    log(f"ALERTE : {msg}")
+    try:
+        sys.path.append('/root')
+        from controle_envois import telegram
+        if not telegram('🔴 enrich_new_releases.py\n\n' + msg):
+            log('alerte Telegram non envoyée')
+    except Exception as e:
+        log(f'alerte Telegram impossible : {type(e).__name__}')
+
+
 # ── API GitHub ────────────────────────────────────────────────────────────────
 
 def gh_get(file, branch='perplexity'):
@@ -51,6 +63,10 @@ def gh_get(file, branch='perplexity'):
     )
     with urllib.request.urlopen(req, timeout=15) as r:
         meta = json.loads(r.read())
+    if not meta.get('content'):  # plus de 1 Mo : GitHub ne donne le contenu que par l'API blobs
+        req = urllib.request.Request(f'https://api.github.com/repos/{REPO}/git/blobs/{meta["sha"]}', headers=dict(req.header_items()))
+        with urllib.request.urlopen(req, timeout=60) as r:
+            meta['content'] = json.loads(r.read())['content']
     return json.loads(base64.b64decode(meta['content']).decode()), meta['sha']
 
 
@@ -72,23 +88,9 @@ def gh_put(file, data, sha, message, branch):
         data=body, method='PUT',
         headers={'Authorization': f'token {GH_TOKEN}', 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json'}
     )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            return json.loads(r.read())['content']['sha'][:8]
-    except urllib.error.HTTPError as e:
-        if e.code in (409, 422):
-            time.sleep(3)
-            _, sha2 = gh_get(file, branch)
-            content_b64 = base64.b64encode(json.dumps(data, ensure_ascii=False, indent=2).encode()).decode()
-            body2 = json.dumps({'message': message, 'content': content_b64, 'sha': sha2, 'branch': branch}).encode()
-            req2 = urllib.request.Request(
-                f'https://api.github.com/repos/{REPO}/contents/{file}',
-                data=body2, method='PUT',
-                headers={'Authorization': f'token {GH_TOKEN}', 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json'}
-            )
-            with urllib.request.urlopen(req2, timeout=15) as r2:
-                return json.loads(r2.read())['content']['sha'][:8]
-        raise
+    # Fichier modifié entre-temps : GitHub refuse (409). L'appelant relit et recalcule, on ne force jamais.
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read())['content']['sha'][:8]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -308,6 +310,35 @@ def enrich_release(r: dict) -> tuple[dict, list]:
 # MAIN
 # ─────────────────────────────────────────────────────────────────────────────
 
+def enrich_branch(file, branch, args):
+    """
+    Complète un fichier sur une branche. En cas d'échec ou de changement entre-temps, relit et recalcule (3 essais).
+    Retourne (réussi, nb d'entrées enrichies).
+    """
+    for essai in (1, 2, 3):
+        try:
+            data, sha = gh_get(file, branch)
+            count = 0
+            for r in data:
+                if not r.get("colorway") or not r.get("silhouette") or not r.get("year"):
+                    r, changes = enrich_release(r)
+                    if changes:
+                        count += 1
+                        if args.verbose or not args.apply:
+                            log(f"  [{r.get('id')}] → {', '.join(changes)}")
+            if args.apply and count:
+                gh_put(file, data, sha,
+                       f'[skip ci] enrich: {file[:-5]} colorway/silhouette/year — {datetime.utcnow().strftime("%Y-%m-%d %H:%M")}',
+                       branch)
+            log(f"{file} sur {branch} : {len(data)} entrées, {count} enrichie(s)")
+            return True, count
+        except Exception as e:
+            log(f"{file} sur {branch}, essai {essai} : {type(e).__name__} {e}")
+            if essai < 3:
+                time.sleep(3 * essai)
+    return False, 0
+
+
 def main():
     parser = argparse.ArgumentParser(description="Enrichissement automatique releases")
     parser.add_argument("--apply", action="store_true", help="Applique les modifications (sans : dry-run)")
@@ -316,77 +347,20 @@ def main():
 
     total_enriched = 0
 
-    # ── releases.json : via API GitHub (perplexity + main) ──────────────────
-    log("Lecture releases.json via API GitHub (branch perplexity)...")
-    try:
-        releases, sha_p = gh_get('releases.json', 'perplexity')
-        log(f"  {len(releases)} entrées chargées")
-    except Exception as e:
-        log(f"  ✗ Impossible de lire releases.json : {e}")
-        releases = []
-        sha_p = None
-
-    needs_enrich = [r for r in releases if not r.get("colorway") or not r.get("silhouette") or not r.get("year")]
-    log(f"  {len(needs_enrich)}/{len(releases)} entrées à enrichir")
-
-    enriched_count = 0
-    for r in releases:
-        if not r.get("colorway") or not r.get("silhouette") or not r.get("year"):
-            r, changes = enrich_release(r)
-            if changes:
-                enriched_count += 1
-                total_enriched += 1
-                if args.verbose or not args.apply:
-                    log(f"  [{r.get('id')}] → {', '.join(changes)}")
-
-    log(f"  → {enriched_count} entrées enrichies")
-
-    if args.apply and enriched_count > 0 and sha_p:
-        log("  Push releases.json → perplexity...")
-        try:
-            new_sha = gh_put('releases.json', releases, sha_p,
-                             f'[skip ci] enrich: colorway/silhouette/year — {datetime.utcnow().strftime("%Y-%m-%d %H:%M")}',
-                             'perplexity')
-            log(f"  ✓ perplexity SHA={new_sha}")
-        except Exception as e:
-            log(f"  ✗ Erreur push perplexity : {e}")
-            new_sha = None
-
-        log("  Push releases.json → main...")
-        try:
-            _, sha_m = gh_get('releases.json', 'main')
-            gh_put('releases.json', releases, sha_m,
-                   f'[skip ci] enrich: colorway/silhouette/year — {datetime.utcnow().strftime("%Y-%m-%d %H:%M")}',
-                   'main')
-            log("  ✓ main")
-        except Exception as e:
-            log(f"  ✗ Erreur push main : {e}")
-
-    # ── releases_past.json : fichier local uniquement ─────────────────────────
-    past_path = os.path.join(ROOT, "releases_past.json")
-    if os.path.exists(past_path):
-        with open(past_path, encoding="utf-8") as f:
-            past = json.load(f)
-
-        needs_past = [r for r in past if not r.get("colorway") or not r.get("silhouette") or not r.get("year")]
-        log(f"\nreleases_past.json : {len(needs_past)}/{len(past)} entrées à enrichir")
-
-        enriched_past = 0
-        for r in past:
-            if not r.get("colorway") or not r.get("silhouette") or not r.get("year"):
-                r, changes = enrich_release(r)
-                if changes:
-                    enriched_past += 1
-                    total_enriched += 1
-                    if args.verbose or not args.apply:
-                        log(f"  [{r.get('id')}] → {', '.join(changes)}")
-
-        log(f"  → {enriched_past} entrées enrichies")
-
-        if args.apply and enriched_past > 0:
-            with open(past_path, "w", encoding="utf-8") as f:
-                json.dump(past, f, ensure_ascii=False, indent=2)
-            log("  ✓ releases_past.json sauvegardé localement")
+    # ── Chaque fichier est lu, complété et écrit séparément sur chaque branche ──
+    # Une branche n'est jamais recopiée sur l'autre. enrich_cron.sh n'envoie plus ces fichiers.
+    echecs = []
+    for file in ('releases.json', 'releases_past.json'):
+        res = {b: enrich_branch(file, b, args) for b in ('perplexity', 'main')}
+        total_enriched += max(n for _, n in res.values())
+        rate = [b for b, (ok, _) in res.items() if not ok]
+        if len(rate) == 1:
+            reussi = next(b for b in res if b not in rate)
+            echecs.append(f"{file} : traité sur {reussi}, pas sur {rate[0]}. Les deux branches peuvent différer.")
+        elif rate:
+            echecs.append(f"{file} : aucune branche traitée.")
+    if echecs:
+        alerte("\n".join(echecs) + "\nLe prochain passage refera le travail.")
 
     if not args.apply:
         log(f"\nDry-run terminé — {total_enriched} enrichissements possibles. Relancer avec --apply pour appliquer.")
