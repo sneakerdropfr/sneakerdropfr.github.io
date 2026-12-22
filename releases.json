@@ -214,12 +214,20 @@
     "wtc_url": "https://www.whentocop.fr/drops/corteiz-nike-shox-r419-black-iq9951-002",
     "retailers": [
       {
+        "name": "Corteiz",
+        "url": "https://r419.com/",
+        "price": "180€",
+        "date": "2026-12-25"
+      },
+      {
         "name": "Nike SNKRS",
         "url": "https://www.nike.com/fr/launch",
-        "price": "180€"
+        "price": "180€",
+        "date": "2026-12-30"
       }
     ],
-    "colorway": "BLACK"
+    "colorway": "BLACK",
+    "editorial": "Deux ventes sont prévues en France : chez Corteiz le 25 décembre 2026, puis sur Nike SNKRS le 30 décembre 2026."
   },
   {
     "id": "nike-kobe-6-protro-coals-io6261-001",
@@ -264,28 +272,6 @@
     "silhouette": "Kobe 6"
   },
   {
-    "id": "air-jordan-4-retro-wild-west-ja3588-200",
-    "slug": "air-jordan-4-retro-wild-west-ja3588-200",
-    "featured": false,
-    "year": 2026,
-    "sku": "JA3588-200",
-    "title": "Air Jordan 4 Retro Wild West",
-    "brand": "Air Jordan",
-    "date": "2026-12-26",
-    "date_display": "26 décembre 2026",
-    "price": 350,
-    "image_url": "/images/JA3588-200.webp",
-    "wtc_url": "https://www.whentocop.fr/drops/air-jordan-4-retro-wild-west-ja3588-200",
-    "retailers": [
-      {
-        "name": "Nike SNKRS",
-        "url": "https://www.nike.com/fr/launch",
-        "price": "350€"
-      }
-    ],
-    "silhouette": "Air Jordan 4"
-  },
-  {
     "id": "air-jordan-1-high-wmns-antique-silver-ix6373-005",
     "slug": "air-jordan-1-high-wmns-antique-silver-ix6373-005",
     "featured": false,
@@ -312,6 +298,31 @@
     ],
     "silhouette": "Air Jordan 1",
     "colorway": "Silver"
+  },
+  {
+    "id": "air-jordan-4-retro-wild-west-ja3588-200",
+    "slug": "air-jordan-4-retro-wild-west-ja3588-200",
+    "featured": false,
+    "year": 2026,
+    "sku": "JA3588-200",
+    "title": "Air Jordan 4 Retro Wild West",
+    "brand": "Air Jordan",
+    "date": "2026-12-30",
+    "date_display": "30 décembre 2026",
+    "price": 350,
+    "image_url": "/images/JA3588-200.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/air-jordan-4-retro-wild-west-ja3588-200",
+    "retailers": [
+      {
+        "name": "Nike SNKRS",
+        "url": "https://www.nike.com/fr/launch/t/air-jordan-4-bin-23-wild-wild-west",
+        "price": "350€",
+        "date": "2026-12-30",
+        "time": "09:00"
+      }
+    ],
+    "silhouette": "Air Jordan 4",
+    "editorial": "Vente sur Nike SNKRS le 30 décembre 2026 à 9 h, heure de Paris."
   },
   {
     "id": "nike-air-force-1-low-protro-lenticular-snakeskin-iv4920-001",
