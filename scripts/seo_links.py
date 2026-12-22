@@ -44,6 +44,16 @@ def clean_title(t):
     return re.sub(r"\s+", " ", (t or "").replace("\xa0", " ")).strip()
 
 
+def prochaine_vente(e, today):
+    """Paire passée mais encore en vente plus tard dans un magasin (retailers[].date) : date de la prochaine vente."""
+    d = e.get("date") or ""
+    if e.get("past") or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) or d >= today:
+        return e
+    ds = sorted(str(r.get("date")) for r in e.get("retailers") or []
+                if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(r.get("date") or "")) and str(r.get("date")) >= today)
+    return dict(e, date=ds[0]) if ds else e
+
+
 def collect():
     today = date.today().isoformat()
     seen, up, past = set(), [], []
@@ -54,6 +64,7 @@ def collect():
         if not os.path.exists(os.path.join(ROOT, "sorties", i + ".html")):
             continue
         seen.add(i)
+        e = prochaine_vente(e, today)
         d = e.get("date") or "TBD"
         (up if d == "TBD" or d >= today else past).append(e)
     up.sort(key=lambda e: (e.get("date") in (None, "", "TBD"), e.get("date") or ""))

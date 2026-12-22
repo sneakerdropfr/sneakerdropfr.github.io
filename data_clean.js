@@ -13,6 +13,21 @@
     if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return true;
     return d>=new Date().toISOString().slice(0,10) && !num(e.price);
   }
+  /* Paire vendue plusieurs fois : une fois sa semaine passee, on affiche la prochaine vente d'un magasin (retailers[].date) */
+  var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  function iso(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  function vente(e){
+    var re=/^\d{4}-\d{2}-\d{2}$/, n=new Date(), auj=iso(n), i, ds=[], d='';
+    var lundi=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7));
+    if(e.past||!re.test(e.date||'')||e.date>=lundi||!Array.isArray(e.retailers)) return e;
+    for(i=0;i<e.retailers.length;i++){ var x=e.retailers[i]&&e.retailers[i].date; if(re.test(x||'')&&x>=lundi) ds.push(x); }
+    if(!ds.length) return e;
+    ds.sort();
+    for(i=0;i<ds.length&&!d;i++){ if(ds[i]>=auj) d=ds[i]; }
+    d=d||ds[ds.length-1];
+    var p=d.split('-');
+    return Object.assign({},e,{date:d,date_display:parseInt(p[2],10)+' '+MOIS[p[1]-1]+' '+p[0]});
+  }
   function clean(x,ms){
     if(Array.isArray(x)){
       var out=[];
@@ -25,6 +40,7 @@
           }
           if(ms.indexOf(v.id)>=0||incomplete(v)) continue;
         }
+        if(v&&v.id) v=vente(v);
         out.push(clean(v,ms));
       }
       return out;

@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """SneakerDropFR — tâches planifiées (pages publiques WhenToCop uniquement, aucun token WTC/Cloudflare).
 
-Usage : python3 sneakerdrop_jobs.py <week|daily|releases8|restocks> [--dry-run]
+Usage : python3 sneakerdrop_jobs.py <week|daily|releases8|restocks|dates> [--dry-run [--jour=AAAA-MM-JJ]]
   week      : semaine en cours → ajoute les paires WTC manquantes, complète les retailers, reconstruit weekly_data.json
-  daily     : lot de 10 fiches (curseur cursor.json) → date/prix si fiche sans retailers, nouveaux retailers, purge passées
+  daily     : lot de 10 fiches (curseur cursor.json) → date/prix si fiche sans retailers, nouveaux retailers, purge passées, puis lance « dates »
   releases8 : ajoute les drops WTC des 8 prochaines semaines absents de releases.json
   restocks  : rafraîchit les fiches existantes de restocks.json (retire les passées, complète les retailers)
+  dates     : compare toutes les sorties à venir avec WhenToCop → alertes_dates.json (aucune date corrigée, alerte Telegram envoyée par le VPS)
+
+Purge : une paire part à l'archive après la dernière date de vente de ses magasins (retailers[].date) ; sans ces dates, d'après sa date.
+--jour simule une autre date ; refusé sans --dry-run.
 
 GitHub via `gh api` (accès GitHub intégré, api_credentials=['github']). Push perplexity ET main, commits [skip ci].
 
@@ -32,12 +36,16 @@ CANON = {'air jordan': 'Air Jordan', 'new balance': 'New Balance', 'nike': 'Nike
 CLOTHING = re.compile(r'\b(hoodie|shirt|t-shirt|pants?|tee|jacket|cap|hat|socks?|shorts|jersey|sweater|fleece|vest|crewneck|bag|beanie|sweatpants|joggers?|sweatshirt|trousers|tracksuit|hoodies|long-sleeve)\b', re.I)
 BANNED_SKUS = {'KK2600', 'KK2599', 'KJ2419'}
 LOCKED_SKUS = {'HV0823-101', 'KJ4289'}
-BANNED_RETAILERS = {'stockx', 'goat', 'limited resell', 'klekt', 'restocks', 'laced', 'stadium goods', 'flight club', 'alias', 'bump'}
+BANNED_RETAILERS = {'stockx', 'goat', 'limited resell', 'klekt', 'restocks', 'laced', 'stadium goods', 'flight club', 'alias', 'bump', 'geturbrick'}
 AWIN_AFFID = '2855487'
 AWIN_MIDS = {'bstn': '104979', 'solebox': '20964', 'snipes': '122628'}
 GENERIC_URL = re.compile(r'/c/sneakers|/men/all|/women/all|prefn1=|/search\?|/collections/|\?q=|/all-products|/latest/|/fr-fr/c/|/en/c/', re.I)
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 TODAY = datetime.now(ZoneInfo('Europe/Paris')).date()
+_JOUR = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--jour=')), None)
+if _JOUR:
+    if not DRY: print('--jour exige --dry-run'); sys.exit(2)
+    TODAY = datetime.strptime(_JOUR, '%Y-%m-%d').date()
 LUNDI = TODAY - timedelta(days=TODAY.weekday())
 DIMANCHE = LUNDI + timedelta(days=6)
 
@@ -303,6 +311,25 @@ def merge_retailers(entry, found):
 def slug_of(e):
     return e.get('slug') or (e.get('wtc_url') or '').split('/drops/')[-1].strip('/') or ''
 
+def sale_dates(e):
+    """Dates de vente connues (paire puis magasins), au format AAAA-MM-JJ, triées."""
+    ds = [e.get('date')] + [r.get('date') for r in e.get('retailers') or []]
+    return sorted({str(d) for d in ds if re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(d or ''))})
+
+def last_sale(e):
+    """Dernière date de vente. Sans date de magasin : la date de la paire, comme avant."""
+    ds = sale_dates(e)
+    return ds[-1] if ds and str(e.get('date') or '') not in ('TBD', '?', '') else str(e.get('date') or '')
+
+def week_entry(e):
+    """Copie pour la semaine en cours, à la date de vente de cette semaine ; None si aucune vente cette semaine."""
+    ds = [d for d in sale_dates(e) if str(LUNDI) <= d <= str(DIMANCHE)]
+    if not ds: return None
+    x = dict(e)
+    if x.get('date') not in ds:
+        x['date'] = ds[0]; y, m, dd = ds[0].split('-'); x['date_display'] = f'{int(dd)} {MOIS[int(m) - 1]} {y}'
+    return x
+
 def sort_key(x): return (x.get('date') in ('', 'TBD', None, '?'), x.get('date') or '')
 
 
@@ -334,7 +361,7 @@ def job_week():
         push_json('releases.json', rel, f'[skip ci] feat: semaine {LUNDI:%d/%m} — {len(added)} paire(s), {ret_added} retailer(s) WTC')
     # weekly_data.json = fiches releases.json de la semaine en cours
     wk_old = gh_json('weekly_data.json') or {}
-    drops = sorted([dict(e) for e in rel if str(LUNDI) <= str(e.get('date', '')) <= str(DIMANCHE)], key=sort_key)
+    drops = sorted([x for x in map(week_entry, rel) if x], key=sort_key)
     label = f"{LUNDI.day}{'' if LUNDI.month == DIMANCHE.month else ' ' + MOIS[LUNDI.month - 1]} – {DIMANCHE.day} {MOIS[DIMANCHE.month - 1]} {DIMANCHE.year}"
     wk = {'week_start': str(LUNDI), 'week_end': str(DIMANCHE), 'label': label, 'drops': drops,
           'generated_at': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')}
@@ -363,7 +390,7 @@ def job_daily():
     rel = gh_json('releases.json', 'perplexity')
     cur = gh_json('cursor.json', 'perplexity') or {'offset': 0}
     before = len(rel)
-    keep = lambda r: str(r.get('date', '')) in ('TBD', '?', '') or str(r.get('date', '')) >= str(LUNDI)
+    keep = lambda r: str(r.get('date', '')) in ('TBD', '?', '') or last_sale(r) >= str(LUNDI)
     gone = [r for r in rel if not keep(r)]
     rel = [r for r in rel if keep(r)]
     seen_s, seen_t, dedup = set(), set(), []
@@ -399,6 +426,34 @@ def job_daily():
     if not DRY:
         cur['offset'] = nxt; gh_put('cursor.json', json.dumps(cur, indent=2).encode(), f'[skip ci] cursor: {nxt}', 'perplexity')
     print(f'RÉSUMÉ daily : lot {off}→{nxt} ({len(batch)} fiches, {missing} sans page WTC), {purged} purgée(s), changements={changes or "aucun"}')
+
+
+def job_dates():
+    """Compare nos dates à venir avec la date de sortie principale de WhenToCop (pas celle de chaque magasin).
+    Ne corrige rien : écrit les écarts dans alertes_dates.json (perplexity), lu par le VPS qui prévient sur Telegram."""
+    print(f'[dates] {TODAY}')
+    rel = gh_json('releases.json')
+    todo = [e for e in rel if str(e.get('date') or '') in ('TBD', '?', '') or last_sale(e) >= str(TODAY)]
+    ecarts, non_verif, ok = [], [], 0
+    for e in todo:
+        sku, lien = e.get('sku') or '?', e.get('wtc_url') or ''
+        if not lien: non_verif.append({'sku': sku, 'raison': 'pas de lien WhenToCop'}); continue
+        d = wtc_detail(slug_of(e))
+        theirs = str((d or {}).get('dropDate') or '')[:10]
+        if not theirs:
+            non_verif.append({'sku': sku, 'raison': 'page absente' if d is None else 'date absente' if d else 'page illisible', 'lien': lien}); continue
+        ours = str(e.get('date') or 'TBD')
+        if ours == theirs: ok += 1; continue
+        ecarts.append({'sku': sku, 'titre': e.get('title') or '', 'notre_date': ours, 'date_wtc': theirs, 'lien': lien})
+        print(f"  ÉCART {sku} : nous {ours}, WhenToCop {theirs} | {lien}")
+    for n in non_verif: print(f"  non vérifiée : {n['sku']} ({n['raison']})")
+    # Aucune date lue alors qu'il y avait des pages à lire : WhenToCop bloqué ou structure changée
+    bloque = not ok and not ecarts and any(n.get('lien') for n in non_verif)
+    out = {'jour': str(TODAY), 'genere_le': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'statut': 'bloque' if bloque else 'ok',
+           'a_jour': ok, 'ecarts': ecarts, 'non_verifiees': non_verif}
+    if DRY: print('  [dry-run] alertes_dates.json non poussé')
+    else: gh_put('alertes_dates.json', json.dumps(out, ensure_ascii=False, indent=2).encode(), f'[skip ci] dates: {len(ecarts)} écart(s) avec WhenToCop', 'perplexity')
+    print(f'RÉSUMÉ dates : {len(todo)} sorties à venir, {ok} à jour, {len(ecarts)} écart(s), {len(non_verif)} non vérifiée(s){", WhenToCop illisible" if bloque else ""}')
 
 
 def job_releases8():
@@ -450,10 +505,14 @@ def job_restocks():
 
 
 if __name__ == '__main__':
-    jobs = {'week': job_week, 'daily': job_daily, 'releases8': job_releases8, 'restocks': job_restocks}
+    jobs = {'week': job_week, 'daily': job_daily, 'releases8': job_releases8, 'restocks': job_restocks, 'dates': job_dates}
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args or args[0] not in jobs: print(__doc__); sys.exit(2)
     for a in args: jobs[a]()
+    # Vérification des dates chaque nuit, à la suite de daily : une erreur ici ne bloque pas la mise en ligne
+    if 'daily' in args and 'dates' not in args:
+        try: job_dates()
+        except Exception as ex: print(f'  ERREUR dates : {ex}')
     # Mise en ligne une seule fois en fin de run si quelque chose a changé sur main
     # (les commits sont en [skip ci] : sans ça, il faudrait attendre le rattrapage toutes les 6 h)
     if _PUSHED and not DRY:
