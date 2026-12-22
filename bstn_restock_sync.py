@@ -110,8 +110,12 @@ def github_put_file(filepath, content_str, sha, commit_message):
         import sys; sys.path.append('/root')
         from controle_envois import controler
         controler(filepath, content_str, GITHUB_BRANCH, 'bstn_restock_sync.py')
-    except Exception:
-        pass
+    except Exception as e:  # controle en panne : journal + Telegram, l'envoi continue
+        try:
+            from alerte_controle import signaler
+            signaler('bstn_restock_sync.py', GITHUB_BRANCH, filepath, '%s : %s' % (type(e).__name__, e))
+        except Exception as e2:
+            print('CONTROLE EN PANNE :', type(e).__name__, '| alerte impossible :', type(e2).__name__)
     encoded = base64.b64encode(content_str.encode("utf-8")).decode("ascii")
     body = {
         "message": commit_message,

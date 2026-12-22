@@ -199,8 +199,12 @@ def gh_put(file: str, data: list, sha: str, message: str, branch: str) -> str:
         import sys; sys.path.append('/root')
         from controle_envois import controler
         controler(file, json.dumps(data, ensure_ascii=False, indent=2), branch, 'sneakernews_collector.py')
-    except Exception:
-        pass
+    except Exception as e:  # controle en panne : journal + Telegram, l'envoi continue
+        try:
+            from alerte_controle import signaler
+            signaler('sneakernews_collector.py', branch, file, '%s : %s' % (type(e).__name__, e))
+        except Exception as e2:
+            print('CONTROLE EN PANNE :', type(e).__name__, '| alerte impossible :', type(e2).__name__)
     for attempt in range(MAX_RETRIES):
         content_b64 = base64.b64encode(
             json.dumps(data, ensure_ascii=False, indent=2).encode()
