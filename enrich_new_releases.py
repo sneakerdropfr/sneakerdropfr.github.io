@@ -55,6 +55,12 @@ def gh_get(file, branch='perplexity'):
 
 
 def gh_put(file, data, sha, message, branch):
+    try:  # controle des envois, mode alerte : ne bloque jamais (/root/controle_envois.py)
+        import sys; sys.path.append('/root')
+        from controle_envois import controler
+        controler(file, json.dumps(data, ensure_ascii=False, indent=2), branch, 'enrich_new_releases.py')
+    except Exception:
+        pass
     content_b64 = base64.b64encode(json.dumps(data, ensure_ascii=False, indent=2).encode()).decode()
     body = json.dumps({'message': message, 'content': content_b64, 'sha': sha, 'branch': branch}).encode()
     req = urllib.request.Request(
