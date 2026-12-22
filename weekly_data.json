@@ -37,7 +37,9 @@
           "url": "https://geturbrick.com/products/nike-air-force-1-low-street-souk-rage-green?variant=56128715227473&utm_source=whentocop&utm_medium=geturbrick-IO4366-300-wtc-tech",
           "price": "350€"
         }
-      ]
+      ],
+      "silhouette": "Air Force 1",
+      "colorway": "Green"
     },
     {
       "id": "feature-saucony-pro-grid-omni-9-lost-in-the-desert-s102021-1001",
@@ -82,8 +84,19 @@
           "name": "Geturbrick",
           "url": "https://geturbrick.com/products/saucony-progrid-omni-9-feature-lost-in-the-desert?variant=56349130555729&utm_source=whentocop&utm_medium=geturbrick-S102021-1001-wtc-tech",
           "price": "695€"
+        },
+        {
+          "name": "SNS",
+          "url": "https://www.dpbolvw.net/click-100169928-17152884?sid=S102021-1001&url=https://sneakersnstuff.com/en-eu/products/saucony-progrid-omni-9-x-feature-lost-in-the-desert-s102021-1001",
+          "price": "180€"
+        },
+        {
+          "name": "Urbanstar",
+          "url": "https://www.dpbolvw.net/click-100169928-15786901?sid=S1020211001&url=https://www.urbanstaroma.com/fr/products/unisex-saucony-x-feature-progrid-omni-9-lost-in-the-desert-s102021-3491725",
+          "price": "180€"
         }
-      ]
+      ],
+      "colorway": "Desert"
     },
     {
       "id": "corteiz-nike-shox-r419-black-iq9951-002",
@@ -168,7 +181,8 @@
           "url": "https://www.nike.com/fr/launch",
           "price": "350€"
         }
-      ]
+      ],
+      "silhouette": "Air Jordan 4"
     },
     {
       "id": "air-jordan-1-high-wmns-antique-silver-ix6373-005",
@@ -194,8 +208,10 @@
           "url": "https://geturbrick.com/products/jordan-1-retro-high-og-black-antique-silver-womens?variant=56331901534545&utm_source=whentocop&utm_medium=geturbrick-IX6373-005-wtc-tech",
           "price": "295€"
         }
-      ]
+      ],
+      "silhouette": "Air Jordan 1",
+      "colorway": "Silver"
     }
   ],
-  "generated_at": "2026-12-21T01:05:43.647818Z"
+  "generated_at": "2026-12-22T01:05:12.769413Z"
 }
