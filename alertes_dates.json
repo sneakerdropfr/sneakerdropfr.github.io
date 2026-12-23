@@ -1,0 +1,13 @@
+{
+  "jour": "2026-12-23",
+  "genere_le": "2026-12-23T01:05:27+00:00",
+  "statut": "ok",
+  "a_jour": 9,
+  "ecarts": [],
+  "non_verifiees": [
+    {
+      "sku": "IX6347-200",
+      "raison": "pas de lien WhenToCop"
+    }
+  ]
+}
