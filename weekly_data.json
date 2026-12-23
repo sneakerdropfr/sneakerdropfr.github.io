@@ -311,6 +311,21 @@
           "name": "Urbanstar",
           "url": "https://www.urbanstaroma.com/fr/products/unisex-saucony-x-feature-progrid-omni-9-lost-in-the-desert-s102021-3491725",
           "price": "180€"
+        },
+        {
+          "name": "Saucony",
+          "url": "https://www.saucony.com/FR/fr_FR/feature-x-saucony-progrid-omni-9/195022224937.html",
+          "price": "190€"
+        },
+        {
+          "name": "Sevenstore",
+          "url": "https://www.sevenstore.com/footwear-categories/sneakers/saucony-whitecapmulti-x-feature-progrid-omni-9-lost-in-the-desert-sneaker/?sku=41500671800&locale=gb",
+          "price": "191€"
+        },
+        {
+          "name": "HHV",
+          "url": "https://www.hhv.de/clothing/artikel/saucony-x-feature-progrid-omni-9-whitecap-multi-1492802",
+          "price": "180€"
         }
       ],
       "colorway": "Desert"
@@ -383,5 +398,5 @@
       "silhouette": "Kobe 6"
     }
   ],
-  "generated_at": "2026-12-23T01:05:06.260990Z"
+  "generated_at": "2026-12-23T22:29:49.754014Z"
 }
