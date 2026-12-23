@@ -417,7 +417,8 @@
         "url": "https://www.asics.com/fr/fr-fr/perks-and-mini-x-gel-stratus-mc/p/1203B168-002.html?size=14&amp%3Bwidth=Standard",
         "price": "130€"
       }
-    ]
+    ],
+    "colorway": "Black"
   },
   {
     "id": "air-jordan-4-retro-wild-west-ja3588-200",
@@ -586,7 +587,8 @@
         "url": "https://www.suppastore.com/de/product/adidas-bw-trainer-lb5508",
         "price": "150€"
       }
-    ]
+    ],
+    "colorway": "White"
   },
   {
     "id": "nike-moon-shoe-wmns-black-linen-ju4302-001",
@@ -607,7 +609,8 @@
         "url": "https://footdistrict.com/fr/products/nike-womens-moon-shoe-ju4302-001",
         "price": "120€"
       }
-    ]
+    ],
+    "colorway": "Black"
   },
   {
     "id": "asics-gel-kayano-20-anthracite-pebble-1203a388-030",
@@ -628,7 +631,9 @@
         "url": "https://en.afew-store.com/products/asics-gel-kayano-20-anthracite-pebble",
         "price": "170€"
       }
-    ]
+    ],
+    "silhouette": "Asics Gel-Kayano",
+    "colorway": "Anthracite"
   },
   {
     "id": "asics-gel-kayano-14-black-dusted-brown-1203b248-001",
@@ -649,7 +654,9 @@
         "url": "https://en.afew-store.com/products/asics-gel-kayano-14-black-dusted-brown",
         "price": "180€"
       }
-    ]
+    ],
+    "silhouette": "Asics Gel-Kayano",
+    "colorway": "Black/Brown"
   },
   {
     "id": "asics-gel-nyc-2-0-linen-clay-brown-1203b236-022",
@@ -675,7 +682,8 @@
         "url": "https://en.afew-store.com/products/asics-gel-nyc-2-0-linen-clay-brown",
         "price": "160€"
       }
-    ]
+    ],
+    "colorway": "Clay/Brown"
   },
   {
     "id": "asics-gel-nyc-anthracite-fog-1203a383-030",
@@ -696,7 +704,8 @@
         "url": "https://en.afew-store.com/products/asics-gel-nyc-anthracite-fog",
         "price": "150€"
       }
-    ]
+    ],
+    "colorway": "Anthracite/Fog"
   },
   {
     "id": "asics-gel-ds-trainer-sp-wmns-dark-truffle-pink-sand-1203b482-020",
@@ -717,7 +726,8 @@
         "url": "https://en.afew-store.com/products/asics-gel-ds-trainer-sp-dark-truffle-pink-sand",
         "price": "120€"
       }
-    ]
+    ],
+    "colorway": "Pink/Sand"
   },
   {
     "id": "asics-gel-kayano-14-linen-stone-1203b248-020",
@@ -738,7 +748,9 @@
         "url": "https://en.afew-store.com/products/asics-gel-kayano-14-linen-stone",
         "price": "180€"
       }
-    ]
+    ],
+    "silhouette": "Asics Gel-Kayano",
+    "colorway": "Stone"
   },
   {
     "id": "asics-gel-kayano-14-white-black-1203b248-100",
@@ -759,7 +771,9 @@
         "url": "https://en.afew-store.com/products/asics-gel-kayano-14-white-black1",
         "price": "180€"
       }
-    ]
+    ],
+    "silhouette": "Asics Gel-Kayano",
+    "colorway": "White/Black"
   },
   {
     "id": "asics-gel-ds-trainer-sp-white-silver-1203b482-100",
@@ -785,7 +799,8 @@
         "url": "https://en.afew-store.com/products/asics-gel-ds-trainer-sp-white-silver",
         "price": "120€"
       }
-    ]
+    ],
+    "colorway": "White/Silver"
   },
   {
     "id": "asics-gel-kayano-14-white-clay-brown-1203a537-123",
@@ -806,7 +821,9 @@
         "url": "https://en.afew-store.com/products/asics-gel-kayano-14-white-clay-brown",
         "price": "170€"
       }
-    ]
+    ],
+    "silhouette": "Asics Gel-Kayano",
+    "colorway": "White/Clay/Brown"
   },
   {
     "id": "adidas-stan-smith-80s-made-in-italy-shadow-brown-cream-white-hp3931",
@@ -837,7 +854,9 @@
         "url": "https://www.asphaltgold.com/fr/products/adidas-stan-smith-80s-made-in-italy-suppliercolour-wonder-white-sand-strata",
         "price": "300€"
       }
-    ]
+    ],
+    "silhouette": "Stan Smith",
+    "colorway": "Brown"
   },
   {
     "id": "adidas-bw-trainer-core-black-gum-lb5509",
@@ -883,7 +902,8 @@
         "url": "https://www.iqueens.fr/fr/baskets-homme/599626-adidas-bw-trainer-core-black-core-black-gum.html?size=35",
         "price": "150€"
       }
-    ]
+    ],
+    "colorway": "Black"
   },
   {
     "id": "adidas-samba-og-wmns-sand-strata-core-black-gum-kz5702",
@@ -909,7 +929,9 @@
         "url": "https://www.43einhalb.com/adidas-samba-og-w-sand-strata-1524725",
         "price": "120€"
       }
-    ]
+    ],
+    "silhouette": "Adidas Samba",
+    "colorway": "Sand/Black"
   },
   {
     "id": "air-jordan-4-retro-musik-ja8136-200",
