@@ -51,7 +51,9 @@
         "url": "https://www.nike.com/fr/t/chaussure-nike-air-max-plus-pour-homme-xasYwuKB/IM5983-200",
         "price": "200€"
       }
-    ]
+    ],
+    "silhouette": "Air Max Plus",
+    "colorway": "Brown/Pink"
   },
   {
     "id": "nike-mind-002-geyser-grey-hq4308-005",
@@ -72,7 +74,8 @@
         "url": "https://www.nike.com/fr/t/chaussures-davant-match-nike-mind-002-pour-homme-SWIJNeLu/HQ4308-005",
         "price": "140€"
       }
-    ]
+    ],
+    "colorway": "Grey"
   },
   {
     "id": "nike-mind-001-palomino-tar-hq4307-201",
@@ -114,7 +117,8 @@
         "url": "https://www.nike.com/fr/t/mules-davant-match-nike-mind-001-pour-femme-CX8HpGU9/HQ4309-103",
         "price": "90€"
       }
-    ]
+    ],
+    "colorway": "Brown/Pink"
   },
   {
     "id": "nike-mind-001-electric-green-hq4307-702",
@@ -140,7 +144,8 @@
         "url": "https://en.afew-store.com/products/nike-mind-001-lemon-twist-mtlc-platinum-electric-green?variant=54403149889802",
         "price": "90€"
       }
-    ]
+    ],
+    "colorway": "Electric Green"
   },
   {
     "id": "nike-air-max-95-big-bubble-gore-tex-baroque-brown-black-io1877-200",
