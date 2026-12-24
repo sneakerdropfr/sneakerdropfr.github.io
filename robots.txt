@@ -1,6 +1,11 @@
 User-agent: *
 Allow: /
 Disallow: /*.json
+Allow: /releases.json
+Allow: /releases_past.json
+Allow: /weekly_data.json
+Allow: /restocks.json
+Allow: /bstn_upcoming.json
 Sitemap: https://sneakerdropfr.fr/sitemap.xml
 # updated 2026-08-31T06:22:07Z
 # deploy 2026-09-01T22:49:02Z

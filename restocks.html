@@ -313,7 +313,11 @@
     // ── Fetch restocks.json ───────────────────────────────────────────────
     fetch('/restocks.json?t=' + Date.now())
       .then(r => r.json())
-      .then(data => renderGrid(data))
+      .then(data => {
+        // « 31 décembre » sans date affichée = date inconnue, quelle que soit l'année
+        (data || []).forEach(i => { if (/-12-31$/.test(i.date || '') && ['TBD', i.date].includes(i.date_display || i.date)) i.date = ''; });
+        renderGrid(data);
+      })
       .catch(err => {
         console.error('Erreur chargement restocks:', err);
         document.getElementById('restocks-grid').innerHTML =
