@@ -225,6 +225,38 @@ def paires_similaires(racine):
     print(f"  paires similaires : {n} fiche(s), {len(cibles)} paires proposées, liens reçus par paire : {v[0]} à {v[-1]}")
 
 
+_MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+_GRILLE = re.compile(r'(<div class="restocks-grid" id="restocks-grid">).*?(</div>\s*<section class="restock-info")', re.S)
+
+
+def restocks_dans_la_page(racine, s):
+    """Écrit la liste des restocks dans la page : lisible par Google et affichée sans attendre (mêmes cartes que le script de la page)."""
+    e = lambda v: html.escape(str(v or ""), quote=True); jour = datetime.date.today().isoformat(); avec = []; sans = []
+    for x in json.load(open(os.path.join(racine, "restocks.json"), encoding="utf-8")):
+        d = x.get("date") or ""
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", d) or (d.endswith("-12-31") and (x.get("date_display") or d) in ("TBD", d)):
+            sans.append((x, "Date à confirmer"))
+        elif d >= jour:
+            avec.append((d, x, f"{int(d[8:])} {_MOIS[int(d[5:7]) - 1]} {d[:4]}"))
+    liste = [(x, t) for _, x, t in sorted(avec, key=lambda z: z[0])] + sans
+    if not liste or not _GRILLE.search(s):
+        return s
+    cartes = []
+    for x, quand in liste:
+        photo = (f'<img src="{e(x["image_url"])}" alt="{e(x.get("title"))}" loading="lazy" width="300" height="300">' if x.get("image_url")
+                 else '<div class="restock-card__no-img"></div>')
+        titre = f'<a href="{e(x["wtc_url"])}" target="_blank" rel="noopener">{e(x.get("title"))}</a>' if x.get("wtc_url") else e(x.get("title"))
+        prix = f'<div class="restock-card__price">{_prix(x.get("price"))}</div>' if _prix(x.get("price")) else ""
+        mags = "".join(f'<a href="{e(r.get("url"))}" target="_blank" rel="noopener sponsored" class="rc__link">{e(r.get("name"))}</a>' for r in x.get("retailers") or [] if r.get("url"))
+        mags = f'<div class="restock-card__retailers">{mags}</div>' if mags else '<p class="rc__no-retailer">Retailers bientôt disponibles</p>'
+        cartes.append(f'<article class="restock-card" data-brand="{e(x.get("brand"))}"><div class="restock-card__img">{photo}</div><div class="restock-card__body">'
+                      f'<div class="restock-card__date">{quand}</div><div class="restock-card__title">{titre}</div>{prix}{mags}</div></article>')
+    s = _GRILLE.sub(lambda m: m.group(1) + "".join(cartes) + m.group(2), s, count=1)
+    s = re.sub(r'(id="restock-count">)[^<]*', lambda m: f"{m.group(1)}{len(liste)} restock{'s' if len(liste) > 1 else ''}", s, count=1)
+    print(f"  restocks : {len(liste)} paire(s) écrite(s) dans la page, dont {len(sans)} sans date")
+    return s
+
+
 def pages_communes(racine):
     try:
         paires_similaires(racine)
@@ -264,6 +296,11 @@ def pages_communes(racine):
             a = s = open(p, encoding="utf-8").read()
             if "</head>" not in s:
                 continue
+            if f == "restocks.html" and dp == racine:
+                try:
+                    s = restocks_dans_la_page(racine, s)
+                except Exception as err:
+                    print(f"  restocks : page laissée telle quelle ({type(err).__name__} {err})")
             s, k = _GA.subn("", s); n["analytics"] += k
             s, k = _SKIM.subn("", s); n["skimlinks"] += k
             parts = _BLOCS.split(s)
