@@ -380,7 +380,7 @@ def _wrap(u):
 
 
 # --- Liens de magasins : Awin 2855487 pour les 4 comptes acceptés, lien direct pour tous les autres ---
-AWIN_COMPTES = {'bstn.com': '104979', 'solebox.com': '20964', 'snipes.com': '122628', 'reebok.fr': '121522', 'reebok.eu': '121522', 'reebok.com': '121522'}
+AWIN_COMPTES = {'bstn.com': '104979', 'solebox.com': '20964', 'snipes.com': '122628', 'reebok.fr': '121522', 'reebok.eu': '121522', 'reebok.com': '121522', 'salomon.com': '86255'}
 _TRACE = re.compile(r'^(utm_.*|cp|cjevent|cjdata|im_ref|irclickid|irgwc|irpid|awc|sv1|sv_.*|ranmid|raneaid|ransiteid|siteid|'
                     r'clickref|wgu|wgexpiry|wgcampaignid|sid|fbclid|gclid|gclsrc|gad_.*|gbraid|wbraid|dclid|msclkid|_ga|mc_.*|sharedid|afsrc|merchantid|channable|klar_.*|cid|intsrc|ns_.*)$', re.I)
 _RESEAUX = re.compile(r'(awin1\.com|zenaps\.com|webgains\.\w+|ikhnaie\.link|dpbolvw\.net|tkqlhce\.com|kqzyfj\.com|jdoqocy\.com|anrdoezrs\.net|'
