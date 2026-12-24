@@ -2,6 +2,7 @@
 """Au déploiement (dossier de travail, sans commit), sur toutes les pages :
 Google Analytics chargé seulement après accord, bandeau cookies lisible sur mobile, Skimlinks retiré,
 liens affiliés signalés (rel=sponsored), taille des photos indiquée ; accueil : titre, description, fiche d'identité.
+Polices servies par le site (assets/fonts) avec une police d'attente de même taille, pour que la page ne bouge pas.
 Appelé à la fin de seo_links.py. Peut tourner plusieurs fois sans effet supplémentaire."""
 import hashlib, json, os, re, struct, sys
 
@@ -22,6 +23,7 @@ STYLE = (
     'html[data-theme="dark"] #sdf-cookies button{background:#f0f0f0;color:#0a0a0a;border-color:#f0f0f0}'
     'html[data-theme="dark"] #sdf-cookies-lien{color:#aaa}'
     ':where(img[data-sdf-t]){height:auto}'
+    'html:not([data-theme="dark"]) :is(.footer__legal,.footer__legal a,.hero__brands,.hero__sub,.sdu-copy,#sdf-cookies-lien){color:#666}'
     # Place réservée pendant le chargement des paires, pour que la page ne saute pas
     '#top-pick-card:empty{min-height:360px}#drops-semaine{min-height:100vh}#releases-loading,.cat-loading{min-height:100vh;box-sizing:border-box}'
     '#hype-grid{min-height:80vh}#cal-loading{min-height:600px;box-sizing:border-box}#cal-stats:empty{min-height:62px}'
@@ -33,6 +35,31 @@ IDENTITE = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": "https://sneakerdropfr.fr/#site", "name": "SneakerDropFR", "url": "https://sneakerdropfr.fr/",
      "inLanguage": "fr-FR", "publisher": {"@id": "https://sneakerdropfr.fr/#organisation"}}]}
 LOGOS = ("assets/images/logo.png", "assets/logo.png", "assets/images/og-cover.jpg")
+
+def _police(nom, fichier, graisse):
+    return (f"@font-face{{font-family:'{nom}';font-weight:{graisse};font-display:swap;src:url(/assets/fonts/{fichier}-{graisse}.woff2) format('woff2')}}")
+
+
+def _attente(nom, graisse, taille_, haut, bas):
+    # Police déjà présente sur l'appareil, ramenée aux dimensions de la vraie
+    src = ("local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('Roboto Bold'),local('Roboto-Bold'),local('Helvetica Bold')" if graisse != "400" and graisse != "400 900"
+           else "local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Roboto'),local('Helvetica')")
+    return f"@font-face{{font-family:'{nom} Attente';font-weight:{graisse};src:{src};size-adjust:{taille_}%;ascent-override:{haut}%;descent-override:{bas}%;line-gap-override:0%}}"
+
+
+POLICES = ('<link rel="preload" href="/assets/fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin>'
+           '<link rel="preload" href="/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>'
+           '<link rel="preload" href="/assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>'
+           '<link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>'
+           '<style id="sdf-polices">' + _police("Bebas Neue", "bebas-neue", 400)
+           + "".join(_police("Barlow", "barlow", g) for g in (400, 500, 600, 700, 900))
+           + "".join(_police("Barlow Condensed", "barlow-condensed", g) for g in (400, 600, 700, 800, 900))
+           + _attente("Bebas Neue", "400 900", 56.9, 158.1, 52.7)
+           + _attente("Barlow", "400", 92.4, 108.2, 21.6) + _attente("Barlow", "500 900", 90.2, 110.9, 22.2)
+           + _attente("Barlow Condensed", "400", 70.7, 141.4, 28.3) + _attente("Barlow Condensed", "500 900", 68.5, 146, 29.2)
+           + "</style>\n")
+_GF = re.compile(r'[ \t]*<link\b[^>]*\bhref="https://fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>\n?', re.I)
+_FAM = re.compile(r"'(Bebas Neue|Barlow Condensed|Barlow)'\s*,(?!\s*'\1 Attente')")
 
 _GA = re.compile(r'[ \t]*<script\b[^>]*\bsrc="https://www\.googletagmanager\.com/gtag/js[^"]*"[^>]*>\s*</script>\n?', re.I)
 _SKIM = re.compile(r'[ \t]*<script\b[^>]*\bsrc="(?:https?:)?//s\.skimresources\.com/[^"]*"[^>]*>\s*</script>\n?', re.I)
@@ -82,11 +109,17 @@ def _rel(m):
 
 
 def pages_communes(racine):
-    n = {"pages": 0, "analytics": 0, "skimlinks": 0, "liens": 0, "images": 0}
+    n = {"pages": 0, "analytics": 0, "skimlinks": 0, "liens": 0, "images": 0, "polices": 0, "zones": 0}
     js = os.path.join(racine, "assets", "js", "site-commun.js")
     v = hashlib.md5(open(js, "rb").read()).hexdigest()[:8]
     balise = f'{STYLE}<script src="/assets/js/site-commun.js?v={v}" defer></script>\n'
     tailles = {}
+    polices = all(os.path.exists(os.path.join(racine, "assets", "fonts", x)) for x in re.findall(r"/assets/fonts/([\w.-]+)", POLICES))
+    css = os.path.join(racine, "assets", "css", "shared.css")
+    if polices and os.path.exists(css):
+        a = open(css, encoding="utf-8").read(); s = _FAM.sub(r"'\1','\1 Attente',", a)
+        if s != a:
+            open(css, "w", encoding="utf-8").write(s)
 
     def img(m):
         t = m.group(0)
@@ -118,6 +151,14 @@ def pages_communes(racine):
                 n["liens"] += sum("sponsored" not in x for x in _LIEN.findall(b))
                 parts[i] = _IMG.sub(img, _LIEN.sub(_rel, b))
             s = "".join(parts)
+            if polices and "fonts.googleapis.com" in s and 'id="sdf-polices"' not in s:
+                s = _GF.sub("", s)
+                s = re.sub(r"(<head[^>]*>(?:\s*<meta charset[^>]*>)?)", lambda m: m.group(1) + "\n" + POLICES, s, count=1, flags=re.I)
+                n["polices"] += 1
+            if 'id="sdf-polices"' in s:
+                s = _FAM.sub(r"'\1','\1 Attente',", s)
+            if "<main" not in s and 'role="main"' not in s and s.count("</header>") == 1 and s.count("<footer") == 1:
+                s = s.replace("</header>", "</header>\n<main>", 1).replace("<footer", "</main>\n<footer", 1); n["zones"] += 1
             if 'id="sdf-commun"' not in s:
                 s = s.replace("</head>", balise + "</head>", 1)
             if p == os.path.join(racine, "index.html"):
@@ -131,10 +172,12 @@ def pages_communes(racine):
                 s = re.sub(r"<p>Google Analytics utilise des cookies pour mesurer l'audience\..*?</p>",
                            "<p>Google Analytics utilise des cookies pour mesurer l'audience. Il n'est chargé qu'après votre accord. "
                            "Vous pouvez changer d'avis à tout moment avec le lien « Gérer les cookies » en bas de chaque page.</p>", s, count=1, flags=re.S)
+                if polices:
+                    s = re.sub(r"\s*<li><strong>Google Fonts</strong>.*?</li>", "", s, count=1, flags=re.S)
             if s != a:
                 open(p, "w", encoding="utf-8").write(s); n["pages"] += 1
     print(f"  pages communes : {n['pages']} page(s), Analytics direct retiré {n['analytics']}, Skimlinks retiré {n['skimlinks']}, "
-          f"liens affiliés signalés {n['liens']}, tailles de photos {n['images']}")
+          f"liens affiliés signalés {n['liens']}, tailles de photos {n['images']}, polices du site {n['polices']}, zones principales {n['zones']}")
 
 
 if __name__ == "__main__":
