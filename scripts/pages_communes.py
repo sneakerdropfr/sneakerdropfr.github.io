@@ -3,8 +3,9 @@
 Google Analytics chargé seulement après accord, bandeau cookies lisible sur mobile, Skimlinks retiré,
 liens affiliés signalés (rel=sponsored), taille des photos indiquée ; accueil : titre, description, fiche d'identité.
 Polices servies par le site (assets/fonts) avec une police d'attente de même taille, pour que la page ne bouge pas.
+Fiches : « Paires similaires » choisies par modèle, marque et date, réparties sur toutes les fiches.
 Appelé à la fin de seo_links.py. Peut tourner plusieurs fois sans effet supplémentaire."""
-import hashlib, json, os, re, struct, sys
+import datetime, hashlib, html, json, math, os, re, struct, sys
 
 TITRE = "Sorties sneakers 2026 : dates Nike, Jordan, Adidas"
 DESCR = ("Calendrier des sorties sneakers en France : Nike, Jordan, Adidas, New Balance. "
@@ -108,7 +109,127 @@ def _rel(m):
     return t[:-1].rstrip("/ ") + ' rel="sponsored noopener">'
 
 
+# ─── « Paires similaires » : même modèle d'abord, puis même marque et dates voisines, liens répartis sur toutes les fiches ───
+_SECTION = re.compile(r'<section class="related">.*?</section>', re.S)
+_VIDES = set("x the and of og se sp qs retro low mid high wmns w gs ps td made in usa uk day days for de la le et to with a an "
+             "white black grey gray blue red green pink brown sail cream yellow orange purple silver gold navy beige bone olive "
+             "university light dark pale core cloud summit triple multi color gum total sport game royal".split())
+_ENFANT = re.compile(r"\b(gs|td|ps|bp|infant|toddler|preschool|kids|grade school|golf|cleat|spike)\b", re.I)
+NB_CARTES = 6
+
+
+def _groupe(x):
+    m = (x.get("brand") or "").strip().lower(); t = (x.get("title") or "").lower()
+    if "jordan" in m or re.search(r"\bair jordan\b", t):
+        return "jordan"
+    if m in ("sneaker files", ""):
+        return next((k for k in ("nike", "adidas", "new balance", "asics", "puma", "salomon", "vans", "converse", "reebok") if k in t), m)
+    return "nike" if m == "nike sb" else m
+
+
+def _mots(x):
+    t = re.sub(r"[\"“”«»].*$", "", (x.get("title") or "").lower())        # le coloris entre guillemets ne compte pas
+    t = re.sub(r"[^a-z0-9.]+", " ", t.replace("é", "e").replace("è", "e"))
+    marque = set(re.findall(r"[a-z0-9]+", _groupe(x) + " nike air adidas originals"))
+    return {m.strip(".") for m in t.split()} - _VIDES - marque - {""}
+
+
+def _prix(v):
+    try:
+        f = float(re.search(r"\d+(?:[.,]\d+)?", str(v)).group(0).replace(",", "."))
+    except (AttributeError, ValueError):
+        return ""
+    return (f"{f:.0f}" if f == int(f) else f"{f:.2f}".replace(".", ",")) + " €" if f else ""
+
+
+def _jours(d):
+    try:
+        return datetime.date.fromisoformat((d or "")[:10]).toordinal()
+    except ValueError:
+        return None
+
+
+def paires_similaires(racine):
+    """Refait la section « Paires similaires » de chaque fiche. Une carte ne mène jamais à une page absente ou redirigée."""
+    lire = lambda *c: json.load(open(os.path.join(racine, *c), encoding="utf-8"))
+    dossier = os.path.join(racine, "sorties"); fiches = {}; pages = {}
+    for x in lire("releases_past.json") + lire("releases.json"):
+        p = os.path.join(dossier, f"{x.get('id')}.html")
+        if x.get("id") and os.path.exists(p):
+            h = open(p, encoding="utf-8").read()
+            if 'http-equiv="refresh"' not in h:
+                fiches[x["id"]] = x; pages[x["id"]] = h
+    try:
+        exclues = {re.sub(r"^sorties/|\.html$", "", str(k)) for k in lire("scripts", "fiches_noindex.json")}
+    except Exception:
+        exclues = set()
+
+    def photo(x):
+        u = x.get("image_url") or ""
+        return bool(u) and (u.startswith("http") or os.path.exists(os.path.join(racine, u.lstrip("/").split("?")[0])))
+
+    info = {k: (_groupe(x), _mots(x), _jours(x.get("date"))) for k, x in fiches.items()}
+    cibles = [k for k, x in fiches.items() if k not in exclues and photo(x) and not _ENFANT.search(x.get("title") or "")]
+    freq = {}
+    for k in fiches:
+        for m in info[k][1]:
+            freq[m] = freq.get(m, 0) + 1
+    poids = {m: math.log(1 + len(fiches) / n) for m, n in freq.items()}
+    marques = {}
+    for k in cibles:
+        marques.setdefault(info[k][0], []).append(k)
+    maxi = max(12, 2 * NB_CARTES * len(fiches) // max(1, len(cibles)))        # aucune paire ne revient plus souvent que ça
+
+    def proche(a, b):
+        (ga, ma, ja), (gb, mb, jb) = info[a], info[b]
+        commun = sum(poids[m] for m in ma & mb); tout = sum(poids[m] for m in ma | mb) or 1
+        ecart = abs(ja - jb) if ja and jb else 365
+        return 10 * commun / tout + (3 if ga == gb else 0) + 2 * math.exp(-ecart / 45)
+
+    recus = dict.fromkeys(cibles, 0); choix = {}
+    for a in sorted(fiches, key=lambda k: (fiches[k].get("date") or "", k)):
+        groupe = [b for b in marques.get(info[a][0], []) if b != a]
+        if len(groupe) < NB_CARTES:
+            groupe = [b for b in cibles if b != a]
+        notes = sorted(groupe, key=lambda b: (recus[b] >= maxi, -(proche(a, b) - 0.12 * recus[b]), b))
+        choix[a] = notes[:NB_CARTES]
+        for b in choix[a]:
+            recus[b] += 1
+    # Une fiche trop peu reliée prend la place de la paire la plus reliée, sur les fiches qui lui ressemblent le plus
+    for b in sorted(cibles, key=lambda k: (recus[k], k)):
+        if recus[b] >= 3:
+            continue
+        for a in sorted((k for k in fiches if k != b and b not in choix[k]), key=lambda k: (-proche(k, b), k))[:80]:
+            fort = max(choix[a], key=lambda k: (recus[k], k), default=None)
+            if fort is None or recus[fort] <= 4:
+                continue
+            choix[a][choix[a].index(fort)] = b; recus[fort] -= 1; recus[b] += 1
+            if recus[b] >= 3:
+                break
+
+    n = 0
+    for a, h in pages.items():
+        if not choix[a] or not _SECTION.search(h):
+            continue
+        cartes = []
+        for b in sorted(choix[a], key=lambda k: (-proche(a, k), k)):
+            x = fiches[b]; e = lambda v: html.escape(str(v or ""), quote=True); m = (x.get("brand") or "").strip()
+            cartes.append(f'<a href="/sorties/{b}.html" class="related-card"><div class="related-card__img"><img src="{e(x["image_url"])}" alt="{e(x.get("title"))}" loading="lazy"></div>'
+                          f'<div class="related-card__body"><div class="related-card__brand">{e("" if m == "Sneaker Files" else m)}</div>'
+                          f'<div class="related-card__title">{e(x.get("title"))}</div><div class="related-card__price">{_prix(x.get("price"))}</div></div></a>')
+        s = _SECTION.sub(lambda _: f'<section class="related"><h2>Paires <span>similaires</span></h2><div class="related-grid">{"".join(cartes)}</div></section>', h, count=1)
+        if s != h:
+            open(os.path.join(dossier, a + ".html"), "w", encoding="utf-8").write(s)
+        n += 1
+    v = sorted(recus.values()) or [0]
+    print(f"  paires similaires : {n} fiche(s), {len(cibles)} paires proposées, liens reçus par paire : {v[0]} à {v[-1]}")
+
+
 def pages_communes(racine):
+    try:
+        paires_similaires(racine)
+    except Exception as e:      # la mise en ligne continue avec les anciennes cartes
+        print(f"  paires similaires : non refaites ({type(e).__name__} {e})")
     n = {"pages": 0, "analytics": 0, "skimlinks": 0, "liens": 0, "images": 0, "polices": 0, "zones": 0}
     js = os.path.join(racine, "assets", "js", "site-commun.js")
     v = hashlib.md5(open(js, "rb").read()).hexdigest()[:8]
