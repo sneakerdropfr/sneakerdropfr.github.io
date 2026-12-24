@@ -257,7 +257,49 @@ def restocks_dans_la_page(racine, s):
     return s
 
 
+_BANDEAU = re.compile(r'<div style="background:#1a1a1a;[^"]*">\s*<span[^>]*>[^<]*</span>\s*<div><strong[^>]*>Cette paire est epuisee\.</strong>\s*<span[^>]*>[^<]*</span></div>\s*</div>')
+_LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
+
+
+def sorties_passees(racine):
+    """Une date passée ne veut pas dire épuisé : jamais « épuisée » ni rupture sans l'avoir vérifié, et phrases au passé."""
+    jour = datetime.date.today().isoformat(); n = b = 0
+    for x in json.load(open(os.path.join(racine, "releases_past.json"), encoding="utf-8")) + json.load(open(os.path.join(racine, "releases.json"), encoding="utf-8")):
+        p = os.path.join(racine, "sorties", f"{x.get('id')}.html"); d = str(x.get("date") or "")[:10]
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", d) or d >= jour or not os.path.exists(p):
+            continue
+        a = s = open(p, encoding="utf-8").read()
+        mags = [r for r in x.get("retailers") or [] if r.get("url") and not r.get("raffle")]
+        suite = "Il peut rester des tailles : vérifie directement chez les magasins ci-dessus." if mags else "Aucun magasin n'est indiqué pour l'instant."
+        s, k = _BANDEAU.subn(lambda _: '<div class="sdf-sortie" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.5rem">'
+                             f'<strong>Cette paire est déjà sortie.</strong> <span style="color:var(--muted)">{suite}</span></div>', s); b += k
+        s = s.replace("Elle sort le <strong>", "Elle est sortie le <strong>").replace("Elle est disponible chez <strong>", "Elle est proposée chez <strong>")
+        s = s.replace(" est officiellement prévue pour le ", " est sortie le ")
+        s = s.replace("Retrouvez cette paire chez les retailers officiels listés ci-dessus (BSTN, Nike SNKRS, Footshop, etc.) le jour du drop, ou via leurs systèmes de raffles.",
+                      "Les magasins qui ont proposé cette paire sont listés ci-dessus. Vérifie les tailles restantes directement chez eux." if mags else "Aucun magasin n'est indiqué pour cette paire pour l'instant.")
+
+        def donnees(m):
+            try:
+                o = json.loads(m.group(2))
+            except ValueError:
+                return m.group(0)
+            offres = o.get("offers") if isinstance(o, dict) and o.get("@type") == "Product" else None
+            touche = False
+            for q in offres if isinstance(offres, list) else [offres]:
+                if isinstance(q, dict) and str(q.get("availability", "")).endswith(("OutOfStock", "PreOrder")):
+                    del q["availability"]; touche = True
+            return m.group(1) + json.dumps(o, ensure_ascii=False).replace("</", "<\\/") + m.group(3) if touche else m.group(0)
+        s = _LD.sub(donnees, s)
+        if s != a:
+            open(p, "w", encoding="utf-8").write(s); n += 1
+    print(f"  sorties passées : {n} fiche(s) remises au passé, « épuisée » retiré de {b}")
+
+
 def pages_communes(racine):
+    try:
+        sorties_passees(racine)
+    except Exception as e:
+        print(f"  sorties passées : non corrigées ({type(e).__name__} {e})")
     try:
         paires_similaires(racine)
     except Exception as e:      # la mise en ligne continue avec les anciennes cartes
