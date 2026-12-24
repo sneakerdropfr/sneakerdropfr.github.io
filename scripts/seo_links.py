@@ -989,3 +989,8 @@ def strip_resell_html():
 
 if __name__ == "__main__":
     main()
+    try:
+        from pages_communes import pages_communes
+        pages_communes(os.path.abspath(ROOT))
+    except Exception as ex:
+        print("  ERREUR pages communes :", ex)
