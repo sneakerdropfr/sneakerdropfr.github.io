@@ -510,6 +510,26 @@ def magasins_a_jour(racine):
     print(f"  magasins : {n} fiche(s) mises à jour, {finis} lien(s) mort(s) neutralisé(s), {boutons} bouton(s) sans lien valable retiré(s)")
 
 
+def cartes_a_jour(racine):
+    """Boutons des cartes (accueil, sorties, calendrier…) : liens morts et offres en stock écrits en tête de sdf-hide.js."""
+    js = os.path.join(racine, "assets", "js", "sdf-hide.js"); lignes = open(js, encoding="utf-8").read().split("\n")
+    if not lignes[0].startswith("window.SDF_MORTS="):
+        return
+    lire = lambda f: json.load(open(os.path.join(racine, f), encoding="utf-8")) if os.path.exists(os.path.join(racine, f)) else {}
+    morts = {u: 1 for u in lire("liens_morts.json").get("liens") or {}}; stock = lire("stock.json").get("paires") or {}
+    limite = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
+    ids = {x.get("id") for x in lire("releases.json")} | {x.get("id") for x in lire("weekly_data.json").get("drops") or []} | {x.get("id") for x in lire("releases_past.json") if str(x.get("date") or "") >= limite}
+    offres = {}
+    for i in sorted(z for z in ids if z in stock):
+        vu = datetime.datetime.strptime(stock[i]["vu"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)
+        mags = sorted((m for m in stock[i].get("m") or [] if str(m.get("u", "")).startswith("https://") and m.get("t") and m.get("p")), key=lambda m: (m["p"], "2855487" not in m["u"]))
+        if mags:
+            offres[i] = [int(vu.timestamp() // 3600)] + [[m["n"], m["u"], ("env. " if m.get("c") else "dès " if m.get("v") else "") + _prix(m["p"])] for m in mags[:4]]
+    ecrire = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    lignes[0] = f"window.SDF_MORTS={ecrire(morts)};window.SDF_OFFRES={ecrire(offres)};"; open(js, "w", encoding="utf-8").write("\n".join(lignes))
+    print(f"  cartes : {len(morts)} lien(s) mort(s) écarté(s), {len(offres)} paire(s) avec leurs magasins en stock")
+
+
 def _decalage(d):
     """Heure de Paris : +2 h de fin mars à fin octobre, +1 h sinon."""
     fin = lambda mois: max(datetime.datetime(d.year, mois, j, 1, tzinfo=datetime.timezone.utc) for j in range(25, 32)
@@ -635,6 +655,10 @@ def pages_communes(racine):
         magasins_a_jour(racine)
     except Exception as e:
         print(f"  magasins : non mis à jour ({type(e).__name__} {e})")
+    try:
+        cartes_a_jour(racine)
+    except Exception as e:
+        print(f"  cartes : non mises à jour ({type(e).__name__} {e})")
     try:
         page_en_stock(racine)
     except Exception as e:

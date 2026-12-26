@@ -1,3 +1,4 @@
+window.SDF_MORTS={};window.SDF_OFFRES={};
 /* SneakerDropFR : sorties masquées à l'affichage (releases.json reste intact). ES5. */
 (function () {
   var HIDE = ['IX6347-200']; // Air Max 95 Big Bubble Cacao Wow (date à confirmer)
@@ -11,9 +12,29 @@
     }
     return false;
   }
+  // Paires déjà sorties : jamais de lien mort ni de prix de sortie présenté comme le prix actuel d'un magasin.
+  // La première ligne est remplie à chaque mise en ligne : liens morts, et offres en stock [heure du relevé, [nom, lien, prix affiché]...]
+  var jour = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  function magasins(r) {
+    var d = String(r.date || '').slice(0, 10), o = window.SDF_OFFRES[r.id], out = [], i, m, c, k;
+    if (!/^\d{4}-\d\d-\d\d$/.test(d) || d >= jour || !r.retailers || !r.retailers.length) return r;
+    if (o && Date.now() / 36e5 - o[0] < 42) {
+      for (i = 1; i < o.length; i++) out.push({ name: o[i][0], url: o[i][1], price: o[i][2] });
+    } else {
+      for (i = 0; i < r.retailers.length; i++) {
+        m = r.retailers[i];
+        if (!m || !m.url || m.raffle || window.SDF_MORTS[m.url]) continue;
+        c = {}; for (k in m) { if (k !== 'price') c[k] = m[k]; }
+        c.price = ''; out.push(c);
+      }
+      if (!out.length && r.id) out.push({ name: 'Voir la fiche', url: '/sorties/' + r.id + '.html', price: '' });
+    }
+    r.retailers = out;
+    return r;
+  }
   function clean(list) {
     var out = [];
-    for (var i = 0; i < list.length; i++) { if (!hidden(list[i])) out.push(list[i]); }
+    for (var i = 0; i < list.length; i++) { if (!hidden(list[i])) out.push(magasins(list[i])); }
     return out;
   }
   window.sdfIsHidden = hidden;
