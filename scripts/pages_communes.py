@@ -12,7 +12,8 @@ DESCR = ("Calendrier des sorties sneakers en France : Nike, Jordan, Adidas, New 
          "Dates, prix et liens vers les magasins, avec alertes Telegram gratuites.")
 SKIP = {".git", ".github", "node_modules", "scripts", "images", "_site", "tests"}
 STYLE = (
-    '<style id="sdf-commun">#cookie-banner{display:none!important}'
+    '<style id="sdf-commun">html:root:root .drop-card__img-wrap,html:root:root .top-pick__img-wrap,html:root:root .raffle-single__img,html:root:root .raffle-carousel-item__img,html:root:root .src img,html:root:root .restock-card__img,html:root:root .es-photo,html:root:root .article__img-wrap,html:root:root .related-card__img{background:#fff!important}'
+    '#cookie-banner{display:none!important}'
     '#sdf-cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:10000;max-width:460px;margin:0 auto;box-sizing:border-box;'
     'background:#fff;color:#222;border:1px solid #ddd;border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18);'
     'font-family:Barlow,Arial,sans-serif;font-size:14px;line-height:1.4}'
@@ -601,7 +602,27 @@ def page_en_stock(racine):
 
 
 
+def prix_propres(racine):
+    """« 159.99€ » → 159.99 dans la copie mise en ligne : évite l'affichage « 159.99€ € »."""
+    for f in ("releases.json", "releases_past.json"):
+        p = os.path.join(racine, f); L = json.load(open(p, encoding="utf-8")); n = 0
+        for x in L:
+            m = re.fullmatch(r"\s*(\d+(?:[.,]\d+)?)\s*(?:€|EUR)\s*", x["price"]) if isinstance(x.get("price"), str) else None
+            if m:
+                v = float(m.group(1).replace(",", ".")); x["price"] = int(v) if v == int(v) else v; n += 1
+        if n:
+            json.dump(L, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2); print(f"  prix : {n} remis au propre dans {f}")
+    p = os.path.join(racine, "index.html"); s = open(p, encoding="utf-8").read()      # la recherche de l'accueil lit les données brutes
+    t = s.replace("r.price ? r.price + ' €' : ''", "r.price ? String(r.price).replace(/ *(€|EUR)/g, '') + ' €' : ''")
+    if t != s:
+        open(p, "w", encoding="utf-8").write(t)
+
+
 def pages_communes(racine):
+    try:
+        prix_propres(racine)
+    except Exception as e:
+        print(f"  prix : non corrigés ({type(e).__name__} {e})")
     try:
         sorties_passees(racine)
     except Exception as e:
