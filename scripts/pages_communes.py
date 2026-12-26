@@ -375,6 +375,90 @@ def _decalage(d):
 
 
 
+_LIEN_RESTOCKS = re.compile(r'(<a href="/restocks\.html"( class="(?:hbtn hbtn--solid|sdu-b)[^"]*")>Restocks</a>)')
+
+
+def page_en_stock(racine):
+    """Page « Sneakers encore en stock » : toutes les paires de stock.json, écrites dans la page, avec filtres par taille, marque et promo."""
+    page = os.path.join(racine, "en-stock.html")
+    if not os.path.exists(page):
+        return
+    s = open(page, encoding="utf-8").read()
+    if "<!-- STOCK -->" not in s:
+        return
+    e = lambda v: html.escape(str(v or ""), quote=True); mtn = datetime.datetime.now(datetime.timezone.utc)
+    lire = lambda f: json.load(open(os.path.join(racine, f), encoding="utf-8"))
+    paires = {x["id"]: x for f in ("releases_past.json", "releases.json") for x in lire(f)}
+    NOMS = {"jordan": "Jordan", "nike": "Nike", "adidas": "Adidas", "new balance": "New Balance", "asics": "ASICS"}
+    cartes, tailles, marques, dernier = [], set(), {}, None
+    stock = lire("stock.json").get("paires") or {} if os.path.exists(os.path.join(racine, "stock.json")) else {}
+    for cle, v in stock.items():
+        x = paires.get(cle); vu = datetime.datetime.strptime(v["vu"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)
+        photo = (x or {}).get("image_url") or ""
+        if not x or (mtn - vu).total_seconds() > STOCK_VALABLE_H * 3600 or not os.path.exists(os.path.join(racine, "sorties", cle + ".html")):
+            continue
+        if not photo or (photo.startswith("/") and not os.path.exists(os.path.join(racine, photo.lstrip("/").split("?")[0]))):
+            continue
+        try:
+            retail = float(re.search(r"\d+(?:[.,]\d+)?", str(x.get("price"))).group(0).replace(",", "."))
+        except AttributeError:
+            retail = 0
+        o = [[m["n"], m["p"], m.get("o") or (retail if retail > m["p"] else 0), m.get("c", 0), m["t"].replace("_", " ")] for m in v["m"]]
+        if not o:
+            continue
+        dernier = max(dernier or vu, vu)
+        t = sorted({z for m in o for z in m[4].split() if re.fullmatch(r"\d{2}(?:\.\d)?", z)}, key=float); tailles |= set(t)
+        g = _groupe(x); g = NOMS.get(g, g.title()); marques[g] = marques.get(g, 0) + 1
+        y = min(o, key=lambda m: m[1]); r = round(100 - 100 * y[1] / y[2]) if y[2] > y[1] else 0
+        fr = lambda z: z.replace(".", ",")
+        dispo = (f"{len(t)} tailles, du {fr(t[0])} au {fr(t[-1])}" if len(t) > 1 else f"Taille {fr(t[0])}") if t else "Voir les tailles"
+        cartes.append((str(x.get("date") or ""), f'<a class="es-carte" href="/sorties/{e(cle)}.html#acheter" data-m="{e(g)}" data-o="{e(json.dumps(o, ensure_ascii=False, separators=(",", ":")))}">'
+                      f'<span class="es-remise"{"" if r >= 5 else " hidden"}>-{r} %</span><div class="es-photo"><img src="{e(photo)}" alt="{e(x.get("title"))}" loading="lazy" width="300" height="300"></div>'
+                      f'<div class="es-corps"><h2>{e(x.get("title"))}</h2><div class="es-prix">{"env. " if y[3] else ""}{_prix(y[1])}{f"<s>{_prix(y[2])}</s>" if r >= 5 else ""}</div>'
+                      f'<div class="es-t">{dispo}</div><div class="es-m">{f"{len(o)} magasins" if len(o) > 1 else e(o[0][0])}</div></div></a>'))
+    if cartes:
+        loc = dernier + datetime.timedelta(hours=_decalage(dernier)); vu = f"relevé le {loc:%d/%m} à {loc.hour} h {loc:%M}"
+        opt = lambda l: "".join(f'<option value="{e(a)}">{e(b)}</option>' for a, b in l)
+        bloc = ('<div class="es-f"><label>Ta taille (EU)<select id="es-taille"><option value="">Toutes</option>' + opt((z, z.replace(".", ",")) for z in sorted(tailles, key=float))
+                + '</select></label><label>Marque<select id="es-marque"><option value="">Toutes</option>' + opt((k, f"{k} ({n})") for k, n in sorted(marques.items(), key=lambda z: (-z[1], z[0])))
+                + '</select></label><label>Trier par<select id="es-tri"><option value="">Plus récentes</option><option value="prix">Prix croissant</option><option value="remise">Plus grosses remises</option></select></label>'
+                '<label class="es-promo"><input type="checkbox" id="es-promo">En promo seulement</label></div>'
+                f'<div class="es-grille" id="es-grille" data-vu="{vu}">' + "".join(c for _, c in sorted(cartes, key=lambda z: z[0], reverse=True))
+                + '<p class="es-vide" id="es-vide" hidden>Aucune paire ne correspond. Essaie une autre taille ou enlève un filtre.</p></div><button type="button" class="es-plus" id="es-plus" hidden>Voir plus de paires</button>')
+        s = re.sub(r'(id="es-compte"[^>]*>)[^<]*', lambda m: f"{m.group(1)}{len(cartes)} paires · {vu}", s, count=1)
+    else:
+        bloc = '<p class="es-vide">Le stock est en cours de mise à jour. Reviens un peu plus tard, ou regarde les <a href="/sorties.html" style="text-decoration:underline">prochaines sorties</a>.</p>'
+        s = s.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">')
+    open(page, "w", encoding="utf-8").write(s.replace("<!-- STOCK -->", bloc, 1))
+    # Liens vers la page : menus, accueil et fiches
+    n = 0
+    for dp, dns, fns in os.walk(racine):
+        dns[:] = [d for d in dns if d not in SKIP]
+        for f in fns:
+            p = os.path.join(dp, f)
+            if not f.endswith(".html"):
+                continue
+            a = h = open(p, encoding="utf-8").read()
+            if 'href="/en-stock.html"' in h.split("<main")[0]:
+                continue
+            h = _LIEN_RESTOCKS.sub(r'<a href="/en-stock.html"\2>En stock</a>\1', h)
+            if h != a and p != os.path.join(racine, "index.html"):
+                # Tablette : un bouton de plus, deux de moins. Téléphone (menu masqué) : un bandeau sous l'en-tête.
+                bande = f'<a href="/en-stock.html" class="es-bande">👟 {len(cartes)} paires encore en stock : trouve ta taille →</a>' if cartes and p != page and h.count("</header>") == 1 else ""
+                h = h.replace("</header>", "</header>" + bande, 1)
+                h = h.replace("</head>", '<style>.es-bande{display:none}@media(max-width:640px){.es-bande{display:block;background:#137333;color:#fff;text-align:center;font-family:var(--font-cond,sans-serif);font-weight:700;font-size:.95rem;padding:.7rem 1rem;text-decoration:none}}'
+                              '@media(max-width:940px){.sdu-nav a[href="/blog/"],.sdu-nav a[href="/restocks.html"],.header__nav a[href="/toutes-les-sorties.html"],.header__nav a[href="/restocks.html"].hbtn--hide-sm{display:none}}</style></head>', 1)
+            if p == os.path.join(racine, "index.html") and cartes:
+                h = h.replace('class="btn-primary">⚡ Drops de la semaine</a>', f'class="btn-primary">⚡ Drops de la semaine</a>\n        <a href="/en-stock.html" class="btn-primary">👟 {len(cartes)} paires en stock</a>', 1)
+            if 'class="sdf-stock"' in h:
+                h = h.replace('<section class="article__retailers">', '<section class="article__retailers" id="acheter" style="scroll-margin-top:70px">', 1)
+                h = h.replace("vérifie chez le magasin.</p></div>", 'vérifie chez le magasin. <a href="/en-stock.html" style="text-decoration:underline">Voir toutes les sneakers en stock</a></p></div>', 1)
+            if h != a:
+                open(p, "w", encoding="utf-8").write(h); n += 1
+    print(f"  page en stock : {len(cartes)} paire(s), lien ajouté sur {n} page(s)")
+
+
+
 def pages_communes(racine):
     try:
         sorties_passees(racine)
@@ -384,6 +468,10 @@ def pages_communes(racine):
         stock_sur_les_fiches(racine)
     except Exception as e:
         print(f"  stock : non affiché ({type(e).__name__} {e})")
+    try:
+        page_en_stock(racine)
+    except Exception as e:
+        print(f"  page en stock : non remplie ({type(e).__name__} {e})")
     try:
         paires_similaires(racine)
     except Exception as e:      # la mise en ligne continue avec les anciennes cartes
