@@ -295,11 +295,95 @@ def sorties_passees(racine):
     print(f"  sorties passées : {n} fiche(s) remises au passé, « épuisée » retiré de {b}")
 
 
+STOCK_VALABLE_H = 36      # au-delà, le relevé n'est plus affiché
+_CSS_STOCK = ('<style id="sdf-stock-css">.sdf-stock{margin-bottom:1.25rem}.sdf-stock .retailer{border-color:#137333}.sdf-stock .retailer__name small{display:block;font-family:var(--font-body,inherit);'
+              'font-weight:400;font-size:.82rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:.15rem}.sdf-stock s{color:var(--muted);font-weight:400;margin-right:.3rem}'
+              '.sdf-stock .retailer__price{white-space:nowrap}.sdf-stock details{margin-top:.6rem}.sdf-stock summary{cursor:pointer;font-weight:700;padding:.6rem 0}.sdf-stock p{color:var(--muted);font-size:.85rem;margin-top:.6rem}</style>')
+_COMPARATEUR = re.compile(r'<div class="price-comparator">.*?(?=<div class="retailers-section">)', re.S)
+_ACHETER = re.compile(r'(<a class="article__buy" href=")[^"]*("[^>]*>)[^<]*(</a>)')
+
+
+def stock_sur_les_fiches(racine):
+    """Fiches des sorties récentes : magasins qui ont encore des tailles (stock.json, écrit par le robot du PC)."""
+    p = os.path.join(racine, "stock.json")
+    if not os.path.exists(p):
+        return
+    e = lambda v: html.escape(str(v or ""), quote=True); mtn = datetime.datetime.now(datetime.timezone.utc); n = vieux = 0
+    nb = lambda k, mot: f"{k} {mot}{'s' if k > 1 else ''}"
+    for cle, v in (json.load(open(p, encoding="utf-8")).get("paires") or {}).items():
+        f = os.path.join(racine, "sorties", os.path.basename(str(cle)) + ".html")
+        vu = datetime.datetime.strptime(v["vu"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)
+        if (mtn - vu).total_seconds() > STOCK_VALABLE_H * 3600:
+            vieux += 1; continue
+        mags = [m for m in v.get("m") or [] if str(m.get("u", "")).startswith("https://") and m.get("t") and m.get("p")]
+        if not mags or not os.path.exists(f):
+            continue
+        s = open(f, encoding="utf-8").read()
+        if 'http-equiv="refresh"' in s or 'class="sdf-stock"' in s:
+            continue
+        mags.sort(key=lambda m: (m["p"], "2855487" not in m["u"]))      # le moins cher d'abord ; à prix égal, nos partenaires
+        prix = lambda m: ("env. " if m.get("c") else "dès " if m.get("v") else "") + _prix(m["p"])
+        lignes = []
+        for m in mags:
+            t = [z.replace("_", " ").replace(".", ",") for z in m["t"].split()]
+            tailles = "Taille unique" if t in (["OS"], ["TU"]) else "Tailles EU : " + " · ".join(t[:14]) + (f" + {len(t) - 14}" if len(t) > 14 else "")
+            barre = f'<s>{_prix(m["o"])}</s>' if m.get("o") else ""
+            lignes.append(f'<a class="retailer" href="{e(m["u"])}" target="_blank" rel="noopener nofollow sponsored"><span class="retailer__name">{e(m["n"])}<small>{e(tailles)}</small></span>'
+                          f'<span class="retailer__price">{barre}{prix(m)}</span><span class="retailer__arrow">→</span></a>')
+        k = len(lignes) - 5; pl = "s" if k > 1 else ""
+        suite = f'<details><summary>Voir {k} autre{pl} magasin{pl}</summary><div class="retailers-list">{"".join(lignes[5:])}</div></details>' if k > 0 else ""
+        loc = vu + datetime.timedelta(hours=_decalage(vu))
+        bloc = (f'<div class="sdf-stock"><h3 class="retailers-section__title">Encore en stock</h3><div class="retailers-list">{"".join(lignes[:5])}</div>{suite}'
+                f'<p>Relevé le {loc:%d/%m} à {loc.hour} h {loc:%M}. Le stock et les prix changent vite : vérifie chez le magasin.</p></div>')
+        i = s.find('<section class="article__retailers">')
+        if i < 0:       # paire sans magasin enregistré : la section est créée
+            i = next((z for z in (s.find('<div class="sdf-sortie"'), s.find('<section class="related">')) if z >= 0), -1)
+            if i < 0:
+                continue
+            s = s[:i] + '<section class="article__retailers"><h2>Où <span>acheter</span></h2></section>' + s[i:]
+        j = s.find("</h2>", i) + 5
+        reste = _COMPARATEUR.sub("", s[j:], count=1).replace('<h3 class="retailers-section__title">Retail</h3>', '<h3 class="retailers-section__title">Tous les magasins</h3>', 1)
+        s = s[:j] + bloc + reste
+        dispo = f"Il reste des tailles chez {nb(len(mags), 'magasin')}, à partir de {prix(mags[0]).replace('dès ', '')}."
+        for phrase in ("Il peut rester des tailles : vérifie directement chez les magasins ci-dessus.", "Aucun magasin n'est indiqué pour l'instant."):
+            s = s.replace(phrase, dispo)
+        # Bouton du haut : garde un partenaire s'il a du stock, sinon le moins cher
+        b = next((m for m in mags if "2855487" in m["u"]), mags[0])
+        s = _ACHETER.sub(lambda z: f'{z.group(1)}{e(b["u"])}{z.group(2)}Acheter chez {e(b["n"])} →{z.group(3)}', s, count=1)
+        euros = [m for m in mags if not m.get("c")]
+
+        def donnees(z):
+            try:
+                o = json.loads(z.group(2))
+            except ValueError:
+                return z.group(0)
+            if not (isinstance(o, dict) and o.get("@type") == "Product" and euros):
+                return z.group(0)
+            o["offers"] = [{"@type": "Offer", "url": m["u"], "seller": {"@type": "Organization", "name": m["n"]}, "availability": "https://schema.org/InStock",
+                            "price": f'{m["p"]:.2f}', "priceCurrency": "EUR"} for m in euros[:10]]
+            return z.group(1) + json.dumps(o, ensure_ascii=False).replace("</", "<\\/") + z.group(3)
+        s = _LD.sub(donnees, s).replace("</head>", _CSS_STOCK + "</head>", 1)
+        open(f, "w", encoding="utf-8").write(s); n += 1
+    print(f"  stock : {n} fiche(s) avec des tailles disponibles, {vieux} relevé(s) trop ancien(s) ignoré(s)")
+
+
+def _decalage(d):
+    """Heure de Paris : +2 h de fin mars à fin octobre, +1 h sinon."""
+    fin = lambda mois: max(datetime.datetime(d.year, mois, j, 1, tzinfo=datetime.timezone.utc) for j in range(25, 32)
+                           if datetime.date(d.year, mois, j).weekday() == 6)
+    return 2 if fin(3) <= d < fin(10) else 1
+
+
+
 def pages_communes(racine):
     try:
         sorties_passees(racine)
     except Exception as e:
         print(f"  sorties passées : non corrigées ({type(e).__name__} {e})")
+    try:
+        stock_sur_les_fiches(racine)
+    except Exception as e:
+        print(f"  stock : non affiché ({type(e).__name__} {e})")
     try:
         paires_similaires(racine)
     except Exception as e:      # la mise en ligne continue avec les anciennes cartes
