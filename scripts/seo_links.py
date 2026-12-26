@@ -562,8 +562,11 @@ def hide_incomplete():
         rets = v.get("retailers")
         if not isinstance(rets, list) or not rets:
             return v
-        keep = [r for r in rets if not (isinstance(r, dict) and any(
-            b in (str(r.get("name") or "") + " " + str(r.get("url") or "")).lower() for b in banned))]
+        def refuse(r):      # nom du magasin et nom de domaine seulement (« Climacool Laced » n'est pas le revendeur Laced)
+            from urllib.parse import unquote
+            t = " ".join([str(r.get("name") or "")] + re.findall(r"https?://([^/?#&]+)", unquote(unquote(str(r.get("url") or ""))))).lower()
+            return any(b in t or b.replace(" ", "") in t for b in banned)
+        keep = [r for r in rets if not (isinstance(r, dict) and refuse(r))]
         if len(keep) == len(rets):
             return v
         if not keep:

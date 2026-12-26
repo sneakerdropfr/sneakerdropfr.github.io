@@ -59,8 +59,14 @@ BANNED_RESELLERS = ("stockx", "goat", "limited resell", "klekt", "restocks", "la
                     "flight club", "alias", "bump", "geturbrick")
 
 def _is_banned(rt) -> bool:
-    t = (str(rt.get("name") or "") + " " + str(rt.get("url") or "")).lower() if isinstance(rt, dict) else ""
-    return any(b in t for b in BANNED_RESELLERS)
+    if not isinstance(rt, dict):
+        return False
+    # Nom du magasin et nom de domaine seulement : « Climacool Laced » dans une adresse BSTN n'est pas le revendeur Laced
+    import re as _re
+    from urllib.parse import unquote as _unq
+    sites = _re.findall(r"https?://([^/?#&]+)", _unq(_unq(str(rt.get("url") or ""))))
+    t = " ".join([str(rt.get("name") or "")] + sites).lower()
+    return any(b in t or b.replace(" ", "") in t for b in BANNED_RESELLERS)
 
 def strip_banned(r: dict) -> dict:
     if isinstance(r, dict) and isinstance(r.get("retailers"), list):
