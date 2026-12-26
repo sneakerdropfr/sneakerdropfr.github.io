@@ -308,7 +308,7 @@ def stock_sur_les_fiches(racine):
     p = os.path.join(racine, "stock.json")
     if not os.path.exists(p):
         return
-    e = lambda v: html.escape(str(v or ""), quote=True); mtn = datetime.datetime.now(datetime.timezone.utc); n = vieux = 0
+    e = lambda v: html.escape(str(v or ""), quote=True); mtn = datetime.datetime.now(datetime.timezone.utc); n = vieux = 0; cartes = {}
     nb = lambda k, mot: f"{k} {mot}{'s' if k > 1 else ''}"
     for cle, v in (json.load(open(p, encoding="utf-8")).get("paires") or {}).items():
         f = os.path.join(racine, "sorties", os.path.basename(str(cle)) + ".html")
@@ -318,6 +318,7 @@ def stock_sur_les_fiches(racine):
         mags = [m for m in v.get("m") or [] if str(m.get("u", "")).startswith("https://") and m.get("t") and m.get("p")]
         if not mags or not os.path.exists(f):
             continue
+        cartes[cle] = {"vu": v["vu"], "m": mags}
         s = open(f, encoding="utf-8").read()
         if 'http-equiv="refresh"' in s or 'class="sdf-stock"' in s:
             continue
@@ -364,6 +365,17 @@ def stock_sur_les_fiches(racine):
             return z.group(1) + json.dumps(o, ensure_ascii=False).replace("</", "<\\/") + z.group(3)
         s = _LD.sub(donnees, s).replace("</head>", _CSS_STOCK + "</head>", 1)
         open(f, "w", encoding="utf-8").write(s); n += 1
+    # Cartes de l'accueil et de la page Sorties
+    js = os.path.join(racine, "assets", "js", "stock-cartes.js")
+    if os.path.exists(js):
+        c = {}
+        for cle, v in cartes.items():
+            b = min(v["m"], key=lambda m: m["p"]); vu = datetime.datetime.strptime(v["vu"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)
+            c[cle] = [b["n"], b["p"], b.get("c", 0), len(v["m"]), len({t for m in v["m"] for t in m["t"].split()}), int(vu.timestamp() // 3600)]
+        lignes = open(js, encoding="utf-8").read().split("\n")
+        if lignes[0].startswith("window.SDF_STOCK="):
+            lignes[0] = "window.SDF_STOCK=" + json.dumps(c, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
+            open(js, "w", encoding="utf-8").write("\n".join(lignes))
     print(f"  stock : {n} fiche(s) avec des tailles disponibles, {vieux} relevé(s) trop ancien(s) ignoré(s)")
 
 
