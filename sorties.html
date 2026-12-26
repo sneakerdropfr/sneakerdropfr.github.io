@@ -9,6 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sorties Sneakers 2026 — Dates de Sortie, Prix Retail &amp; Où Acheter | SneakerDropFR</title>
   <script src="/assets/js/sdf-hide.js"></script>
+  <script src="/assets/js/stock-cartes.js"></script>
   <meta name="description" content="Prochaines sorties sneakers 2026 en France — dates de sortie, prix retail, où acheter Jordan, Nike, Adidas, New Balance. Ne rate plus aucun drop." />
   <link rel="canonical" href="https://sneakerdropfr.fr/sorties.html" />
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
@@ -105,6 +106,9 @@
     .drop-card__resell::before{content:'↑ ';color:#fff;opacity:.4}
     .drop-card__stock{font-size:.68rem;color:#FF2D2D;font-family:var(--font-cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
     .drop-card__stock--upcoming{color:rgba(255,255,255,.5)}
+    .drop-card__stock.drop-card__stock--ok,.top-pick__alert.drop-card__stock--ok{color:#137333}
+    [data-theme="dark"] .drop-card__stock.drop-card__stock--ok,[data-theme="dark"] .top-pick__alert.drop-card__stock--ok{color:#5bb974}
+    .drop-card__stock.drop-card__stock--neutre,.top-pick__alert.drop-card__stock--neutre{color:var(--muted)}
     .drop-card__cta{margin-top:auto;padding-top:.65rem}
     .btn-cop{display:block;width:100%;background:var(--black);color:#fff;font-family:var(--font-cond);font-weight:900;font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;padding:.62rem .9rem;border-radius:7px;border:none;cursor:pointer;text-align:center;transition:background .15s,color .15s}
     .btn-cop:hover{background:var(--accent);color:var(--black)}
@@ -328,7 +332,7 @@ document.addEventListener('DOMContentLoaded', function(){
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">Prochaines Sorties</h2>
-        <span class="section-badge">⚡ Stock Limité</span>
+        <span class="section-badge">📅 À venir</span>
       </div>
 
       <div class="filters" id="filters">
@@ -554,7 +558,7 @@ document.addEventListener('DOMContentLoaded', function(){
         return '<span class="' + clsR + '">Rupture de stock</span>';
       }
       if (r.buy_url && (released || hasAff)) {
-        var label = released ? '🔥 Acheter Avant Rupture' : '🛒 Acheter sur BSTN';
+        var label = released ? 'Acheter' : '🛒 Acheter sur BSTN';
         var cls = isBig ? 'btn-cop-big' : 'btn-cop';
         return '<a href="' + r.buy_url + '" target="_blank" rel="noopener" class="' + cls + '" onclick="trackBSTN(\'' + safeTitle(r.title) + '\')">' + label + '</a>';
       } else {
@@ -569,7 +573,7 @@ document.addEventListener('DOMContentLoaded', function(){
       var released = isReleased(r.date);
       var img = r.image_url ? '<img src="' + r.image_url + '" alt="' + r.title + '" class="top-pick__img" loading="lazy" onerror="this.style.display=\'none\'">' : '';
       var alertDiv = released
-        ? '<div class="top-pick__alert">⚠️ Déjà en rupture sur plusieurs sites — encore dispo ici</div>'
+        ? '<div class="top-pick__alert' + (sdfStock(r.id) ? ' drop-card__stock--ok">' + sdfStockTexte(r.id) : ' drop-card__stock--neutre">Déjà sortie : vérifie les tailles chez les magasins') + '</div>'
         : '<div class="top-pick__alert top-pick__alert--upcoming">📅 Drop le ' + formatDate(r.date) + ' — Active ton alerte maintenant</div>';
       topPickCard.innerHTML =
         '<div class="top-pick__tag">🔥 Top Pick de la semaine</div>' +
@@ -603,16 +607,17 @@ document.addEventListener('DOMContentLoaded', function(){
       var officialRets = (r.retailers || []).filter(function(rt){ return !rt.resell && !rt.raffle; });
       var isLimitedDrop = officialRets.length > 0 && officialRets.length <= 3;
       var badgeTop = released
-        ? '<div class="drop-card__badge-top badge-week">🔥 Dispo</div>'
+        ? (sdfStock(r.id) ? '<div class="drop-card__badge-top" style="background:#137333;color:#fff">✅ En stock</div>' : '<div class="drop-card__badge-top badge-upcoming">Déjà sortie</div>')
         : (isDropToday
             ? '<div class="drop-card__badge-top badge-hot" style="background:#FF2D2D">🔥 AUJOURD\'HUI</div>'
             : (isSoon(r.date)
                 ? '<div class="drop-card__badge-top badge-hot">⏰ Cette semaine</div>'
                 : '<div class="drop-card__badge-top badge-upcoming">📅 À venir</div>'));
       if (isHypeCollab && !released) badgeTop = '<div class="drop-card__badge-top badge-hype">⚡ Très attendu</div>';
-      else if (isLimitedDrop && !released && !isDropToday) badgeTop += '<div class="drop-card__badge-top" style="position:absolute;top:2.2rem;left:.65rem;background:#FF3B30;color:#fff;font-family:var(--font-cond);font-size:.6rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px;">🚨 Stock limité</div>';
-      var urgency = released ? '⚠️ Stock limité' : (!r.date || r.date === 'TBD' ? 'DROP À VENIR' : '');
-      var urgencyClass = released ? 'drop-card__stock' : 'drop-card__stock drop-card__stock--upcoming';
+      else if (isLimitedDrop && !released && !isDropToday) badgeTop += '<div class="drop-card__badge-top" style="position:absolute;top:2.2rem;left:.65rem;background:#FF3B30;color:#fff;font-family:var(--font-cond);font-size:.6rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px;">🏬 Peu de magasins</div>';
+      var stockTxt = sdfStockTexte(r.id);
+      var urgency = stockTxt ? stockTxt : released ? 'Vérifie les tailles chez les magasins' : (!r.date || r.date === 'TBD' ? 'DROP À VENIR' : '');
+      var urgencyClass = stockTxt ? 'drop-card__stock drop-card__stock--ok' : released ? 'drop-card__stock drop-card__stock--neutre' : false ? 'drop-card__stock' : 'drop-card__stock drop-card__stock--upcoming';
       var hasLink = (r.retailers && r.retailers.length) || r.buy_url || r.wtc_url;
       var articleUrl = (r.id && hasLink) ? 'sorties/' + r.id + '.html' : null;
       var imgWrap = articleUrl
