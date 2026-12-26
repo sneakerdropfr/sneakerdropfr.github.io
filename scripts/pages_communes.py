@@ -439,6 +439,76 @@ def stock_sur_les_fiches(racine):
     print(f"  stock : {n} fiche(s) avec des tailles disponibles, {vieux} relevé(s) trop ancien(s) ignoré(s)")
 
 
+_LIGNE = re.compile(r'<a class="retailer" href="([^"]*)"[^>]*>.*?</a>', re.S)
+_CSS_FINI = ('<style id="sdf-fini-css">.retailer__etat{font-size:.85rem;color:var(--muted);white-space:nowrap}.retailer--fini{opacity:.65}.retailer--fini:hover{transform:none;box-shadow:none;border-color:var(--border)}'
+             '.retailers-section details{margin-top:.6rem}.retailers-section summary{cursor:pointer;font-weight:700;padding:.6rem 0}</style>')
+
+
+def magasins_a_jour(racine):
+    """Paires déjà sorties : un lien Nike mort (liens_morts.json, écrit par le robot du PC) n'est plus cliquable, et le prix de sortie
+    n'est plus affiché comme le prix actuel d'un magasin dont le stock n'a pas été relevé. On ne dit jamais « épuisé »."""
+    p = os.path.join(racine, "liens_morts.json"); jour = datetime.date.today().isoformat()
+    morts = set((json.load(open(p, encoding="utf-8")).get("liens") or {})) if os.path.exists(p) else set()
+    simple = lambda v: "nike" if (z := re.sub(r"[^a-z0-9]", "", html.unescape(v).lower())).startswith("nike") else z
+    n = finis = boutons = 0
+    for x in json.load(open(os.path.join(racine, "releases_past.json"), encoding="utf-8")) + json.load(open(os.path.join(racine, "releases.json"), encoding="utf-8")):
+        f = os.path.join(racine, "sorties", f"{x.get('id')}.html"); d = str(x.get("date") or "")[:10]
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", d) or d >= jour or not os.path.exists(f):
+            continue
+        s = open(f, encoding="utf-8").read(); i = s.find('<section class="article__retailers">'); j = s.find("</section>", i)
+        if i < 0 or j < 0 or 'id="sdf-fini-css"' in s or 'http-equiv="refresh"' in s:
+            continue
+        sec = s[i:j]; k = sec.find('<div class="retailers-section">')
+        if k < 0:
+            continue
+        haut, bas = sec[:k], sec[k:]; en_stock = 'class="sdf-stock"' in haut
+        deja = {simple(z) for z in re.findall(r'<span class="retailer__name">([^<]*)', haut)}
+        # Premier bloc = magasins au prix de sortie ; les blocs suivants (raffles, revente) ne changent pas
+        fin = bas.find('<div class="retailers-section">', 5); fin = len(bas) if fin < 0 else fin
+        bloc, suite = bas[:fin], bas[fin:]
+        if "retailer__badge--raffle" in bloc or "retailer__badge--resell" in bloc:
+            continue
+        ouverts, fermes = [], []
+        for m in _LIGNE.finditer(bloc):
+            nom = re.search(r'<span class="retailer__name">([^<]*)', m[0])
+            if not nom or simple(nom[1]) in deja:       # déjà dans « Encore en stock » avec son vrai prix
+                continue
+            if html.unescape(m[1]) in morts:
+                fermes.append(f'<div class="retailer retailer--fini"><span class="retailer__name">{nom[1]}</span><span class="retailer__etat">Drop terminé</span></div>'); finis += 1
+            else:
+                ligne = re.sub(r'<span class="retailer__price">[^<]*</span>', "", m[0]); ligne = re.sub(r'<span class="retailer__badge[^>]*>[^<]*</span>', '<span class="retailer__etat">Stock à vérifier</span>', ligne)
+                ouverts.append((nom[1], m[1], ligne))
+        lignes = [z[2] for z in ouverts] + fermes; titre = "Autres magasins" if en_stock else "Magasins de la sortie"
+        q = len(lignes) - 5; pl = "s" if q > 1 else ""
+        plus = f'<details><summary>Voir {q} autre{pl} magasin{pl}</summary><div class="retailers-list">{"".join(lignes[5:])}</div></details>' if q > 0 else ""
+        bloc = f'<div class="retailers-section"><h3 class="retailers-section__title">{titre}</h3><div class="retailers-list">{"".join(lignes[:5])}</div>{plus}</div>' if lignes else ""
+        s = s[:i] + (haut if en_stock else _COMPARATEUR.sub("", sec[:k] + '<div class="retailers-section">', count=1)[:-len('<div class="retailers-section">')]) + bloc + suite + s[j:]
+        s = s.replace("Elle est proposée chez <strong>", "Elle a été proposée chez <strong>", 1)
+        if not en_stock:
+            bon = next((z for z in ouverts if len(re.sub(r"https?://[^/]+/(?:fr/?)?", "", z[1])) > 8), None) or (ouverts[0] if ouverts else None)
+            if bon:
+                s = _ACHETER.sub(lambda z: f"{z.group(1)}{bon[1]}{z.group(2)}Voir chez {bon[0]} →{z.group(3)}", s, count=1)
+            elif "retailer__badge--" not in suite:
+                s, b = re.subn(r'\s*<a class="article__buy"[^>]*>[^<]*</a>', "", s, count=1); boutons += b
+                s = s.replace("Il peut rester des tailles : vérifie directement chez les magasins ci-dessus.", "Le lien de vente n'existe plus chez les magasins indiqués.")
+                s = s.replace("Vérifie les tailles restantes directement chez eux.", "Leur lien de vente n'existe plus.")
+
+            def donnees(z):
+                try:
+                    o = json.loads(z.group(2))
+                except ValueError:
+                    return z.group(0)
+                if not (isinstance(o, dict) and o.get("@type") == "Product" and isinstance(o.get("offers"), list)):
+                    return z.group(0)
+                o["offers"] = [q for q in o["offers"] if q.get("url") not in morts]
+                if not o["offers"]:
+                    del o["offers"]
+                return z.group(1) + json.dumps(o, ensure_ascii=False).replace("</", "<\\/") + z.group(3)
+            s = _LD.sub(donnees, s)
+        s = s.replace("</head>", _CSS_FINI + "</head>", 1); open(f, "w", encoding="utf-8").write(s); n += 1
+    print(f"  magasins : {n} fiche(s) mises à jour, {finis} lien(s) mort(s) neutralisé(s), {boutons} bouton(s) sans lien valable retiré(s)")
+
+
 def _decalage(d):
     """Heure de Paris : +2 h de fin mars à fin octobre, +1 h sinon."""
     fin = lambda mois: max(datetime.datetime(d.year, mois, j, 1, tzinfo=datetime.timezone.utc) for j in range(25, 32)
@@ -540,6 +610,10 @@ def pages_communes(racine):
         stock_sur_les_fiches(racine)
     except Exception as e:
         print(f"  stock : non affiché ({type(e).__name__} {e})")
+    try:
+        magasins_a_jour(racine)
+    except Exception as e:
+        print(f"  magasins : non mis à jour ({type(e).__name__} {e})")
     try:
         page_en_stock(racine)
     except Exception as e:
