@@ -149,6 +149,51 @@ def _jours(d):
         return None
 
 
+_MODELES = {
+    "jordan": [r"(?:jordan|aj) ?(\d{1,2})\b", r"(spizike|luka \d|tatum \d|zion \d|legacy 312)"],
+    "nike": [r"(air force 1|af1)\b", r"(dunk)\b", r"air (max (?:plus|dn8?|bw|\d+|[a-z]+))", r"(kobe \d+)", r"(lebron \d+|lebron)", r"(kd \d+)", r"(book \d+)", r"\b(ja \d+)", r"(sabrina \d+)",
+             r"(mind 00\d)", r"(cryoshot)", r"(foamposite)", r"(shox)", r"(pegasus)", r"(vomero)", r"(air rift)", r"(moon shoe)", r"(huarache)", r"(cortez)", r"(blazer)", r"(air more uptempo|uptempo)",
+             r"(flightposite)", r"(field general)", r"(p-?6000)", r"(total 90)", r"(griffey)", r"(astro ?grabber)", r"(air superfly)", r"(zoom [a-z0-9]+)"],
+    "adidas": [r"(samba)", r"(gazelle)", r"(handball spezial)", r"(superstar)", r"(stan smith)", r"(campus)", r"(megaride)", r"(adistar)", r"(bw army)", r"(bw trainer)", r"(evo sl)", r"(adios)", r"(adizero)",
+               r"(sl ?72)", r"(taekwondo)", r"(tokyo)", r"(forum)", r"(powerphase)", r"(hyperboost)", r"(climacool)", r"(anthony edwards|\bae ?\d)", r"(yeezy)", r"(hawaii)", r"(tobacco)", r"(london)", r"(spzl|spezial)", r"(believe that)", r"\b(a\.?e\.? ?\d)", r"(holo peak)", r"(f50)", r"(zx ?\d+)", r"(terrex)"],
+    "asics": [r"(gel-? ?[a-z]+)", r"(skyhand)", r"(gel-?\d+|gt-?\d+)", r"(novablast)", r"(superblast)"],
+    "new balance": [r"\b(?:m|u|w|ml|mt|bb|wrpd|made in usa )?(\d{3,4})(?:v\d|[a-z]{0,2}\d?)?\b", r"(abzorb)", r"(gator run)", r"(allerdale)", r"(mt10)"],
+    "salomon": [r"(xt-? ?\w+|acs \w+|speedcross|rx \w+)"], "puma": [r"(suede|speedcat|mostro|palermo|hali|lafrance|clyde)"], "converse": [r"(shai|chuck|bronco|jack|weapon|pro leather|one star)"],
+    "vans": [r"(old skool|authentic|slip-?on|sk8|era|half cab)"], "reebok": [r"(club c|question|pump|classic|workout)"], "saucony": [r"(omni|ride|triumph|jazz|shadow)"],
+}
+_AVANT = {"jordan": "aj", "new balance": "nb"}
+
+
+def _modele(x):
+    """Modèle de la paire (« aj4 », « nikedunk »…) ou None s'il n'est pas reconnu. L'année et la référence ne comptent pas."""
+    g = _groupe(x); t = (x.get("title") or "").lower()
+    if g != "new balance":
+        t = re.sub(r"\b20[12]\d\b(?! ?s\b)", " ", t)
+    for motif in _MODELES.get(g, ()):
+        m = re.search(motif, t)
+        if m:
+            k = re.sub(r"[^a-z0-9]", "", m.group(1)); return _AVANT.get(g, g) + {"af1": "airforce1", "airmoreuptempo": "uptempo"}.get(k, k)
+    return None
+
+
+_MARQUES = re.compile(r"\b(nike|sb|air|jordan|brand|adidas|originals|new balance|nb|asics|puma|salomon|vans|converse|reebok|saucony|crocs)\b", re.I)
+
+
+def _collabs(x):
+    """Partenaires d'une collaboration : « Cactus Plant Flea Market x Nike… » → {cactusplantfleamarket}."""
+    p = re.split(r"\s+[x×]\s+", (x.get("title") or "").lower())
+    noms = {re.sub(r"[^a-z0-9]", "", z) for z in p[:-1] if not _MARQUES.search(z)}
+    t = re.sub(r"[^a-z0-9]", "", (x.get("title") or "").lower())
+    noms |= {k for k, m in (("cactusplantfleamarket", ("cactusplantfleamarket", "cpfm")), ("travisscott", ("travisscott",)), ("nigelsylvester", ("nigelsylvester",)), ("offwhite", ("offwhite", "virgilabloh")),
+                            ("palace", ("palace",)), ("corteiz", ("corteiz",)), ("badbunny", ("badbunny",)), ("willychavarria", ("willychavarria",)), ("joefreshgoods", ("joefreshgoods",))) if any(z in t for z in m)}
+    return noms - {""}
+
+
+def _hauteur(x):
+    m = re.search(r"\b(low|mid|high|hi)\b", (x.get("title") or "").lower())
+    return m and m.group(1)[:2]
+
+
 def paires_similaires(racine):
     """Refait la section « Paires similaires » de chaque fiche. Une carte ne mène jamais à une page absente ou redirigée."""
     lire = lambda *c: json.load(open(os.path.join(racine, *c), encoding="utf-8"))
@@ -186,12 +231,25 @@ def paires_similaires(racine):
         ecart = abs(ja - jb) if ja and jb else 365
         return 10 * commun / tout + (3 if ga == gb else 0) + 2 * math.exp(-ecart / 45)
 
-    recus = dict.fromkeys(cibles, 0); choix = {}
+    # Même modèle d'abord (une Jordan 4 propose des Jordan 4), y compris les fiches hors Google s'il en manque ; ensuite seulement la même marque
+    modele = {k: _modele(x) for k, x in fiches.items()}; haut = {k: _hauteur(x) for k, x in fiches.items()}; famille = {}
+    for k, x in fiches.items():
+        if modele[k] and photo(x) and not _ENFANT.search(x.get("title") or ""):
+            famille.setdefault(modele[k], []).append(k)
+    collab = {k: _collabs(x) for k, x in fiches.items()}; par_collab = {}
+    for k in fiches:
+        if photo(fiches[k]) and not _ENFANT.search(fiches[k].get("title") or ""):
+            for c in collab[k]:
+                par_collab.setdefault(c, []).append(k)
+    en_cible = set(cibles); allie = lambda a, b: bool(collab[a] & collab[b]); meme = lambda a, b: bool(modele[a]) and modele[a] == modele[b]
+    recus = dict.fromkeys(fiches, 0); choix = {}
     for a in sorted(fiches, key=lambda k: (fiches[k].get("date") or "", k)):
         groupe = [b for b in marques.get(info[a][0], []) if b != a]
         if len(groupe) < NB_CARTES:
             groupe = [b for b in cibles if b != a]
-        notes = sorted(groupe, key=lambda b: (recus[b] >= maxi, -(proche(a, b) - 0.12 * recus[b]), b))
+        groupe = (set(groupe) | set(famille.get(modele[a], [])) | {b for c in collab[a] for b in par_collab.get(c, [])}) - {a}
+        notes = sorted(groupe, key=lambda b: ((0 if b in en_cible else 1) if meme(a, b) else 2 if allie(a, b) else 3 + (recus[b] >= maxi),
+                                              -(proche(a, b) + (1.5 if haut[a] == haut[b] else 0) + (4 if meme(a, b) and allie(a, b) else 1.5 if bool(collab[a]) == bool(collab[b]) else 0) - 0.12 * recus[b]), b))
         choix[a] = notes[:NB_CARTES]
         for b in choix[a]:
             recus[b] += 1
@@ -200,7 +258,9 @@ def paires_similaires(racine):
         if recus[b] >= 3:
             continue
         for a in sorted((k for k in fiches if k != b and b not in choix[k]), key=lambda k: (-proche(k, b), k))[:80]:
-            fort = max(choix[a], key=lambda k: (recus[k], k), default=None)
+            rang = lambda k: 2 if meme(a, k) else 1 if allie(a, k) else 0
+            cede = [k for k in choix[a] if rang(k) <= rang(b)]      # une paire plus proche (modèle, collaboration) ne cède pas sa place
+            fort = max(cede, key=lambda k: (recus[k], k), default=None)
             if fort is None or recus[fort] <= 4:
                 continue
             choix[a][choix[a].index(fort)] = b; recus[fort] -= 1; recus[b] += 1
@@ -212,7 +272,7 @@ def paires_similaires(racine):
         if not choix[a] or not _SECTION.search(h):
             continue
         cartes = []
-        for b in sorted(choix[a], key=lambda k: (-proche(a, k), k)):
+        for b in sorted(choix[a], key=lambda k: (0 if meme(a, k) else 1 if allie(a, k) else 2, -proche(a, k), k)):
             x = fiches[b]; e = lambda v: html.escape(str(v or ""), quote=True); m = (x.get("brand") or "").strip()
             cartes.append(f'<a href="/sorties/{b}.html" class="related-card"><div class="related-card__img"><img src="{e(x["image_url"])}" alt="{e(x.get("title"))}" loading="lazy"></div>'
                           f'<div class="related-card__body"><div class="related-card__brand">{e("" if m == "Sneaker Files" else m)}</div>'
@@ -221,7 +281,7 @@ def paires_similaires(racine):
         if s != h:
             open(os.path.join(dossier, a + ".html"), "w", encoding="utf-8").write(s)
         n += 1
-    v = sorted(recus.values()) or [0]
+    v = sorted(recus[k] for k in cibles) or [0]
     print(f"  paires similaires : {n} fiche(s), {len(cibles)} paires proposées, liens reçus par paire : {v[0]} à {v[-1]}")
 
 
