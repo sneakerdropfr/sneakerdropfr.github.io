@@ -445,6 +445,29 @@ _CSS_FINI = ('<style id="sdf-fini-css">.retailer__etat{font-size:.85rem;color:va
              '.retailers-section details{margin-top:.6rem}.retailers-section summary{cursor:pointer;font-weight:700;padding:.6rem 0}</style>')
 
 
+_JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
+_MOIS_FR = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
+
+
+def _en_clair(d):
+    z = datetime.date.fromisoformat(d); return f"{_JOURS[z.weekday()]} {'1er' if z.day == 1 else z.day} {_MOIS_FR[z.month - 1]}"
+
+
+def sans_miroir(racine):
+    """Les cartes ne retournent plus les photos : les logos et les textes se lisent à l'endroit, comme sur les fiches."""
+    n = 0
+    for dossier, _, noms in os.walk(racine):
+        if any(z in dossier.split(os.sep) for z in (".git", "sorties", "images", "node_modules", "_site")):
+            continue
+        for nom in noms:
+            if nom.endswith((".html", ".css")):
+                p = os.path.join(dossier, nom); s = open(p, encoding="utf-8", errors="surrogateescape").read()
+                t = s.replace("transform:scaleX(-1) scale(", "transform:scale(").replace("transform:scaleX(-1)", "transform:none")
+                if t != s:
+                    open(p, "w", encoding="utf-8", errors="surrogateescape").write(t); n += 1
+    print(f"  photos en miroir : {n} fichier(s) corrigé(s)")
+
+
 def magasins_a_jour(racine):
     """Paires déjà sorties : un lien Nike mort (liens_morts.json, écrit par le robot du PC) n'est plus cliquable, et le prix de sortie
     n'est plus affiché comme le prix actuel d'un magasin dont le stock n'a pas été relevé. On ne dit jamais « épuisé »."""
@@ -469,17 +492,21 @@ def magasins_a_jour(racine):
         bloc, suite = bas[:fin], bas[fin:]
         if "retailer__badge--raffle" in bloc or "retailer__badge--resell" in bloc:
             continue
-        ouverts, fermes = [], []
+        venir = {html.escape(q["url"]): str(q["date"])[:10] for q in x.get("retailers") or [] if q.get("url") and re.fullmatch(r"\d{4}-\d\d-\d\d", str(q.get("date") or "")[:10]) and str(q["date"])[:10] >= jour}
+        ouverts, fermes, prochaines = [], [], []
         for m in _LIGNE.finditer(bloc):
             nom = re.search(r'<span class="retailer__name">([^<]*)', m[0])
             if not nom or simple(nom[1]) in deja:       # déjà dans « Encore en stock » avec son vrai prix
                 continue
+            quand = venir.get(html.escape(html.unescape(m[1])))
+            if quand:       # une autre vente est annoncée pour cette paire déjà sortie
+                ligne = re.sub(r'<span class="retailer__badge[^>]*>[^<]*</span>', f'<span class="retailer__etat">Vente {_en_clair(quand)}</span>', m[0]); prochaines.append((quand, nom[1], m[1], ligne)); continue
             if html.unescape(m[1]) in morts:
                 fermes.append(f'<div class="retailer retailer--fini"><span class="retailer__name">{nom[1]}</span><span class="retailer__etat">Drop terminé</span></div>'); finis += 1
             else:
                 ligne = re.sub(r'<span class="retailer__price">[^<]*</span>', "", m[0]); ligne = re.sub(r'<span class="retailer__badge[^>]*>[^<]*</span>', '<span class="retailer__etat">Stock à vérifier</span>', ligne)
                 ouverts.append((nom[1], m[1], ligne))
-        lignes = [z[2] for z in ouverts] + fermes; titre = "Autres magasins" if en_stock else "Magasins de la sortie"
+        prochaines.sort(); lignes = [z[3] for z in prochaines] + [z[2] for z in ouverts] + fermes; titre = "Autres magasins" if en_stock else "Magasins de la sortie"
         q = len(lignes) - 5; pl = "s" if q > 1 else ""
         plus = f'<details><summary>Voir {q} autre{pl} magasin{pl}</summary><div class="retailers-list">{"".join(lignes[5:])}</div></details>' if q > 0 else ""
         bloc = f'<div class="retailers-section"><h3 class="retailers-section__title">{titre}</h3><div class="retailers-list">{"".join(lignes[:5])}</div>{plus}</div>' if lignes else ""
@@ -487,7 +514,9 @@ def magasins_a_jour(racine):
         s = s.replace("Elle est proposée chez <strong>", "Elle a été proposée chez <strong>", 1)
         if not en_stock:
             bon = next((z for z in ouverts if len(re.sub(r"https?://[^/]+/(?:fr/?)?", "", z[1])) > 8), None) or (ouverts[0] if ouverts else None)
-            if bon:
+            if prochaines:
+                z0 = prochaines[0]; s = _ACHETER.sub(lambda z: f"{z.group(1)}{z0[2]}{z.group(2)}Vente {_en_clair(z0[0])} chez {z0[1]} →{z.group(3)}", s, count=1)
+            elif bon:
                 s = _ACHETER.sub(lambda z: f"{z.group(1)}{bon[1]}{z.group(2)}Voir chez {bon[0]} →{z.group(3)}", s, count=1)
             elif "retailer__badge--" not in suite:
                 s, b = re.subn(r'\s*<a class="article__buy"[^>]*>[^<]*</a>', "", s, count=1); boutons += b
@@ -506,6 +535,10 @@ def magasins_a_jour(racine):
                     del o["offers"]
                 return z.group(1) + json.dumps(o, ensure_ascii=False).replace("</", "<\\/") + z.group(3)
             s = _LD.sub(donnees, s)
+        if prochaines:
+            s = s.replace("Cette paire est déjà sortie.</strong>", f"Cette paire est déjà sortie.</strong> Prochaine vente : {_en_clair(prochaines[0][0])} chez {prochaines[0][1]}.", 1)
+            if "Prochaine vente :" not in s:
+                s = s.replace('<section class="article__retailers"><h2>Où <span>acheter</span></h2>', f'<section class="article__retailers"><h2>Où <span>acheter</span></h2><p style="margin:0 0 1rem"><strong>Prochaine vente : {_en_clair(prochaines[0][0])} chez {prochaines[0][1]}.</strong></p>', 1)
         s = s.replace("</head>", _CSS_FINI + "</head>", 1); open(f, "w", encoding="utf-8").write(s); n += 1
     print(f"  magasins : {n} fiche(s) mises à jour, {finis} lien(s) mort(s) neutralisé(s), {boutons} bouton(s) sans lien valable retiré(s)")
 
@@ -651,6 +684,10 @@ def pages_communes(racine):
         stock_sur_les_fiches(racine)
     except Exception as e:
         print(f"  stock : non affiché ({type(e).__name__} {e})")
+    try:
+        sans_miroir(racine)
+    except Exception as e:
+        print(f"  photos en miroir : non corrigées ({type(e).__name__} {e})")
     try:
         magasins_a_jour(racine)
     except Exception as e:

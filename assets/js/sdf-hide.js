@@ -18,6 +18,16 @@ window.SDF_MORTS={};window.SDF_OFFRES={};
   function magasins(r) {
     var d = String(r.date || '').slice(0, 10), o = window.SDF_OFFRES[r.id], out = [], i, m, c, k;
     if (!/^\d{4}-\d\d-\d\d$/.test(d) || d >= jour || !r.retailers || !r.retailers.length) return r;
+    // Une autre vente est annoncée (ex. Nike SNKRS quelques jours après) : la carte affiche cette date et ces magasins
+    for (i = 0; i < r.retailers.length; i++) {
+      m = r.retailers[i]; k = String((m && m.date) || '').slice(0, 10);
+      if (m && m.url && /^\d{4}-\d\d-\d\d$/.test(k) && k >= jour) out.push(m);
+    }
+    if (out.length) {
+      out.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+      r.date = String(out[0].date).slice(0, 10); r.date_display = ''; r.retailers = out;
+      return r;
+    }
     if (o && Date.now() / 36e5 - o[0] < 42) {
       for (i = 1; i < o.length; i++) out.push({ name: o[i][0], url: o[i][1], price: o[i][2] });
     } else {
