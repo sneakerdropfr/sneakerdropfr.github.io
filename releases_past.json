@@ -3591,9 +3591,9 @@
     "brand": "Asics",
     "date": "2026-05-31",
     "price": 130,
-    "image_url": "",
+    "image_url": "/images/1203A275-121.webp",
     "wtc_url": "https://www.whentocop.fr/drops/asics-gt-2160-white-raspberry-1203a275-121",
-    "sku": "1203A375-101",
+    "sku": "1203A275-121",
     "retailers": [
       {
         "name": "Asics",
@@ -3605,6 +3605,13 @@
       {
         "name": "Afew",
         "url": "https://www.afew-store.com",
+        "price": "130€",
+        "resell": false,
+        "raffle": false
+      },
+      {
+        "name": "BSTN",
+        "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=1203A275-121&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fasics-gt-2160-1203a275-121-0356496",
         "price": "130€",
         "resell": false,
         "raffle": false
@@ -8486,7 +8493,7 @@
     "brand": "Adidas",
     "date": "2024-05-24",
     "price": 104.0,
-    "image_url": "",
+    "image_url": "/images/JQ4747.webp",
     "wtc_url": "https://www.whentocop.fr/drops/caroline-hu-clot-adidas-samba-pink-jq4747",
     "buy_url": "",
     "retailers": [],
@@ -8734,31 +8741,31 @@
     "brand": "Jordan Brand",
     "date": "2026-07-18",
     "price": 210,
-    "image_url": "/images/IF4396-102.jpg",
+    "image_url": "/images/IF4396-104.webp",
     "retailers": [
       {
-        "@type": "Offer",
-        "name": "Nike",
-        "url": "https://www.nike.com/fr/launch",
-        "price": 230,
-        "priceCurrency": "EUR"
-      },
-      {
         "name": "Snipes",
-        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&p=https%3A%2F%2Fwww.snipes.com%2Ffr-fr%2Fc%2Fsneakers%3Fprefn1%3DcolorVariationSku%26prefv1%3DIF4396-102",
-        "price": "230€",
+        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&p=https%3A%2F%2Fwww.snipes.com%2Ffr-fr%2Fc%2Fsneakers%3Fprefn1%3DcolorVariationSku%26prefv1%3DIF4396-104",
+        "price": "210€",
         "resell": false,
         "raffle": false
       },
       {
         "name": "Nike SNKRS",
         "url": "https://www.nike.com/fr/launch",
-        "price": "230€",
+        "price": "210€",
+        "resell": false,
+        "raffle": false
+      },
+      {
+        "name": "BSTN",
+        "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=IF4396-104&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fjordan-air-jordan-3-retro-og-if4396-104-0354023",
+        "price": "210€",
         "resell": false,
         "raffle": false
       }
     ],
-    "sku": "IF4396-102",
+    "sku": "IF4396-104",
     "silhouette": "Air Jordan 3",
     "colorway": "Blue",
     "year": 2026
@@ -8833,13 +8840,13 @@
     "id": "air-jordan-12-retro-bloodline-130690-001",
     "title": "Air Jordan 12 Retro \"Bloodline\"",
     "brand": "Jordan Brand",
-    "colorway": "Black/Varsity Red/White",
-    "sku": "130690-001",
+    "colorway": "Black/Varsity Red",
+    "sku": "CT8013-003",
     "date": "2026-05-23",
     "price": 210,
     "currency": "EUR",
     "release_type": "online",
-    "image_url": "/images/130690-001.jpg",
+    "image_url": "/images/CT8013-003.webp",
     "retailers": [
       {
         "name": "Solebox",
@@ -8850,7 +8857,7 @@
       },
       {
         "name": "Snipes",
-        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&p=https%3A%2F%2Fwww.snipes.com%2Ffr-fr%2Fc%2Fsneakers%3Fprefn1%3DcolorVariationSku%26prefv1%3D130690-001",
+        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&p=https%3A%2F%2Fwww.snipes.com%2Ffr-fr%2Fc%2Fsneakers%3Fprefn1%3DcolorVariationSku%26prefv1%3DCT8013-003",
         "price": "210€",
         "resell": false,
         "raffle": false
