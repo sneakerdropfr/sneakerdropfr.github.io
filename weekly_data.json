@@ -1,334 +1,49 @@
 {
-  "week_start": "2026-12-21",
-  "week_end": "2026-12-27",
-  "label": "21 – 27 décembre 2026",
+  "week_start": "2026-12-28",
+  "week_end": "2027-01-03",
+  "label": "28 décembre – 3 janvier 2027",
   "drops": [
     {
-      "id": "street-souk-nike-air-force-1-low-rage-green-io4366-300",
-      "slug": "street-souk-nike-air-force-1-low-rage-green-io4366-300",
+      "id": "perks-and-mini-asics-gel-stratus-mc-black-black-1203b168-002",
+      "slug": "perks-and-mini-asics-gel-stratus-mc-black-black-1203b168-002",
       "featured": false,
       "year": 2026,
-      "sku": "IO4366-300",
-      "title": "Street Souk x Nike Air Force 1 Low Rage Green",
-      "brand": "Nike",
-      "date": "2026-12-21",
-      "date_display": "21 décembre 2026",
-      "price": 150,
-      "image_url": "/images/IO4366-300.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/street-souk-nike-air-force-1-low-rage-green-io4366-300",
-      "retailers": [
-        {
-          "name": "Nike SNKRS",
-          "url": "https://www.nike.com/fr/launch/t/air-force-1-street-souk-slime-greens-rage-green-and-white",
-          "price": "150€"
-        },
-        {
-          "name": "Slam Jam",
-          "url": "https://slamjam.com/en-fr/products/nike-footwear-nike-air-force-1-street-souk-green-j373337",
-          "price": "150€"
-        },
-        {
-          "name": "Offspring",
-          "url": "https://www.offspring.co.uk/view/product/offspring_catalog/5,22/4143268701",
-          "price": "150€"
-        }
-      ],
-      "silhouette": "Air Force 1",
-      "colorway": "Green"
-    },
-    {
-      "id": "nike-air-max-plus-baroque-brown-pink-foam-im5983-200",
-      "slug": "nike-air-max-plus-baroque-brown-pink-foam-im5983-200",
-      "featured": false,
-      "year": 2026,
-      "sku": "IM5983-200",
-      "title": "Nike Air Max Plus Baroque Brown Pink Foam",
-      "brand": "Nike",
-      "date": "2026-12-21",
-      "date_display": "21 décembre 2026",
-      "price": 200,
-      "image_url": "/images/IM5983-200.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/nike-air-max-plus-baroque-brown-pink-foam-im5983-200",
-      "retailers": [
-        {
-          "name": "Nike",
-          "url": "https://www.nike.com/fr/t/chaussure-nike-air-max-plus-pour-homme-xasYwuKB/IM5983-200",
-          "price": "200€"
-        }
-      ],
-      "silhouette": "Air Max Plus",
-      "colorway": "Brown/Pink"
-    },
-    {
-      "id": "nike-mind-002-geyser-grey-hq4308-005",
-      "slug": "nike-mind-002-geyser-grey-hq4308-005",
-      "featured": false,
-      "year": 2026,
-      "sku": "HQ4308-005",
-      "title": "Nike Mind 002 Geyser Grey",
-      "brand": "Nike",
-      "date": "2026-12-21",
-      "date_display": "21 décembre 2026",
-      "price": 140,
-      "image_url": "/images/HQ4308-005.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/nike-mind-002-geyser-grey-hq4308-005",
-      "retailers": [
-        {
-          "name": "Nike",
-          "url": "https://www.nike.com/fr/t/chaussures-davant-match-nike-mind-002-pour-homme-SWIJNeLu/HQ4308-005",
-          "price": "140€"
-        }
-      ],
-      "colorway": "Grey"
-    },
-    {
-      "id": "nike-mind-001-palomino-tar-hq4307-201",
-      "slug": "nike-mind-001-palomino-tar-hq4307-201",
-      "featured": false,
-      "year": 2026,
-      "sku": "HQ4307-201",
-      "title": "Nike Mind 001 Palomino Tar",
-      "brand": "Nike",
-      "date": "2026-12-21",
-      "date_display": "21 décembre 2026",
-      "price": 90,
-      "image_url": "/images/HQ4307-201.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/nike-mind-001-palomino-tar-hq4307-201",
-      "retailers": [
-        {
-          "name": "Nike",
-          "url": "https://www.nike.com/fr/t/mules-davant-match-nike-mind-001-pour-homme-cirlAMAJ/HQ4307-201",
-          "price": "90€"
-        }
-      ]
-    },
-    {
-      "id": "nike-mind-001-wmns-light-orewood-brown-hyper-pink-hq4309-103",
-      "slug": "nike-mind-001-wmns-light-orewood-brown-hyper-pink-hq4309-103",
-      "featured": false,
-      "year": 2026,
-      "sku": "HQ4309-103",
-      "title": "Nike Mind 001 WMNS Light Orewood Brown Hyper Pink",
-      "brand": "Nike",
-      "date": "2026-12-21",
-      "date_display": "21 décembre 2026",
-      "price": 90,
-      "image_url": "/images/HQ4309-103.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/nike-mind-001-wmns-light-orewood-brown-hyper-pink-hq4309-103",
-      "retailers": [
-        {
-          "name": "Nike",
-          "url": "https://www.nike.com/fr/t/mules-davant-match-nike-mind-001-pour-femme-CX8HpGU9/HQ4309-103",
-          "price": "90€"
-        }
-      ],
-      "colorway": "Brown/Pink"
-    },
-    {
-      "id": "nike-mind-001-electric-green-hq4307-702",
-      "slug": "nike-mind-001-electric-green-hq4307-702",
-      "featured": false,
-      "year": 2026,
-      "sku": "HQ4307-702",
-      "title": "Nike Mind 001 Electric Green",
-      "brand": "Nike",
-      "date": "2026-12-21",
-      "date_display": "21 décembre 2026",
-      "price": 90,
-      "image_url": "/images/HQ4307-702.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/nike-mind-001-electric-green-hq4307-702",
-      "retailers": [
-        {
-          "name": "Nike",
-          "url": "https://www.nike.com/fr/t/mules-davant-match-nike-mind-001-pour-homme-cirlAMAJ/HQ4307-702",
-          "price": "90€"
-        },
-        {
-          "name": "Afew",
-          "url": "https://en.afew-store.com/products/nike-mind-001-lemon-twist-mtlc-platinum-electric-green?variant=54403149889802",
-          "price": "90€"
-        }
-      ],
-      "colorway": "Electric Green"
-    },
-    {
-      "id": "nike-air-max-95-big-bubble-gore-tex-baroque-brown-black-io1877-200",
-      "slug": "nike-air-max-95-big-bubble-gore-tex-baroque-brown-black-io1877-200",
-      "featured": false,
-      "year": 2026,
-      "sku": "IO1877-200",
-      "title": "Nike Air Max 95 Big Bubble GORE-TEX Baroque Brown Black",
-      "brand": "Nike",
-      "date": "2026-12-22",
-      "date_display": "22 décembre 2026",
-      "price": 210,
-      "image_url": "/images/IO1877-200.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/nike-air-max-95-big-bubble-gore-tex-baroque-brown-black-io1877-200",
-      "retailers": [
-        {
-          "name": "Nike",
-          "url": "https://www.nike.com/fr/t/chaussure-dhiver-nike-air-max-95-big-bubble-gore-tex-pour-homme-QlQscDJw/IO1877-200",
-          "price": "210€"
-        }
-      ],
-      "silhouette": "Air Max 95",
-      "colorway": "Brown/Black"
-    },
-    {
-      "id": "nike-air-max-90-premium-wmns-dalmatian-ja5947-001",
-      "slug": "nike-air-max-90-premium-wmns-dalmatian-ja5947-001",
-      "featured": false,
-      "year": 2026,
-      "sku": "JA5947-001",
-      "title": "Nike Air Max 90 Premium WMNS Dalmatian",
-      "brand": "Nike",
-      "date": "2026-12-22",
-      "date_display": "22 décembre 2026",
-      "price": 160,
-      "image_url": "/images/JA5947-001.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/nike-air-max-90-premium-wmns-dalmatian-ja5947-001",
-      "retailers": [
-        {
-          "name": "Nike",
-          "url": "https://www.nike.com/fr/t/chaussures-nike-air-max-90-premium-pour-femme-qeCBoyxB/JA5947-001",
-          "price": "160€"
-        }
-      ],
-      "silhouette": "Air Max 90"
-    },
-    {
-      "id": "nike-air-max-plus-black-green-mist-dm0032-048",
-      "slug": "nike-air-max-plus-black-green-mist-dm0032-048",
-      "featured": false,
-      "year": 2026,
-      "sku": "DM0032-048",
-      "title": "Nike Air Max Plus Black Green Mist",
-      "brand": "Nike",
-      "date": "2026-12-22",
-      "date_display": "22 décembre 2026",
-      "price": 190,
-      "image_url": "/images/DM0032-048.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/nike-air-max-plus-black-green-mist-dm0032-048",
-      "retailers": [
-        {
-          "name": "Nike",
-          "url": "https://www.nike.com/fr/t/chaussure-nike-air-max-plus-pour-homme-xasYwuKB/DM0032-048",
-          "price": "190€"
-        }
-      ],
-      "silhouette": "Air Max Plus",
-      "colorway": "Black/Green"
-    },
-    {
-      "id": "nike-air-max-metro-smoke-grey-iw4935-005",
-      "slug": "nike-air-max-metro-smoke-grey-iw4935-005",
-      "featured": false,
-      "year": 2026,
-      "sku": "IW4935-005",
-      "title": "Nike Air Max Metro Smoke Grey",
-      "brand": "Nike",
-      "date": "2026-12-22",
-      "date_display": "22 décembre 2026",
-      "price": 140,
-      "image_url": "/images/IW4935-005.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/nike-air-max-metro-smoke-grey-iw4935-005",
-      "retailers": [
-        {
-          "name": "Nike",
-          "url": "https://www.nike.com/fr/t/chaussure-nike-air-max-metro-pour-homme-ZWRWgSKO/IW4935-005",
-          "price": "140€"
-        }
-      ],
-      "colorway": "Smoke/Grey"
-    },
-    {
-      "id": "nike-court-vision-low-wmns-brown-iu4426-100",
-      "slug": "nike-court-vision-low-wmns-brown-iu4426-100",
-      "featured": false,
-      "year": 2026,
-      "sku": "IU4426-100",
-      "title": "Nike Court Vision Low WMNS Brown",
-      "brand": "Nike",
-      "date": "2026-12-22",
-      "date_display": "22 décembre 2026",
-      "price": 90,
-      "image_url": "/images/IU4426-100.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/nike-court-vision-low-wmns-brown-iu4426-100",
-      "retailers": [
-        {
-          "name": "Nike",
-          "url": "https://www.nike.com/fr/t/chaussures-nike-court-vision-low-premium-pour-femme-oNsgFqtR/IU4426-100",
-          "price": "85€"
-        }
-      ],
-      "colorway": "Brown"
-    },
-    {
-      "id": "feature-saucony-pro-grid-omni-9-lost-in-the-desert-s102021-1001",
-      "slug": "feature-saucony-pro-grid-omni-9-lost-in-the-desert-s102021-1001",
-      "featured": false,
-      "year": 2026,
-      "sku": "S102021-1001",
-      "title": "Feature x Saucony Pro Grid Omni 9 Lost in the Desert",
-      "brand": "Saucony",
-      "date": "2026-12-23",
-      "date_display": "23 décembre 2026",
-      "price": 180,
-      "image_url": "/images/S102021-1001.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/feature-saucony-pro-grid-omni-9-lost-in-the-desert-s102021-1001",
+      "sku": "1203B168-002",
+      "title": "PERKS AND MINI x ASICS GEL-Stratus MC Black",
+      "brand": "ASICS",
+      "date": "2026-12-28",
+      "date_display": "28 décembre 2026",
+      "price": 130,
+      "image_url": "/images/1203B168-002.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/perks-and-mini-asics-gel-stratus-mc-black-black-1203b168-002",
       "retailers": [
         {
           "name": "FootDistrict",
-          "url": "https://footdistrict.com/fr/products/saucony-x-feature-progrid-omni-9-s102021-1001",
-          "price": "180€"
+          "url": "https://footdistrict.com/fr/products/asics-x-p-a-m-gel-stratus-mc-1203b168-002",
+          "price": "130€"
         },
         {
           "name": "BSTN",
-          "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=S102021-1001&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fr%2Fsaucony-x-feature-progrid-omni-9-s102021-1001-0369321",
-          "price": "180€"
+          "url": "https://www.awin1.com/cread.php?awinaffid=2855487&awinmid=104979&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fasics-x-perks-and-mini-gel-stratus-mc-1203b168-002-0359540",
+          "price": "130€"
         },
         {
-          "name": "43einhalb",
-          "url": "https://www.43einhalb.com/fr/p/saucony-x-feature-progrid-omni-9-whitecap-multi-1544348",
-          "price": "180€"
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/asics-gel-stratus-mc-black-black",
+          "price": "130€"
         },
         {
-          "name": "Asphaltgold",
-          "url": "https://www.asphaltgold.com/fr/products/saucony-x-feature-pro-grid-omni-pro-9-white-cap-multi",
-          "price": "180€"
+          "name": "Slam Jam",
+          "url": "https://slamjam.com/en-fr/products/asics-footwear-gel-stratus-mc-black-j374545",
+          "price": "130€"
         },
         {
-          "name": "Suppa",
-          "url": "https://www.suppastore.com/de/product/saucony-x-feature-progrid-omni-9-lost-in-the-desert-s102021-1001",
-          "price": "180€"
-        },
-        {
-          "name": "SNS",
-          "url": "https://sneakersnstuff.com/en-eu/products/saucony-progrid-omni-9-x-feature-lost-in-the-desert-s102021-1001",
-          "price": "180€"
-        },
-        {
-          "name": "Urbanstar",
-          "url": "https://www.urbanstaroma.com/fr/products/unisex-saucony-x-feature-progrid-omni-9-lost-in-the-desert-s102021-3491725",
-          "price": "180€"
-        },
-        {
-          "name": "Saucony",
-          "url": "https://www.saucony.com/FR/fr_FR/feature-x-saucony-progrid-omni-9/195022224937.html",
-          "price": "190€"
-        },
-        {
-          "name": "Sevenstore",
-          "url": "https://www.sevenstore.com/footwear-categories/sneakers/saucony-whitecapmulti-x-feature-progrid-omni-9-lost-in-the-desert-sneaker/?sku=41500671800&locale=gb",
-          "price": "191€"
-        },
-        {
-          "name": "HHV",
-          "url": "https://www.hhv.de/clothing/artikel/saucony-x-feature-progrid-omni-9-whitecap-multi-1492802",
-          "price": "180€"
+          "name": "Asics",
+          "url": "https://www.asics.com/fr/fr-fr/perks-and-mini-x-gel-stratus-mc/p/1203B168-002.html?size=14&amp%3Bwidth=Standard",
+          "price": "130€"
         }
       ],
-      "colorway": "Desert"
+      "colorway": "Black"
     },
     {
       "id": "corteiz-nike-shox-r419-black-iq9951-002",
@@ -338,8 +53,8 @@
       "sku": "IQ9951-002",
       "title": "Corteiz x Nike Shox R419 BLACK",
       "brand": "Nike",
-      "date": "2026-12-25",
-      "date_display": "25 décembre 2026",
+      "date": "2026-12-30",
+      "date_display": "30 décembre 2026",
       "price": 180,
       "image_url": "/images/IQ9951-002.webp",
       "wtc_url": "https://www.whentocop.fr/drops/corteiz-nike-shox-r419-black-iq9951-002",
@@ -361,47 +76,553 @@
       "editorial": "Deux ventes sont prévues en France : chez Corteiz le 25 décembre 2026, puis sur Nike SNKRS le 30 décembre 2026."
     },
     {
-      "id": "nike-kobe-6-protro-coals-io6261-001",
-      "slug": "nike-kobe-6-protro-coals-io6261-001",
+      "id": "air-jordan-4-retro-wild-west-ja3588-200",
+      "slug": "air-jordan-4-retro-wild-west-ja3588-200",
       "featured": false,
       "year": 2026,
-      "sku": "IO6261-001",
-      "title": "Nike Kobe 6 Protro Coals",
-      "brand": "Nike",
-      "date": "2026-12-25",
-      "date_display": "25 décembre 2026",
-      "price": 190,
-      "image_url": "/images/IO6261-001.webp",
-      "wtc_url": "https://www.whentocop.fr/drops/nike-kobe-6-protro-coals-io6261-001",
+      "sku": "JA3588-200",
+      "title": "Air Jordan 4 Retro Wild West",
+      "brand": "Air Jordan",
+      "date": "2026-12-30",
+      "date_display": "30 décembre 2026",
+      "price": 350,
+      "image_url": "/images/JA3588-200.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/air-jordan-4-retro-wild-west-ja3588-200",
       "retailers": [
         {
-          "name": "Solebox",
-          "url": "https://www.awin1.com/cread.php?awinaffid=2855487&awinmid=20964&ued=https%3A%2F%2Fwww.solebox.com%2Ffr-fr%2Fp%2Fnike-kobe-6-protro-coals-noir-105947",
-          "price": "190€"
+          "name": "Nike SNKRS",
+          "url": "https://www.nike.com/fr/launch/t/air-jordan-4-bin-23-wild-wild-west",
+          "price": "350€",
+          "date": "2026-12-30",
+          "time": "09:00"
+        }
+      ],
+      "silhouette": "Air Jordan 4",
+      "editorial": "Vente sur Nike SNKRS le 30 décembre 2026 à 9 h, heure de Paris."
+    },
+    {
+      "id": "nike-air-force-1-low-protro-lenticular-snakeskin-iv4920-001",
+      "slug": "nike-air-force-1-low-protro-lenticular-snakeskin-iv4920-001",
+      "featured": false,
+      "year": 2026,
+      "sku": "IV4920-001",
+      "title": "Nike Air Force 1 Low Protro Lenticular Snakeskin",
+      "brand": "Nike",
+      "date": "2026-12-30",
+      "date_display": "30 décembre 2026",
+      "price": 150,
+      "image_url": "/images/IV4920-001.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/nike-air-force-1-low-protro-lenticular-snakeskin-iv4920-001",
+      "retailers": [
+        {
+          "name": "Nike SNKRS",
+          "url": "https://www.nike.com/fr/launch/t/air-force-1-low-protro-black-and-venom-green-snkrs",
+          "price": "150€"
         },
         {
           "name": "FootDistrict",
-          "url": "https://footdistrict.com/fr/products/nike-kobe-6-protro-coals-io6261-001",
-          "price": "190€"
+          "url": "https://footdistrict.com/fr/products/nike-x-kobe-bryant-air-force-1-low-protro-lenticular-coals-snakeskin-iv4920-001",
+          "price": "150€"
         },
         {
-          "name": "Foot Locker",
-          "url": "https://www.footlocker.fr/fr/release-calendar/nike/314110112704.html",
-          "price": "190€"
+          "name": "BSTN",
+          "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=IV4920-001&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fnike-air-force-1-low-protro-iv4920-001-0360950",
+          "price": "150€"
         },
         {
           "name": "Afew",
-          "url": "https://en.afew-store.com/products/nike-kobe-6-black-venom-green-purple-venom",
-          "price": "190€"
-        },
-        {
-          "name": "Footpatrol",
-          "url": "https://www.footpatrol.com/products/19793228?variant=55169030717763",
-          "price": "209€"
+          "url": "https://en.afew-store.com/products/nike-air-force-1-low-protro-lenticular-black-multi-color",
+          "price": "150€"
         }
       ],
-      "silhouette": "Kobe 6"
+      "silhouette": "Air Force 1",
+      "editorial": "Déjà disponible chez BSTN, Afew et FootDistrict, puis sur Nike SNKRS le 30 décembre 2026 à 9 h."
+    },
+    {
+      "id": "cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
+      "slug": "cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
+      "featured": false,
+      "year": 2026,
+      "sku": "IU5238-700",
+      "title": "Cactus Plant Flea Market x Nike Flea 1 BARLEY GREEN",
+      "brand": "Nike",
+      "date": "2026-12-31",
+      "date_display": "31 décembre 2026",
+      "price": 180,
+      "image_url": "/images/IU5238-700.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
+      "retailers": [
+        {
+          "name": "Nike SNKRS",
+          "url": "https://www.nike.com/fr/launch",
+          "price": "180€"
+        }
+      ],
+      "colorway": "Cactus/GREEN"
+    },
+    {
+      "id": "new-balance-204l-turtledove-sea-salt-u204l3mj",
+      "slug": "new-balance-204l-turtledove-sea-salt-u204l3mj",
+      "featured": false,
+      "year": 2027,
+      "sku": "U204L3MJ",
+      "title": "New Balance 204L Turtledove Sea Salt",
+      "brand": "New Balance",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 130,
+      "image_url": "/images/U204L3MJ.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/new-balance-204l-turtledove-sea-salt-u204l3mj",
+      "retailers": [
+        {
+          "name": "BSTN",
+          "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=U204L3MJ&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fnew-balance-204l-u204l3mj-0365821",
+          "price": "130€"
+        },
+        {
+          "name": "Slam Jam",
+          "url": "https://slamjam.com/en-fr/products/new-balance-footwear-u204l3mj-beige-j373627",
+          "price": "130€"
+        }
+      ]
+    },
+    {
+      "id": "new-balance-983-bright-sky-u9837di",
+      "slug": "new-balance-983-bright-sky-u9837di",
+      "featured": false,
+      "year": 2027,
+      "sku": "U9837DI",
+      "title": "New Balance 983 Bright Sky",
+      "brand": "New Balance",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 190,
+      "image_url": "/images/U9837DI.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/new-balance-983-bright-sky-u9837di",
+      "retailers": [
+        {
+          "name": "BSTN",
+          "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=U9837DI&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fnew-balance-983-u9837di-0365832",
+          "price": "190€"
+        }
+      ],
+      "colorway": "Sky"
+    },
+    {
+      "id": "adidas-bw-trainer-off-white-gum-lb5508",
+      "slug": "adidas-bw-trainer-off-white-gum-lb5508",
+      "featured": false,
+      "year": 2027,
+      "sku": "LB5508",
+      "title": "adidas BW Trainer Off White Gum",
+      "brand": "Adidas",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 150,
+      "image_url": "/images/LB5508.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/adidas-bw-trainer-off-white-gum-lb5508",
+      "retailers": [
+        {
+          "name": "BSTN",
+          "url": "https://www.awin1.com/cread.php?awinaffid=2855487&awinmid=104979&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fadidas-bw-trainer-lb5508-0367157",
+          "price": "150€"
+        },
+        {
+          "name": "Asphaltgold",
+          "url": "https://www.asphaltgold.com/fr/products/adidas-bw-trainer-off-white-off-white-gum",
+          "price": "150€"
+        },
+        {
+          "name": "43einhalb",
+          "url": "https://www.43einhalb.com/adidas-bw-trainer-off-white-1530095",
+          "price": "150€"
+        },
+        {
+          "name": "Suppa",
+          "url": "https://www.suppastore.com/de/product/adidas-bw-trainer-lb5508",
+          "price": "150€"
+        },
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/adidas-originals-bw-trainer-owhite-owhite-wonwhi",
+          "price": "150€"
+        },
+        {
+          "name": "Size?",
+          "url": "https://www.sizeofficial.fr/products/19792869?variant=55167133614403",
+          "price": "150€"
+        }
+      ],
+      "colorway": "White"
+    },
+    {
+      "id": "nike-moon-shoe-wmns-black-linen-ju4302-001",
+      "slug": "nike-moon-shoe-wmns-black-linen-ju4302-001",
+      "featured": false,
+      "year": 2027,
+      "sku": "JU4302-001",
+      "title": "Nike Moon Shoe WMNS Black Linen",
+      "brand": "Nike",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 120,
+      "image_url": "/images/JU4302-001.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/nike-moon-shoe-wmns-black-linen-ju4302-001",
+      "retailers": [
+        {
+          "name": "FootDistrict",
+          "url": "https://footdistrict.com/fr/products/nike-womens-moon-shoe-ju4302-001",
+          "price": "120€"
+        },
+        {
+          "name": "Queens",
+          "url": "https://www.iqueens.fr/fr/baskets-femme/632938-nike-moon-shoe-black-black-linen-gum-dark-brown.html?size=35",
+          "price": "120€"
+        },
+        {
+          "name": "Footshop",
+          "url": "https://www.footshop.eu/en/women-s-sneakers/597634-nike-moon-shoe-black-black-linen-gum-dark-brown.html?size=35",
+          "price": "120€"
+        }
+      ],
+      "colorway": "Black"
+    },
+    {
+      "id": "asics-gel-kayano-20-anthracite-pebble-1203a388-030",
+      "slug": "asics-gel-kayano-20-anthracite-pebble-1203a388-030",
+      "featured": false,
+      "year": 2027,
+      "sku": "1203A388-030",
+      "title": "ASICS GEL-KAYANO 20 Anthracite Pebble",
+      "brand": "ASICS",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 170,
+      "image_url": "/images/1203A388-030.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/asics-gel-kayano-20-anthracite-pebble-1203a388-030",
+      "retailers": [
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/asics-gel-kayano-20-anthracite-pebble",
+          "price": "170€"
+        }
+      ],
+      "silhouette": "Asics Gel-Kayano",
+      "colorway": "Anthracite"
+    },
+    {
+      "id": "asics-gel-kayano-14-black-dusted-brown-1203b248-001",
+      "slug": "asics-gel-kayano-14-black-dusted-brown-1203b248-001",
+      "featured": false,
+      "year": 2027,
+      "sku": "1203B248-001",
+      "title": "ASICS GEL-Kayano 14 Black Dusted Brown",
+      "brand": "ASICS",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 180,
+      "image_url": "/images/1203B248-001.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/asics-gel-kayano-14-black-dusted-brown-1203b248-001",
+      "retailers": [
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/asics-gel-kayano-14-black-dusted-brown",
+          "price": "180€"
+        }
+      ],
+      "silhouette": "Asics Gel-Kayano",
+      "colorway": "Black/Brown"
+    },
+    {
+      "id": "asics-gel-nyc-2-0-linen-clay-brown-1203b236-022",
+      "slug": "asics-gel-nyc-2-0-linen-clay-brown-1203b236-022",
+      "featured": false,
+      "year": 2027,
+      "sku": "1203B236-022",
+      "title": "ASICS GEL-NYC 2.0 Linen Clay Brown",
+      "brand": "ASICS",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 160,
+      "image_url": "/images/1203B236-022.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/asics-gel-nyc-2-0-linen-clay-brown-1203b236-022",
+      "retailers": [
+        {
+          "name": "43einhalb",
+          "url": "https://www.43einhalb.com/fr/p/asics-sportstyle-gel-nyc-20-linen-clay-brown-1536938",
+          "price": "160€"
+        },
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/asics-gel-nyc-2-0-linen-clay-brown",
+          "price": "160€"
+        }
+      ],
+      "colorway": "Clay/Brown"
+    },
+    {
+      "id": "asics-gel-nyc-anthracite-fog-1203a383-030",
+      "slug": "asics-gel-nyc-anthracite-fog-1203a383-030",
+      "featured": false,
+      "year": 2027,
+      "sku": "1203A383-030",
+      "title": "ASICS GEL-NYC Anthracite Fog",
+      "brand": "ASICS",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 150,
+      "image_url": "/images/1203A383-030.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/asics-gel-nyc-anthracite-fog-1203a383-030",
+      "retailers": [
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/asics-gel-nyc-anthracite-fog",
+          "price": "150€"
+        }
+      ],
+      "colorway": "Anthracite/Fog"
+    },
+    {
+      "id": "asics-gel-ds-trainer-sp-wmns-dark-truffle-pink-sand-1203b482-020",
+      "slug": "asics-gel-ds-trainer-sp-wmns-dark-truffle-pink-sand-1203b482-020",
+      "featured": false,
+      "year": 2027,
+      "sku": "1203B482-020",
+      "title": "ASICS GEL-DS Trainer SP WMNS Dark Truffle Pink Sand",
+      "brand": "ASICS",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 120,
+      "image_url": "/images/1203B482-020.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/asics-gel-ds-trainer-sp-wmns-dark-truffle-pink-sand-1203b482-020",
+      "retailers": [
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/asics-gel-ds-trainer-sp-dark-truffle-pink-sand",
+          "price": "120€"
+        }
+      ],
+      "colorway": "Pink/Sand"
+    },
+    {
+      "id": "asics-gel-kayano-14-linen-stone-1203b248-020",
+      "slug": "asics-gel-kayano-14-linen-stone-1203b248-020",
+      "featured": false,
+      "year": 2027,
+      "sku": "1203B248-020",
+      "title": "ASICS GEL-Kayano 14 Linen Stone",
+      "brand": "ASICS",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 180,
+      "image_url": "/images/1203B248-020.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/asics-gel-kayano-14-linen-stone-1203b248-020",
+      "retailers": [
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/asics-gel-kayano-14-linen-stone",
+          "price": "180€"
+        }
+      ],
+      "silhouette": "Asics Gel-Kayano",
+      "colorway": "Stone"
+    },
+    {
+      "id": "asics-gel-kayano-14-white-black-1203b248-100",
+      "slug": "asics-gel-kayano-14-white-black-1203b248-100",
+      "featured": false,
+      "year": 2027,
+      "sku": "1203B248-100",
+      "title": "ASICS GEL-Kayano 14 White Black",
+      "brand": "ASICS",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 180,
+      "image_url": "/images/1203B248-100.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/asics-gel-kayano-14-white-black-1203b248-100",
+      "retailers": [
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/asics-gel-kayano-14-white-black1",
+          "price": "180€"
+        }
+      ],
+      "silhouette": "Asics Gel-Kayano",
+      "colorway": "White/Black"
+    },
+    {
+      "id": "asics-gel-ds-trainer-sp-white-silver-1203b482-100",
+      "slug": "asics-gel-ds-trainer-sp-white-silver-1203b482-100",
+      "featured": false,
+      "year": 2027,
+      "sku": "1203B482-100",
+      "title": "ASICS GEL-DS Trainer SP White Silver",
+      "brand": "ASICS",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 120,
+      "image_url": "/images/1203B482-100.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/asics-gel-ds-trainer-sp-white-silver-1203b482-100",
+      "retailers": [
+        {
+          "name": "43einhalb",
+          "url": "https://www.43einhalb.com/fr/p/asics-sportstyle-gel-ds-trainer-sp-white-silver-1537121",
+          "price": "120€"
+        },
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/asics-gel-ds-trainer-sp-white-silver",
+          "price": "120€"
+        }
+      ],
+      "colorway": "White/Silver"
+    },
+    {
+      "id": "asics-gel-kayano-14-white-clay-brown-1203a537-123",
+      "slug": "asics-gel-kayano-14-white-clay-brown-1203a537-123",
+      "featured": false,
+      "year": 2027,
+      "sku": "1203A537-123",
+      "title": "ASICS GEL-Kayano 14 White Clay Brown",
+      "brand": "ASICS",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 170,
+      "image_url": "/images/1203A537-123.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/asics-gel-kayano-14-white-clay-brown-1203a537-123",
+      "retailers": [
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/asics-gel-kayano-14-white-clay-brown",
+          "price": "170€"
+        },
+        {
+          "name": "Suppa",
+          "url": "https://www.suppastore.com/de/product/asics-sportstyle-gel-kayano-14-1203a537-123",
+          "price": "170€"
+        }
+      ],
+      "silhouette": "Asics Gel-Kayano",
+      "colorway": "White/Clay/Brown"
+    },
+    {
+      "id": "adidas-stan-smith-80s-made-in-italy-shadow-brown-cream-white-hp3931",
+      "slug": "adidas-stan-smith-80s-made-in-italy-shadow-brown-cream-white-hp3931",
+      "featured": false,
+      "year": 2027,
+      "sku": "HP3931",
+      "title": "adidas Stan Smith 80s Made in Italy Shadow Brown",
+      "brand": "Adidas",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 300,
+      "image_url": "/images/HP3931.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/adidas-stan-smith-80s-made-in-italy-shadow-brown-cream-white-hp3931",
+      "retailers": [
+        {
+          "name": "Adidas",
+          "url": "https://www.adidas.fr",
+          "price": "300€"
+        },
+        {
+          "name": "BSTN",
+          "url": "https://www.awin1.com/cread.php?awinaffid=2855487&awinmid=104979&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fadidas-stan-smith-80s-made-in-italy-hp3931-0367189",
+          "price": "300€"
+        },
+        {
+          "name": "Asphaltgold",
+          "url": "https://www.asphaltgold.com/fr/products/adidas-stan-smith-80s-made-in-italy-suppliercolour-wonder-white-sand-strata",
+          "price": "300€"
+        }
+      ],
+      "silhouette": "Stan Smith",
+      "colorway": "Brown"
+    },
+    {
+      "id": "adidas-bw-trainer-core-black-gum-lb5509",
+      "slug": "adidas-bw-trainer-core-black-gum-lb5509",
+      "featured": false,
+      "year": 2027,
+      "sku": "LB5509",
+      "title": "adidas BW Trainer Core Black Gum",
+      "brand": "Adidas",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 150,
+      "image_url": "/images/LB5509.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/adidas-bw-trainer-core-black-gum-lb5509",
+      "retailers": [
+        {
+          "name": "BSTN",
+          "url": "https://www.awin1.com/cread.php?awinaffid=2855487&awinmid=104979&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fadidas-bw-trainer-lb5509-0367158",
+          "price": "150€"
+        },
+        {
+          "name": "43einhalb",
+          "url": "https://www.43einhalb.com/fr/p/adidas-bw-trainer-core-black-1530158",
+          "price": "150€"
+        },
+        {
+          "name": "Asphaltgold",
+          "url": "https://www.asphaltgold.com/fr/products/adidas-bw-trainer-core-black-core-black-gum-3",
+          "price": "150€"
+        },
+        {
+          "name": "Suppa",
+          "url": "https://www.suppastore.com/de/product/adidas-bw-trainer-lb5509",
+          "price": "150€"
+        },
+        {
+          "name": "Footshop",
+          "url": "https://www.footshop.eu/en/men-s-sneakers/569131-adidas-bw-trainer-core-black-core-black-gum.html?size=35",
+          "price": "150€"
+        },
+        {
+          "name": "Queens",
+          "url": "https://www.iqueens.fr/fr/baskets-homme/599626-adidas-bw-trainer-core-black-core-black-gum.html?size=35",
+          "price": "150€"
+        },
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/adidas-originals-bw-trainer-cblack-cblack-cblack",
+          "price": "150€"
+        },
+        {
+          "name": "Size?",
+          "url": "https://www.sizeofficial.fr/products/19792870?variant=55167134269763",
+          "price": "150€"
+        }
+      ],
+      "colorway": "Black"
+    },
+    {
+      "id": "adidas-samba-og-wmns-sand-strata-core-black-gum-kz5702",
+      "slug": "adidas-samba-og-wmns-sand-strata-core-black-gum-kz5702",
+      "featured": false,
+      "year": 2027,
+      "sku": "KZ5702",
+      "title": "adidas Samba OG WMNS Sand Strata Core Black",
+      "brand": "Adidas",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 120,
+      "image_url": "/images/KZ5702.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/adidas-samba-og-wmns-sand-strata-core-black-gum-kz5702",
+      "retailers": [
+        {
+          "name": "Afew",
+          "url": "https://en.afew-store.com/products/adidas-originals-wmns-samba-og-sanstr-cblack-gum4",
+          "price": "120€"
+        },
+        {
+          "name": "43einhalb",
+          "url": "https://www.43einhalb.com/adidas-samba-og-w-sand-strata-1524725",
+          "price": "120€"
+        }
+      ],
+      "silhouette": "Adidas Samba",
+      "colorway": "Sand/Black"
     }
   ],
-  "generated_at": "2026-12-24T22:30:04.122379Z"
+  "generated_at": "2026-12-28T01:05:28.979578Z"
 }
