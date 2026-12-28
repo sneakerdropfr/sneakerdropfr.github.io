@@ -290,37 +290,56 @@ _MOIS = "janvier février mars avril mai juin juillet août septembre octobre no
 _GRILLE = re.compile(r'(<div class="restocks-grid" id="restocks-grid">).*?(</div>\s*<section class="restock-info")', re.S)
 
 
-_ACCUEIL_NIKE = re.compile(r"nike\.com/(?:[a-z]{2}/)?launch/?(?:[?#].*)?$")      # accueil de SNKRS, pas la page d'une paire
+_CSS_RESTOCK = ('<style id="sdf-restock">.restock-card__title{margin:0}.rc__link{justify-content:space-between;gap:.75rem;text-transform:none;letter-spacing:0;padding:.5rem .7rem;min-height:44px}'
+                '.rc__link b{display:block;text-transform:uppercase;letter-spacing:.04em}.rc__link small{display:block;font-weight:600;opacity:.75;font-size:.8rem}.rc__link span:last-child{white-space:nowrap}'
+                '.rc__link s{opacity:.55;margin-right:.35rem;font-weight:600}.rc__plus{font-family:var(--font-cond);font-size:.82rem;font-weight:700;text-decoration:underline;color:var(--text)}</style>')
 
 
 def restocks_dans_la_page(racine, s):
-    """Écrit la liste des restocks dans la page : lisible par Google et affichée sans attendre (mêmes cartes que le script de la page)."""
-    e = lambda v: html.escape(str(v or ""), quote=True); jour = datetime.date.today().isoformat(); avec = []; sans = []
-    for x in json.load(open(os.path.join(racine, "restocks.json"), encoding="utf-8")):
-        d = x.get("date") or ""
-        if not re.fullmatch(r"\d{4}-\d\d-\d\d", d) or (d.endswith("-12-31") and (x.get("date_display") or d) in ("TBD", d)):
-            sans.append((x, "Date à confirmer"))
-        elif d >= jour:
-            avec.append((d, x, f"{int(d[8:])} {_MOIS[int(d[5:7]) - 1]} {d[:4]}"))
-    liste = [(x, t) for _, x, t in sorted(avec, key=lambda z: z[0])] + sans
-    if not liste or not _GRILLE.search(s):
+    """Page Restocks : les tailles vraiment revenues, tirées des relevés de stock des derniers jours (scripts/vrais_restocks.py)."""
+    import sys
+    sys.path.insert(0, os.path.join(racine, "scripts"))
+    from vrais_restocks import releves, restocks
+    e = lambda v: html.escape(str(v or ""), quote=True); mtn = datetime.datetime.now(datetime.timezone.utc)
+    if not _GRILLE.search(s):
         return s
-    cartes = []
-    for x, quand in liste:
-        photo = (f'<img src="{e(x["image_url"])}" alt="{e(x.get("title"))}" loading="lazy" width="300" height="300">' if x.get("image_url")
-                 else '<div class="restock-card__no-img"></div>')
-        titre = f'<a href="{e(x["wtc_url"])}" target="_blank" rel="noopener">{e(x.get("title"))}</a>' if x.get("wtc_url") else e(x.get("title"))
-        prix = f'<div class="restock-card__price">{_prix(x.get("price"))}</div>' if _prix(x.get("price")) else ""
-        vrais = [r for r in x.get("retailers") or [] if r.get("url") and not _ACCUEIL_NIKE.search(r["url"])]
-        prevus = " et ".join(dict.fromkeys(e(r.get("name")) for r in x.get("retailers") or [] if r not in vrais)); suite = f" · prévue chez {prevus}" if prevus else ""
-        mags = "".join(f'<a href="{e(r.get("url"))}" target="_blank" rel="noopener sponsored" class="rc__link">{e(r.get("name"))}</a>' for r in vrais)
-        mags = f'<div class="restock-card__retailers">{mags}</div>' if mags else f'<p class="rc__no-retailer">Pas encore en vente{suite}</p>'
-        cartes.append(f'<article class="restock-card" data-brand="{e(x.get("brand"))}"><div class="restock-card__img">{photo}</div><div class="restock-card__body">'
-                      f'<div class="restock-card__date">{quand}</div><div class="restock-card__title">{titre}</div>{prix}{mags}</div></article>')
-    s = _GRILLE.sub(lambda m: m.group(1) + "".join(cartes) + m.group(2), s, count=1)
-    s = re.sub(r'(id="restock-count">)[^<]*', lambda m: f"{m.group(1)}{len(liste)} restock{'s' if len(liste) > 1 else ''}", s, count=1)
-    print(f"  restocks : {len(liste)} paire(s) écrite(s) dans la page, dont {len(sans)} sans date")
-    return s
+    fiches = {x["id"]: x for f in ("releases_past.json", "releases.json") for x in json.load(open(os.path.join(racine, f), encoding="utf-8"))}
+    try:
+        L = releves(racine)
+    except Exception as err:
+        L = []; print(f"  restocks : historique illisible ({type(err).__name__} {err})")
+    if L and (mtn - L[-1][0]).total_seconds() > STOCK_VALABLE_H * 3600:
+        L = []      # relevé trop vieux : on n'affirme rien
+    NOMS = {"jordan": "Jordan", "nike": "Nike", "adidas": "Adidas", "new balance": "New Balance", "asics": "ASICS"}
+    cartes, marques = [], {}; fr = lambda z: z.replace("_", " ").replace(".", ",")
+    for r in restocks(L, fiches, mtn):
+        x = fiches[r["id"]]; f = os.path.join(racine, "sorties", r["id"] + ".html"); photo = x.get("image_url") or ""
+        if len(cartes) >= 48 or not os.path.exists(f) or 'http-equiv="refresh"' in open(f, encoding="utf-8").read(3000):
+            continue
+        if not photo or (photo.startswith("/") and not os.path.exists(os.path.join(racine, photo.lstrip("/").split("?")[0]))):
+            continue
+        m = _groupe(x); m = NOMS.get(m, m.title()); marques[m] = marques.get(m, 0) + 1
+        page = f"/sorties/{e(r['id'])}.html#acheter"; loc = r["quand"] + datetime.timedelta(hours=_decalage(r["quand"])); jour = (mtn + datetime.timedelta(hours=_decalage(mtn))).date()
+        quand = {0: "aujourd'hui", 1: "hier"}.get((jour - loc.date()).days, f"{_JOURS[loc.weekday()]} {loc.day} {_MOIS[loc.month - 1]}")
+        liens = ""
+        for q in r["m"][:3]:
+            tailles = " · ".join(fr(z) for z in q["r"][:8]) + (f" + {len(q['r']) - 8}" if len(q["r"]) > 8 else "")
+            barre = "<s>" + _prix(q["o"]) + "</s>" if q.get("o") else ""; avant = "env. " if q.get("c") else "dès " if q.get("v") else ""
+            liens += (f'<a class="rc__link" href="{e(q["u"])}" target="_blank" rel="noopener nofollow sponsored"><span><b>{e(q["n"])}</b><small>De retour en {tailles}</small></span>'
+                      f'<span>{barre}{avant}{_prix(q["p"])}</span></a>')
+        cartes.append(f'<article class="restock-card" data-brand="{e(m)}"><a class="restock-card__img" href="{page}"><img src="{e(photo)}" alt="{e(x.get("title"))}" loading="lazy" width="300" height="300"></a><div class="restock-card__body">'
+                      f'<div class="restock-card__date">Repéré {quand}</div><h2 class="restock-card__title"><a href="{page}">{e(x.get("title"))}</a></h2><div class="restock-card__retailers">{liens}</div>'
+                      f'<a class="rc__plus" href="{page}">Toutes les tailles et tous les magasins →</a></div></article>')
+    if cartes:
+        n = f"{len(cartes)} restock{'s' if len(cartes) > 1 else ''}"; loc = L[-1][0] + datetime.timedelta(hours=_decalage(L[-1][0])); n += f" · relevé le {loc:%d/%m} à {loc.hour} h {loc:%M}"
+        s = s.replace("<!-- MARQUES -->", "".join(f'<button class="filter-btn" data-brand="{e(k)}">{e(k)} ({v})</button>' for k, v in sorted(marques.items(), key=lambda z: (-z[1], z[0]))), 1)
+        contenu = "".join(cartes)
+    else:
+        n = "Aucun restock repéré"; contenu = '<div class="restock-empty" style="grid-column:1/-1"><p>Aucun retour de tailles repéré ces derniers jours.</p><p><a href="/en-stock.html" style="text-decoration:underline">Voir toutes les paires encore en stock</a></p></div>'
+    s = _GRILLE.sub(lambda m: m.group(1) + contenu + m.group(2), s, count=1)
+    s = re.sub(r'(id="restock-count">)[^<]*', lambda m: m.group(1) + n, s, count=1)
+    print(f"  restocks : {len(cartes)} vrai(s) restock(s) dans la page, {len(L)} relevé(s) lus")
+    return s.replace("</head>", _CSS_RESTOCK + "</head>", 1)
 
 
 _BANDEAU = re.compile(r'<div style="background:#1a1a1a;[^"]*">\s*<span[^>]*>[^<]*</span>\s*<div><strong[^>]*>Cette paire est epuisee\.</strong>\s*<span[^>]*>[^<]*</span></div>\s*</div>')
