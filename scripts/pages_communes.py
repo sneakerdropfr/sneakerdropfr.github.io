@@ -28,7 +28,7 @@ STYLE = (
     'html:not([data-theme="dark"]) :is(.footer__legal,.footer__legal a,.hero__brands,.hero__sub,.sdu-copy,#sdf-cookies-lien){color:#666}'
     # Place réservée pendant le chargement des paires, pour que la page ne saute pas
     '#top-pick-card:empty{min-height:360px}#drops-semaine{min-height:100vh}#releases-loading,.cat-loading{min-height:100vh;box-sizing:border-box}'
-    '#hype-grid{min-height:80vh}#cal-loading{min-height:600px;box-sizing:border-box}#cal-stats:empty{min-height:62px}'
+    '#hype-grid{min-height:80vh;align-content:start}html:root:root .drop-card .btn-retailer--more{color:rgba(255,255,255,.8);border:1px dashed rgba(255,255,255,.35);background:transparent}html:root:root .drop-card .btn-retailer--more:hover{color:#fff;border-color:#fff}#cal-loading{min-height:600px;box-sizing:border-box}#cal-stats:empty{min-height:62px}'
     '@media(max-width:700px){#top-pick-card:empty{min-height:488px}#cal-stats:empty{min-height:107px}}</style>')
 IDENTITE = {"@context": "https://schema.org", "@graph": [
     {"@type": "Organization", "@id": "https://sneakerdropfr.fr/#organisation", "name": "SneakerDropFR", "url": "https://sneakerdropfr.fr/",
@@ -290,6 +290,9 @@ _MOIS = "janvier février mars avril mai juin juillet août septembre octobre no
 _GRILLE = re.compile(r'(<div class="restocks-grid" id="restocks-grid">).*?(</div>\s*<section class="restock-info")', re.S)
 
 
+_ACCUEIL_NIKE = re.compile(r"nike\.com/(?:[a-z]{2}/)?launch/?(?:[?#].*)?$")      # accueil de SNKRS, pas la page d'une paire
+
+
 def restocks_dans_la_page(racine, s):
     """Écrit la liste des restocks dans la page : lisible par Google et affichée sans attendre (mêmes cartes que le script de la page)."""
     e = lambda v: html.escape(str(v or ""), quote=True); jour = datetime.date.today().isoformat(); avec = []; sans = []
@@ -308,8 +311,10 @@ def restocks_dans_la_page(racine, s):
                  else '<div class="restock-card__no-img"></div>')
         titre = f'<a href="{e(x["wtc_url"])}" target="_blank" rel="noopener">{e(x.get("title"))}</a>' if x.get("wtc_url") else e(x.get("title"))
         prix = f'<div class="restock-card__price">{_prix(x.get("price"))}</div>' if _prix(x.get("price")) else ""
-        mags = "".join(f'<a href="{e(r.get("url"))}" target="_blank" rel="noopener sponsored" class="rc__link">{e(r.get("name"))}</a>' for r in x.get("retailers") or [] if r.get("url"))
-        mags = f'<div class="restock-card__retailers">{mags}</div>' if mags else '<p class="rc__no-retailer">Retailers bientôt disponibles</p>'
+        vrais = [r for r in x.get("retailers") or [] if r.get("url") and not _ACCUEIL_NIKE.search(r["url"])]
+        prevus = " et ".join(dict.fromkeys(e(r.get("name")) for r in x.get("retailers") or [] if r not in vrais)); suite = f" · prévue chez {prevus}" if prevus else ""
+        mags = "".join(f'<a href="{e(r.get("url"))}" target="_blank" rel="noopener sponsored" class="rc__link">{e(r.get("name"))}</a>' for r in vrais)
+        mags = f'<div class="restock-card__retailers">{mags}</div>' if mags else f'<p class="rc__no-retailer">Pas encore en vente{suite}</p>'
         cartes.append(f'<article class="restock-card" data-brand="{e(x.get("brand"))}"><div class="restock-card__img">{photo}</div><div class="restock-card__body">'
                       f'<div class="restock-card__date">{quand}</div><div class="restock-card__title">{titre}</div>{prix}{mags}</div></article>')
     s = _GRILLE.sub(lambda m: m.group(1) + "".join(cartes) + m.group(2), s, count=1)
@@ -671,6 +676,25 @@ def prix_propres(racine):
         open(p, "w", encoding="utf-8").write(t)
 
 
+def sans_offre(racine):
+    """Google refuse une fiche produit sans prix ni avis : le bloc est retiré tant qu'aucune offre n'est connue (la fiche reste visible)."""
+    n = 0; dossier = os.path.join(racine, "sorties")
+
+    def bloc(z):
+        try:
+            o = json.loads(z.group(2))
+        except ValueError:
+            return z.group(0)
+        vide = isinstance(o, dict) and o.get("@type") == "Product" and not any(o.get(k) for k in ("offers", "review", "aggregateRating"))
+        return "" if vide else z.group(0)
+    for f in os.listdir(dossier):
+        if f.endswith(".html"):
+            p = os.path.join(dossier, f); a = open(p, encoding="utf-8").read(); s = _LD.sub(bloc, a)
+            if s != a:
+                open(p, "w", encoding="utf-8").write(s); n += 1
+    print(f"  données Google : {n} bloc(s) produit sans offre retiré(s)")
+
+
 def pages_communes(racine):
     try:
         prix_propres(racine)
@@ -692,6 +716,10 @@ def pages_communes(racine):
         magasins_a_jour(racine)
     except Exception as e:
         print(f"  magasins : non mis à jour ({type(e).__name__} {e})")
+    try:
+        sans_offre(racine)
+    except Exception as e:
+        print(f"  données Google : non corrigées ({type(e).__name__} {e})")
     try:
         cartes_a_jour(racine)
     except Exception as e:
