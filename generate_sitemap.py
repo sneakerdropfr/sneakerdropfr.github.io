@@ -23,7 +23,6 @@ PAGE_CONFIG = {
     "en-stock.html":     {"priority": "0.9", "changefreq": "daily",   "path": "/en-stock.html"},
     "code-promo-bstn.html": {"priority": "0.6", "changefreq": "weekly", "path": "/code-promo-bstn.html"},
     "a-propos.html":     {"priority": "0.4", "changefreq": "monthly", "path": "/a-propos.html"},
-    "privacy.html":      {"priority": "0.3", "changefreq": "monthly", "path": "/privacy.html"},
 }
 
 urls = []
