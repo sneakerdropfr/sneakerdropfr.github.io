@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Restocks sneakers : les paires de retour en stock | SneakerDropFR</title>
-  <meta name="description" content="Restocks sneakers en France : les paires Nike, Air Jordan et plus annoncées de retour, avec le prix retail et le lien du magasin officiel dès l'ouverture de la vente.">
+  <meta name="description" content="Restocks sneakers : les paires Nike, Jordan, Adidas et New Balance dont des tailles viennent de revenir en stock, avec le magasin, les tailles et le prix. Mis à jour deux fois par jour.">
   <link rel="canonical" href="https://sneakerdropfr.fr/restocks.html">
   <meta property="og:title" content="Restocks sneakers : les paires de retour en stock">
-  <meta property="og:description" content="Restocks sneakers en France : les paires Nike, Air Jordan et plus annoncées de retour, avec le prix retail et le lien du magasin officiel dès l'ouverture de la vente.">
+  <meta property="og:description" content="Restocks sneakers : les paires Nike, Jordan, Adidas et New Balance dont des tailles viennent de revenir en stock, avec le magasin, les tailles et le prix. Mis à jour deux fois par jour.">
   <meta property="og:url" content="https://sneakerdropfr.fr/restocks.html">
   <meta name="robots" content="index,follow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,30 +134,24 @@
     <div class="container">
       <div class="page-hero">
         <div class="page-hero__label">Sneakers</div>
-        <h1 class="page-hero__title">Restocks sneakers <span>annoncés</span></h1>
-        <p class="page-hero__sub">Un restock, c'est le retour en stock d'une paire déjà sortie, souvent sans annonce et pour peu de temps. Ici, on suit les paires annoncées, avec leur prix retail. Le lien d'achat s'affiche dès que la page de vente existe.</p>
-        <span class="page-hero__count" id="restock-count">Chargement…</span>
+        <h1 class="page-hero__title">Restocks sneakers <span>en stock</span></h1>
+        <p class="page-hero__sub">Ces paires avaient perdu des tailles, et elles viennent de revenir chez un magasin officiel. On compare le stock deux fois par jour, sans revendeur.</p>
+        <span class="page-hero__count" id="restock-count">Mise à jour en cours</span>
       </div>
 
       <div class="filters" id="brand-filters">
-        <button class="filter-btn active" data-brand="all">Toutes les marques</button>
+        <button class="filter-btn active" data-brand="all">Toutes les marques</button><!-- MARQUES -->
       </div>
 
       <div class="restocks-grid" id="restocks-grid">
-        <!-- Skeleton loaders -->
-        <div style="aspect-ratio:1;border-radius:12px" class="skeleton"></div>
-        <div style="aspect-ratio:1;border-radius:12px" class="skeleton"></div>
-        <div style="aspect-ratio:1;border-radius:12px" class="skeleton"></div>
-        <div style="aspect-ratio:1;border-radius:12px" class="skeleton"></div>
-        <div style="aspect-ratio:1;border-radius:12px" class="skeleton"></div>
-        <div style="aspect-ratio:1;border-radius:12px" class="skeleton"></div>
+        <div class="restock-empty" style="grid-column:1/-1"><p>Le relevé des restocks est en cours de mise à jour.</p><p><a href="/en-stock.html" style="text-decoration:underline">Voir toutes les paires encore en stock</a></p></div>
       </div>
 
       <section class="restock-info" style="margin-top:2.5rem;max-width:760px">
         <h2 style="font-family:var(--font-display);font-size:1.8rem;text-transform:uppercase;margin-bottom:.6rem">Comment ne pas rater <span style="color:var(--accent)">un restock</span></h2>
-        <p style="color:var(--muted);margin-bottom:.7rem">Les restocks sont souvent annoncés tard, et les tailles partent vite. Sur cette page, chaque paire annoncée affiche son prix retail et, dès que la vente est ouverte, un lien direct vers le magasin officiel, sans revendeur.</p>
-        <p style="color:var(--muted);margin-bottom:.7rem">Quand la date exacte n'est pas encore connue, la paire est marquée « Date à confirmer » : le retour n'est pas encore certain. Pour être prévenu dès qu'un restock tombe, rejoins le canal Telegram ci-dessous.</p>
-        <p style="color:var(--muted)">À voir aussi : les <a href="/sorties.html">prochaines sorties sneakers</a>, les <a href="/raffles.html">raffles en cours</a> et les <a href="/deals.html">sneakers en promo</a>.</p>
+        <p style="color:var(--muted);margin-bottom:.7rem">Un restock dure souvent quelques heures. Chaque jour, matin et soir, on relève les tailles disponibles chez les magasins et on compare avec le relevé d'avant : quand au moins deux tailles reviennent, la paire apparaît ici pendant 7 jours, tant que ces tailles sont encore là.</p>
+        <p style="color:var(--muted);margin-bottom:.7rem">Le stock bouge entre deux relevés : vérifie ta taille chez le magasin avant de compter dessus. Pour être prévenu, rejoins le canal Telegram ci-dessous.</p>
+        <p style="color:var(--muted)">À voir aussi : toutes les <a href="/en-stock.html">sneakers encore en stock</a>, les <a href="/sorties.html">prochaines sorties sneakers</a>, les <a href="/raffles.html">raffles en cours</a> et les <a href="/deals.html">sneakers en promo</a>.</p>
       </section>
 
       <div class="page-cta">
@@ -192,141 +186,14 @@
 
   <script>
   (function() {
-    // ── Date helpers ──────────────────────────────────────────────────────
-    const MONTHS_FR = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
-    const MONTHS_LONG = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-
-    function formatDate(isoDate) {
-      if (!isoDate || isoDate === '2026-12-31') return 'Date à confirmer';
-      try {
-        const [y, m, d] = isoDate.split('-').map(Number);
-        return `${d} ${MONTHS_LONG[m - 1]} ${y}`;
-      } catch { return isoDate; }
-    }
-
-    function badgeFor(isoDate) {
-      if (!isoDate || isoDate === '2026-12-31') return '';
-      const today = new Date(); today.setHours(0,0,0,0);
-      const drop = new Date(isoDate); drop.setHours(0,0,0,0);
-      const diff = Math.round((drop - today) / 86400000);
-      if (diff === 0) return '<span class="restock-card__badge">Aujourd\'hui</span>';
-      if (diff === 1) return '<span class="restock-card__badge">Demain</span>';
-      if (diff <= 7) return `<span class="restock-card__badge">J-${diff}</span>`;
-      return '';
-    }
-
-    // ── Render ────────────────────────────────────────────────────────────
-    function renderCard(item) {
-      const imgHtml = item.image_url
-        ? `<img src="${item.image_url}" alt="${item.title}" loading="lazy" width="300" height="300">`
-        : `<div class="restock-card__no-img"></div>`;
-
-      const titleHtml = item.wtc_url
-        ? `<a href="${item.wtc_url}" target="_blank" rel="noopener">${item.title}</a>`
-        : item.title;
-
-      const priceHtml = item.price ? `<div class="restock-card__price">${item.price}€</div>` : '';
-
-      const accueil = r => /nike\.com\/(?:[a-z]{2}\/)?launch\/?(?:[?#].*)?$/.test(r.url || '');
-      const vrais = (item.retailers || []).filter(r => r.url && !accueil(r));
-      const prevus = [...new Set((item.retailers || []).filter(r => !vrais.includes(r)).map(r => r.name))].join(' et ');
-      let retailersHtml = '';
-      if (vrais.length > 0) {
-        retailersHtml = '<div class="restock-card__retailers">';
-        vrais.forEach(r => {
-          const priceSpan = r.price ? `<span class="rc__price">${r.price}</span>` : '';
-          retailersHtml += `<a href="${r.url}" target="_blank" rel="noopener sponsored" class="rc__link">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            ${r.name}${priceSpan}
-          </a>`;
-        });
-        retailersHtml += '</div>';
-      } else {
-        retailersHtml = `<p class="rc__no-retailer">Pas encore en vente${prevus ? ' · prévue chez ' + prevus : ''}</p>`;
-      }
-
-      return `<article class="restock-card" data-brand="${item.brand}">
-        <div class="restock-card__img">${imgHtml}</div>
-        <div class="restock-card__body">
-          <div class="restock-card__date">${formatDate(item.date)}${badgeFor(item.date)}</div>
-          <div class="restock-card__title">${titleHtml}</div>
-          ${priceHtml}
-          ${retailersHtml}
-        </div>
-      </article>`;
-    }
-
-    function renderGrid(items) {
-      const grid = document.getElementById('restocks-grid');
-      const count = document.getElementById('restock-count');
-      const filters = document.getElementById('brand-filters');
-
-      if (!items || items.length === 0) {
-        grid.innerHTML = '<div class="restock-empty"><p>Aucun restock enregistré pour l\'instant.</p><p>Les restocks confirmés apparaîtront ici dès qu\'ils seront ajoutés.</p></div>';
-        count.textContent = '0 restock';
-        return;
-      }
-
-      // Construire filtres par marque
-      const brands = [...new Set(items.map(i => i.brand).filter(Boolean))].sort();
-      const PRIORITY = ['Nike','Air Jordan','Jordan','Adidas','New Balance','Vans','Converse','Puma','Reebok','Asics','Saucony'];
-      brands.sort((a, b) => {
-        const ia = PRIORITY.indexOf(a), ib = PRIORITY.indexOf(b);
-        if (ia !== -1 && ib !== -1) return ia - ib;
-        if (ia !== -1) return -1;
-        if (ib !== -1) return 1;
-        return a.localeCompare(b);
-      });
-      const existingBtns = filters.querySelectorAll('[data-brand]');
-      existingBtns.forEach(b => { if (b.dataset.brand !== 'all') b.remove(); });
-      brands.forEach(brand => {
-        const btn = document.createElement('button');
-        btn.className = 'filter-btn';
-        btn.dataset.brand = brand;
-        btn.textContent = brand;
-        filters.appendChild(btn);
-      });
-
-      // Trier: dates connues d'abord, puis TBD
-      const todayStr = new Date().toISOString().slice(0,10);
-      const dated = items.filter(i => i.date && i.date !== '2026-12-31' && i.date >= todayStr).sort((a, b) => a.date.localeCompare(b.date));
-      const tbd = items.filter(i => !i.date || i.date === '2026-12-31');
-      const sorted = [...dated, ...tbd];
-
-      // Rendu initial (toutes marques)
-      let activeBrand = 'all';
-      function renderFiltered() {
-        const filtered = activeBrand === 'all' ? sorted : sorted.filter(i => i.brand === activeBrand);
-        grid.innerHTML = filtered.map(renderCard).join('');
-        count.textContent = `${filtered.length} restock${filtered.length > 1 ? 's' : ''}`;
-      }
-      renderFiltered();
-
-      // Événements filtres
-      filters.addEventListener('click', e => {
-        const btn = e.target.closest('[data-brand]');
-        if (!btn) return;
-        filters.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeBrand = btn.dataset.brand;
-        renderFiltered();
-      });
-    }
-
-    // ── Fetch restocks.json ───────────────────────────────────────────────
-    fetch('/restocks.json?t=' + Date.now())
-      .then(r => r.json())
-      .then(data => {
-        // « 31 décembre » sans date affichée = date inconnue, quelle que soit l'année
-        (data || []).forEach(i => { if (/-12-31$/.test(i.date || '') && ['TBD', i.date].includes(i.date_display || i.date)) i.date = ''; });
-        renderGrid(data);
-      })
-      .catch(err => {
-        console.error('Erreur chargement restocks:', err);
-        document.getElementById('restocks-grid').innerHTML =
-          '<div class="restock-empty"><p>Impossible de charger les restocks.</p><p>Réessaie dans quelques instants.</p></div>';
-        document.getElementById('restock-count').textContent = '—';
-      });
+    // Les restocks sont écrits dans la page à la mise en ligne ; ici, seulement le filtre par marque
+    const filtres = document.getElementById('brand-filters');
+    filtres.addEventListener('click', e => {
+      const b = e.target.closest('[data-brand]');
+      if (!b) return;
+      filtres.querySelectorAll('.filter-btn').forEach(x => x.classList.toggle('active', x === b));
+      document.querySelectorAll('#restocks-grid .restock-card').forEach(c => { c.style.display = b.dataset.brand === 'all' || c.dataset.brand === b.dataset.brand ? '' : 'none'; });
+    });
   })();
   </script>
 </body>
