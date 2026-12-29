@@ -26,7 +26,7 @@
     window.dataLayer = window.dataLayer || [];
     if (typeof window.gtag !== 'function') window.gtag = function () { window.dataLayer.push(arguments); };
     var fait = window.dataLayer.some(function (x) { return x && x[0] === 'config' && x[1] === GA; });
-    if (!fait) { window.gtag('js', new Date()); window.gtag('config', GA); }
+    if (!fait) { window.gtag('js', new Date()); window.gtag('config', GA, { cookie_expires: 34128000, cookie_update: false }); }      // cookies gardés 13 mois au plus
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;

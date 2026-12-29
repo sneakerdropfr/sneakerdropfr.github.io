@@ -4,7 +4,7 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-1TQQ3RSJJV');
+gtag('config', 'G-1TQQ3RSJJV', { cookie_expires: 34128000, cookie_update: false });      // cookies gardés 13 mois au plus
 
 function trackBSTN(product) {
   if (typeof gtag !== 'undefined') {
