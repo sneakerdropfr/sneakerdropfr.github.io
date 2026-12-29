@@ -635,7 +635,54 @@
       ],
       "silhouette": "Adidas Samba",
       "colorway": "Sand/Black"
+    },
+    {
+      "id": "asics-gel-nyc-2-0-black-graphite-grey-1203b236-001",
+      "slug": "asics-gel-nyc-2-0-black-graphite-grey-1203b236-001",
+      "featured": false,
+      "year": 2027,
+      "sku": "1203B236-001",
+      "title": "ASICS Gel-NYC 2.0 Black Graphite Grey",
+      "brand": "ASICS",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 160,
+      "image_url": "/images/1203B236-001.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/asics-gel-nyc-2-0-black-graphite-grey-1203b236-001",
+      "retailers": [
+        {
+          "name": "FootDistrict",
+          "url": "https://footdistrict.com/fr/products/asics-gel-nyc-2-0-1203b236-001",
+          "price": "160€"
+        }
+      ]
+    },
+    {
+      "id": "nike-air-max-goadome-low-sp-smoke-grey-iq0641-002",
+      "slug": "nike-air-max-goadome-low-sp-smoke-grey-iq0641-002",
+      "featured": false,
+      "year": 2027,
+      "sku": "IQ0641-002",
+      "title": "Nike Air Max Goadome Low SP Smoke Grey",
+      "brand": "Nike",
+      "date": "2027-01-01",
+      "date_display": "1 janvier 2027",
+      "price": 180,
+      "image_url": "/images/IQ0641-002.webp",
+      "wtc_url": "https://www.whentocop.fr/drops/nike-air-max-goadome-low-sp-smoke-grey-iq0641-002",
+      "retailers": [
+        {
+          "name": "FootDistrict",
+          "url": "https://footdistrict.com/fr/products/nike-air-max-goadome-low-sp-smoke-grey-mens-boots-iq0641-002",
+          "price": "180€"
+        },
+        {
+          "name": "Slam Jam",
+          "url": "https://slamjam.com/en-fr/products/nike-footwear-air-max-goadome-low-sp-grey-j367142",
+          "price": "180€"
+        }
+      ]
     }
   ],
-  "generated_at": "2026-12-29T14:09:51.112630Z"
+  "generated_at": "2026-12-29T16:30:48.054838Z"
 }
