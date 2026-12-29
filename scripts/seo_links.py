@@ -991,7 +991,17 @@ def strip_resell_html():
 
 
 if __name__ == "__main__":
+    try:
+        from pages_bstn import pages_bstn
+        pages_bstn(os.path.abspath(ROOT))
+    except Exception as ex:
+        print("  pages BSTN : laissées telles quelles :", ex)
     main()
+    try:
+        from pages_bstn import liens_valides
+        liens_valides(os.path.abspath(ROOT))
+    except Exception as ex:
+        print("  pages BSTN : liens non vérifiés :", ex)
     try:
         from pages_communes import pages_communes
         pages_communes(os.path.abspath(ROOT))
