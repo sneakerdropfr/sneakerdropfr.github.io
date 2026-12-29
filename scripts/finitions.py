@@ -35,7 +35,13 @@ def pages(racine, raffles):
                 continue
             p = os.path.join(dp, f); rel = os.path.relpath(p, racine).replace(os.sep, "/")
             a = s = open(p, encoding="utf-8").read()
-            if 'http-equiv="refresh"' in s[:3000] or 'id="sdf-finitions"' in s or "</head>" not in s:
+            if 'http-equiv="refresh"' in s[:3000]:      # redirection vers une fiche retirée du site : vers la page « En stock »
+                m = re.search(r"url=(?:https://sneakerdropfr\.fr)?(/[^\"'?#>]+\.html)", s)
+                if m and not os.path.exists(os.path.join(racine, m.group(1).lstrip("/"))):
+                    t = s.replace(m.group(1), "/en-stock.html")
+                    open(p, "w", encoding="utf-8").write(t)
+                continue
+            if 'id="sdf-finitions"' in s or "</head>" not in s:
                 continue
             # Image de partage : une seule adresse, qui existe, et toujours complète
             s = re.sub(r"https://sneakerdropfr\.fr/assets/(?:images/)?og-cover\.(?:webp|jpg)(?:\?v=\d+)?", SITE + "/assets/images/og-cover.jpg?v=4", s)
@@ -56,7 +62,7 @@ def pages(racine, raffles):
                 k = s.find('<section class="article__retailers"'); j = s.find("</h2>", k); z = s.find("</section>", k)
                 if k > 0 and k < j < z and _AWIN in s[k:z]:
                     s = s[:j + 5] + f'<p class="sdf-affil">{AFFIL}</p>' + s[j + 5:]; n["mention"] += 1
-                s = re.sub(r'(<a class="article__buy" href="[^"]*awin1\.com.*?</a>)', r'\1<p class="sdf-affil" style="flex-basis:100%;margin:.5rem 0 0">Lien partenaire, sans surcoût pour toi.</p>', s, count=1, flags=re.S)
+                s = re.sub(r'(<a class="article__buy" href="[^"]*awin1\.com.*?</a>)', r'<p class="sdf-affil" style="flex-basis:100%;margin:0 0 .5rem">Lien partenaire, sans surcoût pour toi.</p>\1', s, count=1, flags=re.S)
             elif rel == "index.html":
                 m = re.search(r'<div class="promo-bar" id="promo-bar"', s) or re.search(r'<section\b[^>]*id="drops-semaine"', s)
                 if m:
@@ -76,6 +82,11 @@ def pages(racine, raffles):
                 s = re.sub(r', les <a href="/raffles\.html">raffles en cours</a>', "", s).replace('<a href="/raffles.html">Raffles</a>', "")
                 s = s.replace("🎟 Inscriptions ouvertes", "🎟 Tirages au sort")
             s = s.replace("</head>", CSS + "</head>", 1)
+            an = datetime.date.today().year
+            if an > 2026 and (rel in ("index.html", "sorties.html") or rel.startswith("categories/")):      # l'année des titres suit le calendrier
+                s = re.sub(r"<title>.*?</title>|<meta[^>]+(?:description|title)\"[^>]*>|<h1.*?</h1>", lambda m: m.group(0).replace("2026", str(an)), s, flags=re.S)
+            if rel == "deals.html":
+                s = s.replace("i.date.substring(0,10)", "i.date.substring(0,10).split('-').reverse().join('/')").replace('src="${i.img}" alt=""', """src="${i.img}" alt="${i.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}\"""")
             if s != a:
                 open(p, "w", encoding="utf-8").write(s)
     return n

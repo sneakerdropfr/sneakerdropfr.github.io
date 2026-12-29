@@ -9,7 +9,7 @@
     "brand": "Nike",
     "date": "2026-12-25",
     "date_display": "25 décembre 2026",
-    "price": 180,
+    "price": 190,
     "image_url": "/images/IQ9951-002.webp",
     "wtc_url": "https://www.whentocop.fr/drops/corteiz-nike-shox-r419-black-iq9951-002",
     "retailers": [
@@ -22,7 +22,7 @@
       {
         "name": "Nike SNKRS",
         "url": "https://www.nike.com/fr/launch",
-        "price": "180€",
+        "price": "190€",
         "date": "2026-12-30"
       }
     ],
@@ -133,28 +133,6 @@
     ],
     "silhouette": "Air Force 1",
     "editorial": "Déjà disponible chez BSTN, Afew et FootDistrict, puis sur Nike SNKRS le 30 décembre 2026 à 9 h."
-  },
-  {
-    "id": "cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
-    "slug": "cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
-    "featured": false,
-    "year": 2026,
-    "sku": "IU5238-700",
-    "title": "Cactus Plant Flea Market x Nike Flea 1 BARLEY GREEN",
-    "brand": "Nike",
-    "date": "2026-12-31",
-    "date_display": "31 décembre 2026",
-    "price": 180,
-    "image_url": "/images/IU5238-700.webp",
-    "wtc_url": "https://www.whentocop.fr/drops/cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
-    "retailers": [
-      {
-        "name": "Nike SNKRS",
-        "url": "https://www.nike.com/fr/launch",
-        "price": "180€"
-      }
-    ],
-    "colorway": "Cactus/GREEN"
   },
   {
     "id": "new-balance-204l-turtledove-sea-salt-u204l3mj",
@@ -690,6 +668,29 @@
     "image_url": "/images/JU1175-800.webp",
     "wtc_url": "https://www.whentocop.fr/drops/nike-shai-002-hot-curry-ju1175-800",
     "retailers": []
+  },
+  {
+    "id": "cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
+    "slug": "cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
+    "featured": false,
+    "year": 2027,
+    "sku": "IU5238-700",
+    "title": "Cactus Plant Flea Market x Nike Flea 1 BARLEY GREEN",
+    "brand": "Nike",
+    "date": "TBD",
+    "date_display": "Janvier 2027",
+    "price": 180,
+    "image_url": "/images/IU5238-700.webp",
+    "wtc_url": "https://www.whentocop.fr/drops/cactus-plant-flea-market-nike-flea-1-barley-green-iu5238-700",
+    "retailers": [
+      {
+        "name": "Nike SNKRS",
+        "url": "https://www.nike.com/fr/launch",
+        "price": "180€"
+      }
+    ],
+    "colorway": "Cactus/GREEN",
+    "release_window": "Janvier 2027"
   },
   {
     "id": "nike-air-max-95-gives-acg-energy-for-fall-ix6347-200",

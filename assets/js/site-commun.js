@@ -48,7 +48,9 @@
   function choisir(v) {
     ecrire(v);
     if (boite) { boite.remove(); boite = null; }
-    if (v === 'accepted') lancer(); else arreter();
+    if (v === 'accepted') { lancer(); return; }
+    arreter();
+    if (charge) location.reload();      // accord retiré : la page repart sans Google Analytics
   }
 
   function ouvrir() {
@@ -63,7 +65,7 @@
       var v = e.target.getAttribute && e.target.getAttribute('data-c');
       if (v) choisir(v);
     });
-    document.body.appendChild(boite);
+    document.body.insertBefore(boite, document.body.firstChild);      // en premier au clavier, toujours affiché en bas
   }
 
   function lienPied() {
@@ -106,7 +108,14 @@
   document.addEventListener('click', clic, true);
   document.addEventListener('auxclick', clic, true);
 
+  /* Pages vues : l'accueil et les fiches les comptent déjà, voici toutes les autres. Aucun cookie. */
+  function page() {
+    if (location.hostname !== 'sneakerdropfr.fr' || /^\/(index\.html)?$|^\/sorties\//.test(location.pathname)) return;
+    fetch('https://track.sneakerdropfr.fr/pageview', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ page: location.pathname }) }).catch(function () {});
+  }
+
   function debut() {
+    page();
     var ancien = document.getElementById('cookie-banner');
     if (ancien) ancien.remove();
     var c = lire();
