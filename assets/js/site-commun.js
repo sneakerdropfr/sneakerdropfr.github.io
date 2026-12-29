@@ -5,8 +5,18 @@
   window.__sdfCommun = true;
   var GA = 'G-1TQQ3RSJJV', CLE = 'cookie-consent', charge = false, boite = null;
 
-  function lire() { try { return localStorage.getItem(CLE); } catch (e) { return null; } }
-  function ecrire(v) { try { localStorage.setItem(CLE, v); } catch (e) {} }
+  // Le choix est gardé 6 mois, puis la question est reposée. Un choix fait avant cette règle compte à partir d'aujourd'hui.
+  var DUREE = 182 * 864e5;
+  function lire() {
+    try {
+      var v = localStorage.getItem(CLE), d = +localStorage.getItem(CLE + '-date');
+      if (!v) return null;
+      if (!d) { localStorage.setItem(CLE + '-date', Date.now()); return v; }
+      if (Date.now() - d > DUREE) { localStorage.removeItem(CLE); localStorage.removeItem(CLE + '-date'); return null; }
+      return v;
+    } catch (e) { return null; }
+  }
+  function ecrire(v) { try { localStorage.setItem(CLE, v); localStorage.setItem(CLE + '-date', Date.now()); } catch (e) {} }
 
   function lancer() {
     window['ga-disable-' + GA] = false;
