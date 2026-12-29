@@ -251,6 +251,11 @@
           "name": "Size?",
           "url": "https://www.sizeofficial.fr/products/19792869?variant=55167133614403",
           "price": "150€"
+        },
+        {
+          "name": "SNS",
+          "url": "https://www.sneakersnstuff.com/products/adidas-bw-trainer-lb5508?variant=56478517330261",
+          "price": "150€"
         }
       ],
       "colorway": "White"
@@ -328,6 +333,11 @@
           "name": "Afew",
           "url": "https://en.afew-store.com/products/asics-gel-kayano-14-black-dusted-brown",
           "price": "180€"
+        },
+        {
+          "name": "43einhalb",
+          "url": "https://www.43einhalb.com/fr/p/asics-sportstyle-gel-kayano-14-black-dusted-brown-1537010",
+          "price": "180€"
         }
       ],
       "silhouette": "Asics Gel-Kayano",
@@ -356,6 +366,11 @@
           "name": "Afew",
           "url": "https://en.afew-store.com/products/asics-gel-nyc-2-0-linen-clay-brown",
           "price": "160€"
+        },
+        {
+          "name": "FOOTDISTRICT",
+          "url": "https://footdistrict.com/fr/products/asics-gel-nyc-2-0-1203b236-022",
+          "price": "160€"
         }
       ],
       "colorway": "Clay/Brown"
@@ -377,6 +392,11 @@
         {
           "name": "Afew",
           "url": "https://en.afew-store.com/products/asics-gel-nyc-anthracite-fog",
+          "price": "150€"
+        },
+        {
+          "name": "FOOTDISTRICT",
+          "url": "https://footdistrict.com/fr/products/asics-gel-nyc-1203a383-030",
           "price": "150€"
         }
       ],
@@ -400,6 +420,11 @@
           "name": "Afew",
           "url": "https://en.afew-store.com/products/asics-gel-ds-trainer-sp-dark-truffle-pink-sand",
           "price": "120€"
+        },
+        {
+          "name": "43einhalb",
+          "url": "https://www.43einhalb.com/fr/p/asics-sportstyle-gel-ds-trainer-sp-dark-truffle-pink-sand-1537088",
+          "price": "120€"
         }
       ],
       "colorway": "Pink/Sand"
@@ -421,6 +446,11 @@
         {
           "name": "Afew",
           "url": "https://en.afew-store.com/products/asics-gel-kayano-14-linen-stone",
+          "price": "180€"
+        },
+        {
+          "name": "43einhalb",
+          "url": "https://www.43einhalb.com/fr/p/asics-sportstyle-gel-kayano-14-linen-stone-1537049",
           "price": "180€"
         }
       ],
@@ -472,6 +502,11 @@
         {
           "name": "Afew",
           "url": "https://en.afew-store.com/products/asics-gel-ds-trainer-sp-white-silver",
+          "price": "120€"
+        },
+        {
+          "name": "FOOTDISTRICT",
+          "url": "https://footdistrict.com/fr/products/asics-gel-ds-trainer-sp-1203b482-100",
           "price": "120€"
         }
       ],
@@ -624,5 +659,5 @@
       "colorway": "Sand/Black"
     }
   ],
-  "generated_at": "2026-12-28T01:05:28.979578Z"
+  "generated_at": "2026-12-29T14:09:51.112630Z"
 }
