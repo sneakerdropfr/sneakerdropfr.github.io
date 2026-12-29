@@ -10,9 +10,10 @@
   function lire() {
     try {
       var v = localStorage.getItem(CLE), d = +localStorage.getItem(CLE + '-date');
+      if (v !== 'accepted') localStorage.removeItem('sdf_clicks');      // sans accord, l'ancien historique de clics est effacé
       if (!v) return null;
       if (!d) { localStorage.setItem(CLE + '-date', Date.now()); return v; }
-      if (Date.now() - d > DUREE) { localStorage.removeItem(CLE); localStorage.removeItem(CLE + '-date'); return null; }
+      if (Date.now() - d > DUREE) { localStorage.removeItem(CLE); localStorage.removeItem(CLE + '-date'); localStorage.removeItem('sdf_clicks'); return null; }
       return v;
     } catch (e) { return null; }
   }
@@ -33,6 +34,7 @@
   }
 
   function arreter() {
+    try { localStorage.removeItem('sdf_clicks'); } catch (e) {}
     window['ga-disable-' + GA] = true;
     document.cookie.split(';').forEach(function (c) {
       var n = c.split('=')[0].trim();
@@ -82,6 +84,28 @@
     });
   }
 
+  /* Clics vers les magasins : même compteur que sur les fiches, pour toutes les autres pages. Aucun cookie, rien n'est gardé dans le navigateur. */
+  var MAGASINS = { '104979': 'BSTN', '20964': 'Solebox', '122628': 'Snipes', '121522': 'Reebok', '86255': 'Salomon' };
+  function clic(e) {
+    try {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || !/^https?:$/.test(a.protocol) || a.hostname === location.hostname) return;
+      if (/(^|\.)(t\.me|tiktok\.com|instagram\.com|cnil\.fr|google\.com)$/.test(a.hostname)) return;
+      var fiche = location.pathname.match(/\/sorties\/([^\/]+)\.html$/);
+      if (fiche && a.matches('a.retailer, a.article__buy')) return;      // déjà compté par la fiche
+      var carte = a.closest('article, li, [class*="card"]'), lien = carte && carte.querySelector('a[href*="sorties/"]');
+      var id = fiche ? fiche[1] : lien ? lien.getAttribute('href').split('sorties/')[1].split('.html')[0] : 'page:' + location.pathname;
+      var m = a.href.match(/[?&](?:awinmid|m)=(\d+)/);
+      fetch('https://track.sneakerdropfr.fr/click', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+        body: JSON.stringify({ release_id: id, retailer: (/awin1\.com$/.test(a.hostname) && m && MAGASINS[m[1]]) || a.hostname.replace(/^www\./, ''), url: a.href, is_resell: false, is_raffle: false })
+      }).catch(function () {});
+    } catch (x) {}
+  }
+  document.addEventListener('click', clic, true);
+  document.addEventListener('auxclick', clic, true);
+
   function debut() {
     var ancien = document.getElementById('cookie-banner');
     if (ancien) ancien.remove();
@@ -90,6 +114,8 @@
     else if (c === 'refused') arreter();
     else ouvrir();
     lienPied();
+    var ici = document.querySelector('.sdf-menu a[aria-current]');
+    if (ici) ici.parentNode.scrollLeft = ici.offsetLeft - ici.parentNode.offsetLeft - 16;      // la page ouverte reste visible dans le menu du téléphone
     signaler(document);
     new MutationObserver(function (ms) {
       ms.forEach(function (m) {

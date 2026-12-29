@@ -6,9 +6,11 @@ SITE = "https://sneakerdropfr.fr"
 MENU = (("En stock", "/en-stock.html"), ("Sorties", "/sorties.html"), ("Restocks", "/restocks.html"), ("Deals", "/deals.html"),
         ("Hype Picks", "/hype-picks.html"), ("Calendrier", "/calendar.html"), ("Blog", "/blog/"))
 MARQUES = {"nike": "Nike", "jordan": "Jordan", "adidas": "Adidas", "new balance": "New Balance"}
+VOUS = ("privacy.html", "mentions-legales.html", "a-propos.html")      # pages au vouvoiement
 AFFIL = "Certains liens sont des liens partenaires : SneakerDropFR peut toucher une commission, sans surcoût pour toi."
 CSS = ('<style id="sdf-finitions">.sdf-menu{display:none}.sdf-affil{font-family:Barlow,sans-serif;font-size:.8rem;line-height:1.45;color:#6b6b6b;margin:.6rem auto;max-width:1100px}'
        '.sdf-affil--haut{padding:.5rem 1.5rem;margin:0 auto}footer .sdf-affil{padding:0 1.5rem}footer .sdf-affil a{color:inherit;text-decoration:underline}html[data-theme="dark"] .sdf-affil{color:#a5a5a5}'
+       '@media(max-width:350px){.sdu-header .sdu-in{padding:0 .9rem;gap:.4rem}.sdu-header .sdu-b{padding-left:.7rem;padding-right:.7rem}}'
        '@media(max-width:640px){.sdf-menu{display:flex;gap:.5rem;overflow-x:auto;padding:.55rem 1rem;background:#fff;border-bottom:1px solid #e5e5e5;-webkit-overflow-scrolling:touch;scrollbar-width:none}.sdf-menu::-webkit-scrollbar{display:none}'
        ".sdf-menu a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 .95rem;border-radius:999px;border:1px solid #d9d9d9;background:#fff;color:#0a0a0a;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.92rem;text-decoration:none;white-space:nowrap}"
        '.sdf-menu a[aria-current]{background:#0a0a0a;border-color:#0a0a0a;color:#fff}html[data-theme="dark"] .sdf-menu{background:#111;border-color:#2a2a2a}html[data-theme="dark"] .sdf-menu a{background:#1a1a1a;border-color:#3a3a3a;color:#f0f0f0}'
@@ -39,7 +41,10 @@ def pages(racine, raffles):
             s = re.sub(r"https://sneakerdropfr\.fr/assets/(?:images/)?og-cover\.(?:webp|jpg)(?:\?v=\d+)?", SITE + "/assets/images/og-cover.jpg?v=4", s)
             s = re.sub(r'(<meta[^>]+(?:og:image|twitter:image)"[^>]+content=")/', lambda m: m.group(1) + SITE + "/", s)
             n["partage"] += s != a
+            if 'property="og:image"' not in s:
+                s = s.replace("</head>", f'<meta property="og:image" content="{SITE}/assets/images/og-cover.jpg?v=4">\n<meta name="twitter:card" content="summary_large_image">\n</head>', 1)
             s = s.replace("/assets/images/placeholder.svg", "/placeholder.svg")
+            s = re.sub(r'(target="_blank" rel="nofollow(?: sponsored)?)"', r'\1 noopener"', s)
             if rel != "index.html" and "</header>" in s:
                 s = s.replace("</header>", "</header>" + _menu(rel), 1); n["menu"] += 1
             # Affiliation : au pied de toutes les pages, et près des liens quand il y en a
@@ -51,8 +56,9 @@ def pages(racine, raffles):
                 k = s.find('<section class="article__retailers"'); j = s.find("</h2>", k); z = s.find("</section>", k)
                 if k > 0 and k < j < z and _AWIN in s[k:z]:
                     s = s[:j + 5] + f'<p class="sdf-affil">{AFFIL}</p>' + s[j + 5:]; n["mention"] += 1
+                s = re.sub(r'(<a class="article__buy" href="[^"]*awin1\.com.*?</a>)', r'\1<p class="sdf-affil" style="flex-basis:100%;margin:.5rem 0 0">Lien partenaire, sans surcoût pour toi.</p>', s, count=1, flags=re.S)
             elif rel == "index.html":
-                m = re.search(r'<section\b[^>]*id="drops-semaine"', s)
+                m = re.search(r'<div class="promo-bar" id="promo-bar"', s) or re.search(r'<section\b[^>]*id="drops-semaine"', s)
                 if m:
                     s = s[:m.start()] + f'<p class="sdf-affil sdf-affil--haut">{AFFIL}</p>' + s[m.start():]; n["mention"] += 1
             elif _AWIN in s or rel in ("sorties.html", "hype-picks.html", "calendar.html", "restocks.html") or rel.startswith("categories/"):
@@ -62,6 +68,10 @@ def pages(racine, raffles):
                     s = s[:fin] + f'<p class="sdf-affil sdf-affil--haut">{AFFIL}</p>' + s[fin:]; n["mention"] += 1
                 elif 'class="cat-section-title"' in s:
                     s = s.replace('<div class="cat-section-title"', f'<p class="sdf-affil sdf-affil--haut">{AFFIL}</p><div class="cat-section-title"', 1); n["mention"] += 1
+            if rel in VOUS:
+                s = s.replace(AFFIL, AFFIL.replace("pour toi", "pour vous"))
+            if re.search(r"body *{[^}]*background: *#111", s[:4000]):
+                s = s.replace('class="sdf-affil', 'style="color:#c4c4c4" class="sdf-affil')
             if not raffles:
                 s = re.sub(r', les <a href="/raffles\.html">raffles en cours</a>', "", s).replace('<a href="/raffles.html">Raffles</a>', "")
                 s = s.replace("🎟 Inscriptions ouvertes", "🎟 Tirages au sort")
@@ -83,6 +93,12 @@ def marques(racine):
     stock = {k: v["m"] for k, v in (lire("stock.json").get("paires") or {}).items() if v.get("m") and
              (mtn - datetime.datetime.strptime(v["vu"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)).total_seconds() <= STOCK_VALABLE_H * 3600}
     mois = "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split(); fait = 0
+    def vente(x):
+        """Jour affiché : la prochaine vente en magasin quand la première est passée (même règle que data_clean.js)."""
+        d = str(x.get("date") or "")[:10]; suite = sorted(r["date"] for r in x.get("retailers") or [] if re.fullmatch(r"\d{4}-\d\d-\d\d", str(r.get("date") or "")) and r["date"] >= jour)
+        lundi = (datetime.date.today() - datetime.timedelta(datetime.date.today().weekday())).isoformat()
+        return suite[0] if d < lundi and suite and not x.get("past") else d
+    venir = [{**x, "date": vente(x)} for x in venir]
     date = lambda d: f"{int(d[8:10])} {mois[int(d[5:7]) - 1]} {d[:4]}"
     ok = lambda x: x.get("id") not in caches and x.get("image_url") and re.fullmatch(r"\d{4}-\d\d-\d\d", str(x.get("date") or "")[:10]) and os.path.exists(os.path.join(racine, "sorties", f"{x['id']}.html"))
 
@@ -111,6 +127,9 @@ def marques(racine):
         s = s.replace('<button id="btn-past"', f'<section id="cat-stock"><h2 class="cat-section-title">{nom} encore en stock</h2><div class="cat-grid">{c2}</div>'
                       f'<p style="text-align:center;padding:0 1.5rem 1rem"><a href="/en-stock.html" style="text-decoration:underline;font-weight:700">Voir toutes les paires en stock, avec le filtre par taille</a></p></section>'
                       f'<section style="max-width:760px;margin:1rem auto;padding:0 1.5rem;line-height:1.65"><h2 class="cat-section-title" style="padding:1rem 0 .5rem">Les sneakers {nom}</h2>{texte}</section><button id="btn-past"', 1)
+        liste = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Sneakers {nom}", "url": f"{SITE}/categories/{cle.replace(' ', '-')}.html", "inLanguage": "fr-FR",
+                 "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "name": x["title"], "url": f"{SITE}/sorties/{x['id']}.html"} for i, x in enumerate(a_venir + dispo[:36], 1)]}}
+        s = s.replace("</head>", '<script type="application/ld+json">' + json.dumps(liste, ensure_ascii=False).replace("</", "<\\/") + "</script></head>", 1)
         s = s.replace("</head>", '<style>#cat-stock .cat-card__infos{margin-bottom:0}.cat-card__title{line-height:1.25}section p{margin-bottom:.8rem}</style></head>', 1)
         open(p, "w", encoding="utf-8").write(s); fait += 1
     return fait

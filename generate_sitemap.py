@@ -49,7 +49,7 @@ for fpath in sorted(glob.glob("blog/*.html")):
     if slug in ARCHIVES:
         continue
     urls.append({
-        "loc": f"{BASE_URL}/blog/{slug}.html",
+        "loc": f"{BASE_URL}/blog/" if slug == "index" else f"{BASE_URL}/blog/{slug}.html",
         "lastmod": TODAY,
         "changefreq": "monthly",
         "priority": "0.6"
