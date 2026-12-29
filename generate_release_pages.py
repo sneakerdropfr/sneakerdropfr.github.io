@@ -1184,10 +1184,19 @@ def main() -> int:
         fname = f"{rid}.html"
         path = os.path.join(SORTIES_DIR, fname)
         is_new = fname not in existing
-        if not is_new and not args.force:
+        if not is_new and not args.force and r.get("past"):
             skipped.append(rid)
             continue
         html = render_page(r, all_releases)
+        if r.get("release_window"):      # mois connu, jour inconnu
+            html = html.replace("est officiellement prévue pour le " + r["release_window"], "est annoncée pour " + r["release_window"].lower() + ", sans jour précis,")
+        if not is_new and not args.force:
+            # Paire à venir : fiche refaite seulement si sa date ou son prix a changé
+            resume = lambda t: re.findall(r'property="og:description" content="([^"]*)', t)[:1]
+            with open(path, encoding="utf-8") as f:
+                if resume(f.read()) == resume(html):
+                    skipped.append(rid)
+                    continue
         if args.dry_run:
             (created if is_new else overwrote).append(rid)
             continue

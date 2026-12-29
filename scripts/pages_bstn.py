@@ -18,6 +18,8 @@ PAGES = {
         "note": "Si une paire est en promo, la remise est affichée sur sa photo. Elle est calculée sur le prix de sortie de la paire.",
         "autre": ("/bstn-deals.html", "les promos Nike et Jordan chez BSTN")},
 }
+# Le flux contient parfois autre chose que des chaussures (lunettes, vêtements, sacs)
+AUTRES = re.compile(r"\b(limitless|shield|sunglass(?:es)?|eyewear|lunettes?|t-?shirts?|tees?|hoodies?|sweat\w*|jackets?|pants?|shorts?|jersey|socks?|beanies?|hats?|backpacks?|bags?|gloves?)\b", re.I)
 _e = lambda v: html.escape(str(v or ""), quote=True)
 _eur = lambda x: (f"{x:.2f}".replace(".", ",") if x % 1 else str(int(x))) + " €"
 
@@ -61,6 +63,7 @@ def _carte(bloc, fiches, racine):
 
 CSS = """    .bs-liens{display:flex;flex-direction:column;gap:.35rem}
     .bs-voir{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:#D81E1E;color:#fff;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+    .bs-voir,[data-theme="dark"] .bs-voir{color:#fff!important}
     .bs-voir:hover{background:#b31515}
     .bs-fiche{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--text);text-decoration:underline;text-align:center;line-height:1.2}
 """
@@ -75,7 +78,7 @@ def pages_bstn(racine):
         s = open(chemin, encoding="utf-8").read()
         if "es-grille" in s:
             continue
-        blocs = re.split(r'<div class="card">', s)[1:]
+        blocs = [b for b in re.split(r'<div class="card">', s)[1:] if not AUTRES.search(re.sub(r"\s'.*|&quot;.*|\".*", "", (re.search(r"<h3>(.*?)</h3>", b, re.S) or ["", ""])[1]))]
         cartes = [c for c in (_carte(b, fiches, racine) for b in blocs) if c]
         if not cartes or len(cartes) < 0.8 * len(blocs):      # une paire illisible est sautée ; trop, et la page reste comme avant
             print(f"  {f} : laissée telle quelle ({len(cartes)} paires lues sur {len(blocs)})"); continue
