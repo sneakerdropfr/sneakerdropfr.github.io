@@ -33,6 +33,7 @@ jobs:
     # Après le sitemap : seulement s'il a réussi
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -52,6 +53,11 @@ jobs:
       - name: Images
         run: (pip install --quiet pillow && python3 scripts/optimize_images.py .) || echo "optimisation des images échouée, images d'origine"
 
+      # Retire les fichiers internes, puis contrôle le site. Volontairement sans "|| echo" : en cas de problème grave,
+      # rien n'est publié et le site garde sa version précédente (GitHub envoie un e-mail)
+      - name: Nettoyage et contrôle
+        run: python3 scripts/avant_publication.py .
+
       # Même moteur que l'ancien build "legacy" (Jekyll) → rendu identique
       - name: Build
         uses: actions/jekyll-build-pages@v1
@@ -65,6 +71,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
