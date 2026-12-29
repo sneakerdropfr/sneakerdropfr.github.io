@@ -492,13 +492,45 @@ def sans_miroir(racine):
     print(f"  photos en miroir : {n} fichier(s) corrigé(s)")
 
 
+def _site(u):
+    """Site du magasin derrière un lien, même affilié : « bstn.com »."""
+    from urllib.parse import unquote, urlparse
+    u = html.unescape(str(u or "")); m = re.search(r"[?&](?:ued|p)=([^&]+)", u) if "awin1.com" in u else None
+    h = urlparse(unquote(m.group(1)) if m else u).netloc.lower()
+    return re.sub(r"^(www|fr|eu|en)\.", "", h)
+
+
+def _releve(racine):
+    """({paire: sites avec des tailles}, sites vraiment suivis) d'après le relevé de stock encore valable."""
+    p = os.path.join(racine, "stock.json"); mtn = datetime.datetime.now(datetime.timezone.utc); lus, nb = {}, {}
+    if os.path.exists(p):
+        for k, v in (json.load(open(p, encoding="utf-8")).get("paires") or {}).items():
+            vu = datetime.datetime.strptime(v["vu"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)
+            if (mtn - vu).total_seconds() <= STOCK_VALABLE_H * 3600:
+                lus[k] = {_site(m.get("u")) for m in v.get("m") or []}
+                for h in lus[k]:
+                    nb[h] = nb.get(h, 0) + 1
+    # Moins de 20 paires : suivi trop partiel. Snipes et Solebox : lien français pas toujours connu, donc stock parfois écarté.
+    return lus, {h for h, n in nb.items() if n >= 20 and h not in ("snipes.com", "solebox.com")}
+
+
+def _suivi(nom, site, url, sites):
+    """Peut-on dire qu'aucune taille n'a été trouvée ? Pas pour une page d'accueil, SNKRS ou un site étranger (écartés du relevé)."""
+    if site not in sites or _ACCUEIL.search(url) or re.search("confirmed|snkrs", nom, re.I):
+        return False
+    return not (site == "nike.com" and "/fr/t/" not in url or site.startswith(("adidas.", "newbalance.")) and not site.endswith(".fr"))
+
+
+_ACCUEIL = re.compile(r"^https?://[^/]+/?(?:[a-z]{2}(?:[-_][a-z]{2})?/?)?(?:[?#].*)?$", re.I)
+
+
 def magasins_a_jour(racine):
     """Paires déjà sorties : un lien Nike mort (liens_morts.json, écrit par le robot du PC) n'est plus cliquable, et le prix de sortie
     n'est plus affiché comme le prix actuel d'un magasin dont le stock n'a pas été relevé. On ne dit jamais « épuisé »."""
     p = os.path.join(racine, "liens_morts.json"); jour = datetime.date.today().isoformat()
     morts = set((json.load(open(p, encoding="utf-8")).get("liens") or {})) if os.path.exists(p) else set()
     simple = lambda v: "nike" if (z := re.sub(r"[^a-z0-9]", "", html.unescape(v).lower())).startswith("nike") else z
-    n = finis = boutons = 0
+    n = finis = boutons = sans = replies = 0; lus, sites = _releve(racine)
     for x in json.load(open(os.path.join(racine, "releases_past.json"), encoding="utf-8")) + json.load(open(os.path.join(racine, "releases.json"), encoding="utf-8")):
         f = os.path.join(racine, "sorties", f"{x.get('id')}.html"); d = str(x.get("date") or "")[:10]
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", d) or d >= jour or not os.path.exists(f):
@@ -517,10 +549,10 @@ def magasins_a_jour(racine):
         if "retailer__badge--raffle" in bloc or "retailer__badge--resell" in bloc:
             continue
         venir = {html.escape(q["url"]): str(q["date"])[:10] for q in x.get("retailers") or [] if q.get("url") and re.fullmatch(r"\d{4}-\d\d-\d\d", str(q.get("date") or "")[:10]) and str(q["date"])[:10] >= jour}
-        ouverts, fermes, prochaines = [], [], []
+        ouverts, vides, fermes, prochaines = [], [], [], []; ici = lus.get(x.get("id"), set())
         for m in _LIGNE.finditer(bloc):
             nom = re.search(r'<span class="retailer__name">([^<]*)', m[0])
-            if not nom or simple(nom[1]) in deja:       # déjà dans « Encore en stock » avec son vrai prix
+            if not nom or simple(nom[1]) in deja or en_stock and _site(m[1]) in ici and _site(m[1]) != "nike.com":       # déjà dans « Encore en stock » avec son vrai prix
                 continue
             quand = venir.get(html.escape(html.unescape(m[1])))
             if quand:       # une autre vente est annoncée pour cette paire déjà sortie
@@ -528,14 +560,18 @@ def magasins_a_jour(racine):
             if html.unescape(m[1]) in morts:
                 fermes.append(f'<div class="retailer retailer--fini"><span class="retailer__name">{nom[1]}</span><span class="retailer__etat">Drop terminé</span></div>'); finis += 1
             else:
-                ligne = re.sub(r'<span class="retailer__price">[^<]*</span>', "", m[0]); ligne = re.sub(r'<span class="retailer__badge[^>]*>[^<]*</span>', '<span class="retailer__etat">Stock à vérifier</span>', ligne)
-                ouverts.append((nom[1], m[1], ligne))
-        prochaines.sort(); lignes = [z[3] for z in prochaines] + [z[2] for z in ouverts] + fermes; titre = "Autres magasins" if en_stock else "Magasins de la sortie"
+                ligne = re.sub(r'<span class="retailer__price">[^<]*</span>', "", m[0]); vide = x.get("id") in lus and _suivi(nom[1], _site(m[1]), html.unescape(m[1]), sites)
+                ligne = re.sub(r'<span class="retailer__badge[^>]*>[^<]*</span>', f'<span class="retailer__etat">{"Aucune taille au dernier relevé" if vide else "Voir sur le site"}</span>', ligne)
+                (vides if vide else ouverts).append((nom[1], m[1], ligne)); sans += vide
+        prochaines.sort(); lignes = [z[3] for z in prochaines] + [z[2] for z in ouverts + vides] + fermes; titre = "Autres magasins" if en_stock else "Magasins de la sortie"
         q = len(lignes) - 5; pl = "s" if q > 1 else ""
         plus = f'<details><summary>Voir {q} autre{pl} magasin{pl}</summary><div class="retailers-list">{"".join(lignes[5:])}</div></details>' if q > 0 else ""
         bloc = f'<div class="retailers-section"><h3 class="retailers-section__title">{titre}</h3><div class="retailers-list">{"".join(lignes[:5])}</div>{plus}</div>' if lignes else ""
+        if lignes and not prochaines and haut.count('<span class="retailer__name">') >= 3:       # assez de magasins avec du stock : les autres sont repliés
+            bloc = f'<div class="retailers-section"><details><summary>Voir {len(lignes)} autre{"s" if len(lignes) > 1 else ""} magasin{"s" if len(lignes) > 1 else ""} de la sortie</summary><div class="retailers-list">{"".join(lignes)}</div></details></div>'; replies += 1
         s = s[:i] + (haut if en_stock else _COMPARATEUR.sub("", sec[:k] + '<div class="retailers-section">', count=1)[:-len('<div class="retailers-section">')]) + bloc + suite + s[j:]
         s = s.replace("Elle est proposée chez <strong>", "Elle a été proposée chez <strong>", 1)
+        ouverts += vides
         if not en_stock:
             bon = next((z for z in ouverts if len(re.sub(r"https?://[^/]+/(?:fr/?)?", "", z[1])) > 8), None) or (ouverts[0] if ouverts else None)
             if prochaines:
@@ -564,7 +600,7 @@ def magasins_a_jour(racine):
             if "Prochaine vente :" not in s:
                 s = s.replace('<section class="article__retailers"><h2>Où <span>acheter</span></h2>', f'<section class="article__retailers"><h2>Où <span>acheter</span></h2><p style="margin:0 0 1rem"><strong>Prochaine vente : {_en_clair(prochaines[0][0])} chez {prochaines[0][1]}.</strong></p>', 1)
         s = s.replace("</head>", _CSS_FINI + "</head>", 1); open(f, "w", encoding="utf-8").write(s); n += 1
-    print(f"  magasins : {n} fiche(s) mises à jour, {finis} lien(s) mort(s) neutralisé(s), {boutons} bouton(s) sans lien valable retiré(s)")
+    print(f"  magasins : {n} fiche(s) mises à jour, {finis} lien(s) mort(s) neutralisé(s), {boutons} bouton(s) sans lien valable retiré(s), {sans} magasin(s) sans taille au relevé, {replies} liste(s) repliée(s)")
 
 
 def cartes_a_jour(racine):
