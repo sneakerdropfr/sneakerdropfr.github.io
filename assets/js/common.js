@@ -11,6 +11,7 @@ function trackBSTN(product) {
     gtag('event', 'click_bstn', { event_category: 'outbound', event_label: product, value: 1 });
   }
   try {
+    if (localStorage.getItem('cookie-consent') !== 'accepted') return;      // rien n'est gardé sans accord
     var clicks = JSON.parse(localStorage.getItem('sdf_clicks') || '{}');
     clicks[product] = (clicks[product] || 0) + 1;
     localStorage.setItem('sdf_clicks', JSON.stringify(clicks));

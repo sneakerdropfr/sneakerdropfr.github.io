@@ -22,6 +22,11 @@ PAGE_CONFIG = {
     "restocks.html":     {"priority": "0.8", "changefreq": "daily",   "path": "/restocks.html"},
     "en-stock.html":     {"priority": "0.9", "changefreq": "daily",   "path": "/en-stock.html"},
     "code-promo-bstn.html": {"priority": "0.6", "changefreq": "weekly", "path": "/code-promo-bstn.html"},
+    "categories/nike.html": {"priority": "0.8", "changefreq": "daily", "path": "/categories/nike.html"},
+    "categories/jordan.html": {"priority": "0.8", "changefreq": "daily", "path": "/categories/jordan.html"},
+    "categories/adidas.html": {"priority": "0.8", "changefreq": "daily", "path": "/categories/adidas.html"},
+    "categories/new-balance.html": {"priority": "0.8", "changefreq": "daily", "path": "/categories/new-balance.html"},
+    "mentions-legales.html": {"priority": "0.3", "changefreq": "monthly", "path": "/mentions-legales.html"},
     "a-propos.html":     {"priority": "0.4", "changefreq": "monthly", "path": "/a-propos.html"},
 }
 

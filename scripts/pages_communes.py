@@ -36,7 +36,7 @@ IDENTITE = {"@context": "https://schema.org", "@graph": [
      "sameAs": ["https://www.tiktok.com/@sneakerdropfr", "https://www.instagram.com/sneakerdropfr/", "https://t.me/SneakersDropsFR"]},
     {"@type": "WebSite", "@id": "https://sneakerdropfr.fr/#site", "name": "SneakerDropFR", "url": "https://sneakerdropfr.fr/",
      "inLanguage": "fr-FR", "publisher": {"@id": "https://sneakerdropfr.fr/#organisation"}}]}
-LOGOS = ("assets/images/logo.png", "assets/logo.png", "assets/images/og-cover.jpg")
+LOGOS = ("assets/images/logo.png", "assets/logo.png", "assets/apple-touch-icon.png")
 
 def _police(nom, fichier, graisse):
     return (f"@font-face{{font-family:'{nom}';font-weight:{graisse};font-display:swap;src:url(/assets/fonts/{fichier}-{graisse}.woff2) format('woff2')}}")
@@ -854,13 +854,19 @@ def pages_communes(racine):
             if f == "privacy.html" and dp == racine:
                 s = re.sub(r"<p>Google Analytics utilise des cookies pour mesurer l'audience\..*?</p>",
                            "<p>Google Analytics utilise des cookies pour mesurer l'audience. Il n'est chargé qu'après votre accord. "
-                           "Vous pouvez changer d'avis à tout moment avec le lien « Gérer les cookies » en bas de chaque page.</p>", s, count=1, flags=re.S)
+                           "Vous pouvez changer d'avis à tout moment avec le lien « Gérer les cookies » en bas de chaque page. Votre choix est conservé 6 mois, puis la question vous est reposée.</p>", s, count=1, flags=re.S)
                 if polices:
                     s = re.sub(r"\s*<li><strong>Google Fonts</strong>.*?</li>", "", s, count=1, flags=re.S)
             if s != a:
                 open(p, "w", encoding="utf-8").write(s); n["pages"] += 1
     print(f"  pages communes : {n['pages']} page(s), Analytics direct retiré {n['analytics']}, Skimlinks retiré {n['skimlinks']}, "
           f"liens affiliés signalés {n['liens']}, tailles de photos {n['images']}, polices du site {n['polices']}, zones principales {n['zones']}")
+    try:
+        sys.path.insert(0, os.path.join(racine, "scripts"))
+        from finitions import finitions
+        finitions(racine)
+    except Exception as err:
+        print(f"  finitions : non appliquées ({type(err).__name__} {err})")
 
 
 if __name__ == "__main__":
