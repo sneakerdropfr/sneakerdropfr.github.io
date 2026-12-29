@@ -141,22 +141,17 @@ def main():
     print(f"  images : {n} allégée(s) sur {len(files)}, {sum(saved) / 1e6:.1f} Mo gagnés")
 
 
-def sans_scripts():
-    """Mise en ligne seulement : les scripts et notes internes ne sont pas des pages du site (le dépôt, lui, ne change pas)."""
+def nettoyage():
+    """Mise en ligne seulement : retire les fichiers internes. Le script de contrôle est gardé quand l'étape suivante de pages.yml s'en sert."""
     if os.environ.get("GITHUB_ACTIONS") != "true":
         return
-    import shutil
-    n = 0
-    for dp, dns, fns in os.walk(ROOT):
-        dns[:] = [d for d in dns if d not in (".git", ".github", "images", "_site")]
-        for d in [d for d in dns if d in ("tests", "__pycache__")]:
-            shutil.rmtree(os.path.join(dp, d), ignore_errors=True); dns.remove(d)
-        for f in fns:
-            if f.endswith((".py", ".pyc", ".sh", ".md")) or f == "=0":
-                os.remove(os.path.join(dp, f)); n += 1
-    print(f"  fichiers internes non publiés : {n}")
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    from avant_publication import nettoyer
+    with open(os.path.join(ROOT, ".github", "workflows", "pages.yml"), encoding="utf-8") as f:
+        suite = "avant_publication.py" in f.read()
+    print(f"  fichiers internes non publiés : {nettoyer(ROOT, garder=('avant_publication.py',) if suite else ())}")
 
 
 if __name__ == "__main__":
     main()
-    sans_scripts()
+    nettoyage()
