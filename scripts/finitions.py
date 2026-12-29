@@ -36,7 +36,7 @@ def pages(racine, raffles):
             if 'http-equiv="refresh"' in s[:3000] or 'id="sdf-finitions"' in s or "</head>" not in s:
                 continue
             # Image de partage : une seule adresse, qui existe, et toujours complète
-            s = re.sub(r"https://sneakerdropfr\.fr/assets/(?:images/)?og-cover\.(?:webp|jpg)(?:\?v=\d+)?", SITE + "/assets/images/og-cover.jpg?v=3", s)
+            s = re.sub(r"https://sneakerdropfr\.fr/assets/(?:images/)?og-cover\.(?:webp|jpg)(?:\?v=\d+)?", SITE + "/assets/images/og-cover.jpg?v=4", s)
             s = re.sub(r'(<meta[^>]+(?:og:image|twitter:image)"[^>]+content=")/', lambda m: m.group(1) + SITE + "/", s)
             n["partage"] += s != a
             s = s.replace("/assets/images/placeholder.svg", "/placeholder.svg")
