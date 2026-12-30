@@ -925,6 +925,32 @@ DEALS_DESC = ("Soldes BSTN, Snipes et Solebox : les sneakers en promo chez nos m
               "mises à jour chaque jour, avec les prix et les liens directs vers les boutiques officielles.")
 
 
+def deals_cartes(s):
+    """deals.html : écrit les cartes du premier onglet dans la page, au lieu de les attendre du script (le bas de page ne saute plus)."""
+    m = re.search(r"^const BD=(\[.*\]);?\s*$", s, re.M)
+    vide, compteur, appel = '<div class="grid" id="g-bstn"></div>', '<div class="cnt" id="n-bstn"></div>', "\nrdr('bstn');"
+    if not m or any(s.count(x) != 1 for x in (vide, compteur, appel)):
+        return s
+    try:
+        paires = [x for x in json.loads(m.group(1)) if x.get("name") and x.get("url")]
+        if not paires:
+            return s
+        e, cartes = lambda t: escape(str(t or ""), quote=True), []
+        for x in sorted(paires, key=lambda x: (not x.get("date"), x.get("date") or "")):
+            prix, d = x.get("price"), str(x.get("date") or "")
+            prix = "%.2f €" % prix if isinstance(prix, (int, float)) else str(prix or "")
+            cartes.append('<div class="card"><a href="' + e(x["url"]) + '" target="_blank" rel="noopener sponsored">'
+                          + ('<img class="ci" src="' + e(x["img"]) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' if x.get("img") else "")
+                          + '<div class="cb"><div class="cp">' + e(x.get("brand")) + '</div><div class="cn">' + e(x["name"]) + '</div><div class="pr">'
+                          + e(prix.replace(".", ",")) + "</div>" + ('<div class="dt">📅 ' + e(d[:10]) + "</div>" if d and d != "TBD" else "") + "</div></a></div>")
+    except (ValueError, TypeError, AttributeError):
+        return s
+    n = len(cartes)
+    s = s.replace(vide, vide.replace("></div>", ">" + "".join(cartes) + "</div>"))
+    s = s.replace(compteur, compteur.replace("></div>", ">" + str(n) + " paire" + ("s" if n > 1 else "") + "</div>"))
+    return s.replace(appel, "")
+
+
 def deals_meta():
     """deals.html est régénéré chaque jour hors du dépôt : titre, description et canonical réappliqués au déploiement."""
     p = os.path.join(ROOT, "deals.html")
@@ -942,6 +968,7 @@ def deals_meta():
     s = re.sub(r'<link rel="canonical"[^>]*>\s*', "", s)
     s = re.sub(r'<meta property="og:(?:title|description|url)"[^>]*>\s*', "", s)
     s = s.replace("</title>", "</title>\n" + tags, 1)
+    s = deals_cartes(s)
     if s != o:
         open(p, "w", encoding="utf-8").write(s)
         print("  deals.html : titre et description SEO appliqués")
