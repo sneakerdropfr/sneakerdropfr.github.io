@@ -1196,13 +1196,11 @@ def main() -> int:
         if r.get("release_window"):      # mois connu, jour inconnu
             html = html.replace("est officiellement prévue pour le " + r["release_window"], "est annoncée pour " + r["release_window"].lower() + ", sans jour précis,")
         if not is_new and not args.force:
-            # Paire à venir : fiche refaite seulement si sa date ou son prix a changé
-            resume = lambda t: re.findall(r'property="og:description" content="([^"]*)', t)[:1]
             sans_cartes = lambda t: re.sub(r'<section class="related">.*?</section>', "", t, flags=re.S)
             with open(path, encoding="utf-8") as f:
                 avant = f.read()
-                # Paire passée : fiche refaite dès que ses données changent (les cartes « similaires » sont refaites plus tard)
-                if (sans_cartes(avant) == sans_cartes(html) or 'http-equiv="refresh"' in avant[:3000]) if r.get("past") else resume(avant) == resume(html):
+                # Fiche refaite dès que ses données changent : date, prix, magasins, liens (les cartes « similaires » sont refaites plus tard)
+                if sans_cartes(avant) == sans_cartes(html) or 'http-equiv="refresh"' in avant[:3000]:
                     skipped.append(rid)
                     continue
         if args.dry_run:
