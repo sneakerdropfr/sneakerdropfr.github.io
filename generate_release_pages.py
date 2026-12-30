@@ -126,6 +126,9 @@ def format_price(price) -> str:
     if price is None or price == "" or price == "TBD":
         return "TBD"
     s = str(price).strip()
+    m = re.fullmatch(r"(\d+)[.,](\d{1,2})\s*€?", s)      # 199.0 → 199 € ; 159.99€ → 159,99 €
+    if m:
+        return m.group(1) + ("" if int(m.group(2)) == 0 else "," + m.group(2).ljust(2, "0")) + "\u00a0€"
     # Ajouter le symbole € si c'est un nombre sans devise
     if s.replace(".", "").replace(",", "").isdigit():
         return s + "\u00a0€"
@@ -1184,17 +1187,22 @@ def main() -> int:
         fname = f"{rid}.html"
         path = os.path.join(SORTIES_DIR, fname)
         is_new = fname not in existing
-        if not is_new and not args.force and r.get("past"):
+        try:
+            html = render_page(r, all_releases)
+        except Exception as e:      # une paire mal formée ne bloque pas les autres
+            print(f"::warning::fiche non créée : {rid} ({type(e).__name__} {e})")
             skipped.append(rid)
             continue
-        html = render_page(r, all_releases)
         if r.get("release_window"):      # mois connu, jour inconnu
             html = html.replace("est officiellement prévue pour le " + r["release_window"], "est annoncée pour " + r["release_window"].lower() + ", sans jour précis,")
         if not is_new and not args.force:
             # Paire à venir : fiche refaite seulement si sa date ou son prix a changé
             resume = lambda t: re.findall(r'property="og:description" content="([^"]*)', t)[:1]
+            sans_cartes = lambda t: re.sub(r'<section class="related">.*?</section>', "", t, flags=re.S)
             with open(path, encoding="utf-8") as f:
-                if resume(f.read()) == resume(html):
+                avant = f.read()
+                # Paire passée : fiche refaite dès que ses données changent (les cartes « similaires » sont refaites plus tard)
+                if (sans_cartes(avant) == sans_cartes(html) or 'http-equiv="refresh"' in avant[:3000]) if r.get("past") else resume(avant) == resume(html):
                     skipped.append(rid)
                     continue
         if args.dry_run:

@@ -691,8 +691,7 @@ document.addEventListener('DOMContentLoaded', function(){
         if (!r.date || r.date === 'TBD') return true;
         var d = parseDateLocal(r.date);
         if (!d) return true;
-        var todayMidnight = new Date(); todayMidnight.setHours(0,0,0,0);
-        return d >= todayMidnight;
+        return d >= _monday;      // les paires sorties depuis lundi restent jusqu'à dimanche, comme sur l'accueil
       });
       var filtered = notReleased.filter(function(r) { return matchBrand(r, activeFilter); });
       if (window._searchQuery) {

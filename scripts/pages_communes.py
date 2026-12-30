@@ -115,7 +115,7 @@ _SECTION = re.compile(r'<section class="related">.*?</section>', re.S)
 _VIDES = set("x the and of og se sp qs retro low mid high wmns w gs ps td made in usa uk day days for de la le et to with a an "
              "white black grey gray blue red green pink brown sail cream yellow orange purple silver gold navy beige bone olive "
              "university light dark pale core cloud summit triple multi color gum total sport game royal".split())
-_ENFANT = re.compile(r"\b(gs|td|ps|bp|infant|toddler|preschool|kids|grade school|golf|cleat|spike)\b", re.I)
+_ENFANT = re.compile(r"\b(gs|td|ps|bp|infant|toddler|preschool|kids|grade school|golf(?! le fleur)|cleat|spike)\b", re.I)
 NB_CARTES = 6
 
 
@@ -272,13 +272,16 @@ def paires_similaires(racine):
     for a, h in pages.items():
         if not choix[a] or not _SECTION.search(h):
             continue
-        cartes = []
+        cartes, autres = [], []
         for b in sorted(choix[a], key=lambda k: (0 if meme(a, k) else 1 if allie(a, k) else 2, -proche(a, k), k)):
             x = fiches[b]; e = lambda v: html.escape(str(v or ""), quote=True); m = (x.get("brand") or "").strip()
-            cartes.append(f'<a href="/sorties/{b}.html" class="related-card"><div class="related-card__img"><img src="{e(x["image_url"])}" alt="{e(x.get("title"))}" loading="lazy"></div>'
+            (cartes if meme(a, b) or allie(a, b) else autres).append(f'<a href="/sorties/{b}.html" class="related-card"><div class="related-card__img"><img src="{e(x["image_url"])}" alt="{e(x.get("title"))}" loading="lazy"></div>'
                           f'<div class="related-card__body"><div class="related-card__brand">{e("" if m == "Sneaker Files" else m)}</div>'
                           f'<div class="related-card__title">{e(x.get("title"))}</div><div class="related-card__price">{_prix(x.get("price"))}</div></div></a>')
-        s = _SECTION.sub(lambda _: f'<section class="related"><h2>Paires <span>similaires</span></h2><div class="related-grid">{"".join(cartes)}</div></section>', h, count=1)
+        # Même modèle ou même collaboration d'un côté, autres paires de la marque de l'autre
+        bloc = lambda t, c: f'<h2>{t}</h2><div class="related-grid">{"".join(c)}</div>' if c else ""
+        contenu = bloc("Paires <span>similaires</span>", cartes) + bloc("À voir <span>aussi</span>", autres).replace("<h2>", '<h2 style="margin-top:2rem">' if cartes else "<h2>")
+        s = _SECTION.sub(lambda _: f'<section class="related">{contenu}</section>', h, count=1)
         if s != h:
             open(os.path.join(dossier, a + ".html"), "w", encoding="utf-8").write(s)
         n += 1

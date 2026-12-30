@@ -266,7 +266,7 @@
     "release_window": "Spring 2026",
     "colorway": "Peony/Volt Tint/Dusty Cactus/Anthracite",
     "silhouette": "Air Max 95",
-    "year": 2026,
+    "year": 2025,
     "retailers": [
       {
         "name": "BSTN",
@@ -1511,13 +1511,6 @@
         "raffle": false
       },
       {
-        "name": "BSTN",
-        "url": "https://www.awin1.com/cread.php?awinaffid=2855487&awinmid=104979&ued=https%3A%2F%2Fwww.bstn.com%2Ffr%2F",
-        "price": "220€",
-        "resell": false,
-        "raffle": false
-      },
-      {
         "name": "Slam Jam",
         "url": "https://slamjam.com/en-fr/products/adidas-footwear-chavarria-megaride-black-j358897",
         "price": "220€"
@@ -2419,8 +2412,8 @@
     "id": "nike-mind-001-flyknit-hyper-royal",
     "title": "Nike Mind 001 Flyknit Hyper Royal",
     "brand": "Nike",
-    "date": "2026-06-04",
-    "price": 147.0,
+    "date": "2026-06-12",
+    "price": 90,
     "image_url": "/images/IR2175-400.jpg",
     "wtc_url": "https://www.whentocop.fr/drops/nike-mind-001-flyknit-hyper-royal-ir2175-400",
     "buy_url": "https://www.whentocop.fr/drops/nike-mind-001-flyknit-hyper-royal-ir2175-400",
@@ -2464,7 +2457,8 @@
     "restocks": [],
     "colorway": "Bronze Eclipse",
     "year": 2026,
-    "silhouette": "Mind"
+    "silhouette": "Mind",
+    "date_display": "12 juin 2026"
   },
   {
     "id": "lego-x-nike-dunk-low-gs-bright-concord",
@@ -5902,8 +5896,8 @@
     "id": "nike-air-max-95-og-comet-red",
     "title": "Nike Air Max 95 OG Comet Red",
     "brand": "Nike",
-    "date": "2026-05-21",
-    "price": 132.0,
+    "date": "2026-05-22",
+    "price": 190,
     "image_url": "/images/IB7862-100.jpg",
     "wtc_url": "https://www.whentocop.fr/drops/nike-air-max-95-og-big-bubble-comet-red-ib7862-100",
     "buy_url": "",
@@ -5922,7 +5916,8 @@
     "sku": "IB7862-100",
     "colorway": "Comet Red",
     "year": 2026,
-    "silhouette": "Air Max 95"
+    "silhouette": "Air Max 95",
+    "date_display": "22 mai 2026"
   },
   {
     "id": "nike-kobe-air-force-1-low-daybreak-releases-may-2026",
@@ -5987,7 +5982,7 @@
   {
     "id": "cade-cunningham-x-nike-st-charge-detroit-tough-releases-may-",
     "title": "Cade Cunningham x Nike ST Charge “Detroit Tough”",
-    "brand": "Sneaker Files",
+    "brand": "Nike",
     "colorway": "Detroit Tough",
     "date": "2026-05-20",
     "price": null,
@@ -6004,7 +5999,7 @@
   {
     "id": "nike-ja-3-kool-aid-releases-may-2026",
     "title": "Nike Ja 3 “Kool-Aid”",
-    "brand": "Sneaker Files",
+    "brand": "Nike",
     "colorway": "Kool-Aid",
     "date": "2026-05-20",
     "price": 135.0,
@@ -6650,11 +6645,6 @@
     "score": 70,
     "retailers": [
       {
-        "name": "Solebox",
-        "url": "https://www.awin1.com/cread.php?awinaffid=2855487&awinmid=20964&ued=https%3A%2F%2Fwww.solebox.com",
-        "price": "135€"
-      },
-      {
         "name": "END.",
         "url": "https://www.endclothing.com",
         "price": "135€"
@@ -6855,8 +6845,8 @@
     "id": "clot-adidas-samba-espadrille-white-black",
     "title": "CLOT x Adidas Samba Espadrille White Black",
     "brand": "Adidas",
-    "date": "2026-05-02",
-    "price": 138.0,
+    "date": "2026-11-13",
+    "price": 140,
     "image_url": "/images/KJ0274.jpg",
     "wtc_url": "https://www.whentocop.fr/drops/clot-adidas-samba-espadrille-white-black-kj0274",
     "buy_url": "",
@@ -6899,7 +6889,8 @@
     ],
     "colorway": "White Black",
     "year": 2026,
-    "silhouette": "Samba"
+    "silhouette": "Samba",
+    "date_display": "13 novembre 2026"
   },
   {
     "id": "jordan-luka-5-familia-",
@@ -9433,8 +9424,8 @@
     "id": "nocta-x-nike-cryoshot-tiempo-university-gold-black",
     "title": "Nocta X Nike Cryoshot Tiempo University Gold Black",
     "brand": "Nike",
-    "date": "2026-06-15",
-    "price": 134,
+    "date": "2026-07-13",
+    "price": 200,
     "sku": "IM0703-700",
     "image_url": "/images/IM0703-700.webp",
     "wtc_url": "https://www.whentocop.fr/drops/nocta-nike-cryoshot-tiempo-university-gold-black-im0703-700",
@@ -9488,7 +9479,8 @@
     ],
     "silhouette": "Cryoshot",
     "colorway": "University Gold/Black",
-    "year": 2026
+    "year": 2026,
+    "date_display": "13 juillet 2026"
   },
   {
     "id": "off-white-nike-cryoshot-virgil-abloh-archives-2026",
@@ -9587,8 +9579,8 @@
     "id": "new-balance-991v2-mahogany-rose-u991rb2",
     "title": "New Balance 991v2 Mahogany Rose",
     "brand": "New Balance",
-    "date": "2026-06-17",
-    "price": 186,
+    "date": "2026-06-18",
+    "price": 250,
     "sku": "U991RB2",
     "image_url": "/images/U991RB2.jpg",
     "wtc_url": "https://www.whentocop.fr/drops/new-balance-991v2-mahogany-rose-u991rb2",
@@ -9688,7 +9680,8 @@
       }
     ],
     "colorway": "Rose",
-    "year": 2026
+    "year": 2026,
+    "date_display": "18 juin 2026"
   },
   {
     "id": "new-balance-991v2-sea-grass-u991bb2",
@@ -10125,8 +10118,8 @@
     "id": "air-jordan-1-retro-high-og-wmns-workwear",
     "title": "Air Jordan 1 Retro High Og Wmns Workwear",
     "brand": "Jordan Brand",
-    "date": "2026-06-18",
-    "price": 98,
+    "date": "2026-06-19",
+    "price": 180,
     "sku": "FD2596-201",
     "image_url": "/images/FD2596-201.jpg",
     "wtc_url": "https://www.whentocop.fr/drops/air-jordan-1-retro-high-og-wmns-workwear-fd2596-201",
@@ -10197,7 +10190,8 @@
     ],
     "featured": false,
     "silhouette": "Air Jordan 1",
-    "year": 2026
+    "year": 2026,
+    "date_display": "19 juin 2026"
   },
   {
     "id": "nike-total-90-shox-magia-wmns-shy-pink-university-red",
@@ -10376,7 +10370,7 @@
     "title": "New Balance 1890 Wmns Linen Punch Yellow",
     "brand": "New Balance",
     "date": "2026-06-24",
-    "price": 120,
+    "price": 190,
     "sku": "U18901IU",
     "image_url": "/images/U18901IU.jpg",
     "wtc_url": "https://www.whentocop.fr/drops/new-balance-1890-wmns-linen-punch-yellow-u18901iu",
@@ -10776,7 +10770,7 @@
     "id": "nike-air-max-95-big-bubble-7-eleven",
     "title": "Nike Air Max 95 Big Bubble 7-ELEVEN",
     "brand": "Nike",
-    "date": "2026-07-10",
+    "date": "2026-12-04",
     "price": 190,
     "sku": "IR1944-102",
     "image_url": "/images/IR1944-102.jpg",
@@ -10845,7 +10839,8 @@
     ],
     "featured": false,
     "silhouette": "Air Max 95",
-    "year": 2026
+    "year": 2026,
+    "date_display": "4 décembre 2026"
   },
   {
     "id": "new-balance-9060-beige-grey",
@@ -12246,7 +12241,7 @@
     "id": "nike-mind-001-wmns-black-hyper-crimson",
     "title": "Nike Mind 001 WMNS Black Hyper Crimson",
     "brand": "Nike",
-    "date": "2026-06-08",
+    "date": "2026-11-20",
     "price": 90,
     "colorway": "Noir",
     "image_url": "/images/HQ4309-001.jpg",
@@ -12280,7 +12275,8 @@
     "buy_url": "",
     "hype_score": 0,
     "year": 2026,
-    "featured": false
+    "featured": false,
+    "date_display": "20 novembre 2026"
   },
   {
     "id": "new-balance-tf100-new-spruce-black",
@@ -13346,16 +13342,6 @@
     "featured": false,
     "retailers": [
       {
-        "name": "BSTN",
-        "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&p=https%3A%2F%2Fwww.bstn.com%2Ffr",
-        "type": "retail"
-      },
-      {
-        "name": "Snipes",
-        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&p=https%3A%2F%2Fwww.snipes.com%2Ffr-fr",
-        "type": "retail"
-      },
-      {
         "name": "FootDistrict",
         "url": "https://footdistrict.com/fr/products/adidas-originals-zx-8000-ki2293",
         "price": "130€"
@@ -13405,16 +13391,6 @@
     "wtc_url": "https://www.whentocop.fr/drops/adidas-zx-8000-dust-sand-ki2294",
     "featured": false,
     "retailers": [
-      {
-        "name": "BSTN",
-        "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&p=https%3A%2F%2Fwww.bstn.com%2Ffr",
-        "type": "retail"
-      },
-      {
-        "name": "Snipes",
-        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&p=https%3A%2F%2Fwww.snipes.com%2Ffr-fr",
-        "type": "retail"
-      },
       {
         "name": "FootDistrict",
         "url": "https://footdistrict.com/fr/products/adidas-originals-zx-8000-ki2294",
@@ -13491,11 +13467,6 @@
         "type": "retail"
       },
       {
-        "name": "Snipes",
-        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&p=https%3A%2F%2Fwww.snipes.com%2Ffr-fr",
-        "type": "retail"
-      },
-      {
         "name": "Afew",
         "url": "https://en.afew-store.com/products/nike-wmns-total-90-shox-magia-white-metallic-silver-black?variant=53398538780938",
         "price": "150€"
@@ -13538,11 +13509,6 @@
       {
         "name": "BSTN",
         "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fnike-w-t90-shox-magia-wc-ir8176-002-0359578",
-        "type": "retail"
-      },
-      {
-        "name": "Snipes",
-        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&p=https%3A%2F%2Fwww.snipes.com%2Ffr-fr",
         "type": "retail"
       },
       {
@@ -13629,23 +13595,7 @@
     "image_url": "/images/HM6961-001.jpg",
     "wtc_url": "https://www.whentocop.fr/drops/soulgoods-nike-homescape-woven-medium-orewood-brown-hm6961-001",
     "featured": false,
-    "retailers": [
-      {
-        "name": "BSTN",
-        "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&p=https%3A%2F%2Fwww.bstn.com%2Ffr",
-        "type": "retail"
-      },
-      {
-        "name": "Solebox",
-        "url": "https://www.awin1.com/cread.php?awinmid=20964&awinaffid=2855487&p=https%3A%2F%2Fwww.solebox.com%2Ffr",
-        "type": "retail"
-      },
-      {
-        "name": "Snipes",
-        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&p=https%3A%2F%2Fwww.snipes.com%2Ffr-fr",
-        "type": "retail"
-      }
-    ],
+    "retailers": [],
     "colorway": "Brown"
   },
   {
@@ -13706,10 +13656,6 @@
         "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fadidas-hyperboost-ephr-lt-la5997-0355147"
       },
       {
-        "name": "Snipes",
-        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&p=https%3A%2F%2Fwww.snipes.com%2Ffr-fr%2Fc%2Fadidas"
-      },
-      {
         "name": "Adidas",
         "url": "https://www.adidas.fr/chaussure-hyperboost-ephr-lt/LA5997.html",
         "price": "140€"
@@ -13762,10 +13708,6 @@
       {
         "name": "BSTN",
         "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fadidas-hyperboost-ephr-lt-kz8506-0355145"
-      },
-      {
-        "name": "Snipes",
-        "url": "https://www.awin1.com/cread.php?awinmid=122628&awinaffid=2855487&p=https%3A%2F%2Fwww.snipes.com%2Ffr-fr%2Fc%2Fadidas"
       },
       {
         "name": "Adidas",
@@ -16236,11 +16178,11 @@
   },
   {
     "id": "vandythepink-asics-gel-kayano-121-chocolate",
-    "sku": "CHOCOLATE",
+    "sku": "1203B302-200",
     "title": "VANDYTHEPINK x Asics Gel-Kayano 12.1 Chocolate",
     "brand": "ASICS",
-    "date": "2026-08-08",
-    "price": 195,
+    "date": "2026-08-14",
+    "price": 200,
     "year": 2026,
     "featured": false,
     "wtc_url": "https://www.whentocop.fr/drops/vandythepink-asics-gel-kayano-121-chocolate",
@@ -16260,7 +16202,8 @@
       }
     ],
     "past": true,
-    "silhouette": "Asics Gel-Kayano"
+    "silhouette": "Asics Gel-Kayano",
+    "date_display": "14 août 2026"
   },
   {
     "title": "New Balance 1890A Dark Night",
@@ -18838,7 +18781,7 @@
     "title": "Adidas Hyperboost ATR Orange",
     "brand": "Adidas",
     "date": "2026-09-01",
-    "price": 130,
+    "price": 180,
     "image_url": "/images/KI1700.webp",
     "retailers": [
       {
@@ -26000,10 +25943,10 @@
   },
   {
     "id": "nike-air-max-goadome-low-croc-skin-pack-drops-in-october-iv4517-400",
-    "title": "Nike Air Max Goadome Low Croc-Skin Navy",
+    "title": "Nike ACG Air Max Goadome Low Midnight Navy Croc",
     "brand": "Nike",
-    "date": "2026-10-06",
-    "price": 175,
+    "date": "2026-11-11",
+    "price": 185,
     "sku": "IV4517-400",
     "image_url": "/images/IV4517-400.jpg",
     "source": "Sneaker News",
@@ -26013,8 +25956,9 @@
     "year": 2026,
     "slug": "nike-air-max-goadome-low-croc-skin-pack-drops-in-october-iv4517-400",
     "retailers": [],
-    "date_display": "6 octobre 2026",
-    "past": true
+    "date_display": "11 novembre 2026",
+    "past": true,
+    "wtc_url": "https://www.whentocop.fr/drops/nike-air-max-goadome-low-midnight-navy-black-iv4517-400"
   },
   {
     "slug": "salomon-xt-6-protective-castlerock-black-paloma-l45404900",

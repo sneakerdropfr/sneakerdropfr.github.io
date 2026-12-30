@@ -235,7 +235,7 @@
     .then(function(data) {
       var today = new Date(); today.setHours(0,0,0,0);
       var filtered = data.filter(function(r) {
-        return matchBrand(r.brand) && r.date && r.date !== 'TBD';
+        return matchBrand(r.brand) && r.date && r.date !== 'TBD' && new Date(r.date + 'T00:00:00') >= today;
       });
       // Trier par date asc
       filtered.sort(function(a,b) { return a.date.localeCompare(b.date); });
