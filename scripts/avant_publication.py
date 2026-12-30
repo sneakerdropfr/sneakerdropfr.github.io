@@ -65,6 +65,15 @@ def controler(racine):
                 pb.append(f"{nom} : {n} paire(s) seulement")
         except (OSError, ValueError, TypeError):
             pb.append(f"{nom} illisible")
+    try:      # chaque paire à venir doit avoir sa fiche (sinon la création des fiches a échoué)
+        with open(os.path.join(racine, "releases.json"), encoding="utf-8") as h, open(os.path.join(racine, "scripts/fiches_masquees.json"), encoding="utf-8") as m:
+            masquees = set(json.load(m)); vides = [x["id"] for x in json.load(h) if x.get("id") and x["id"] not in masquees and not os.path.exists(os.path.join(racine, "sorties", x["id"] + ".html"))]
+        if len(vides) > 2:
+            pb.append(f"{len(vides)} paires à venir sans fiche : {', '.join(vides[:3])}")
+        elif vides:
+            print(f"::warning::sans fiche : {', '.join(vides)}")
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
     for nom in ("index.html", "sitemap.xml", "robots.txt", "CNAME", "scripts/fiches_masquees.json"):
         if not os.path.exists(os.path.join(racine, nom)):
             pb.append(f"{nom} absent")

@@ -4,7 +4,7 @@
   var B=['stockx','goat','limited resell','klekt','restocks','laced','stadium goods','flight club','alias','bump','geturbrick'];
   var M=null;
   function mask(){ if(!M) M=F.call(window,'/scripts/fiches_masquees.json?t='+Date.now()).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}); return M; }
-  function bad(r){ if(!r||typeof r!=='object') return false; var t=(String(r.name||'')+' '+String(r.url||'')).toLowerCase(); for(var i=0;i<B.length;i++){ if(t.indexOf(B[i])>=0) return true; } return false; }
+  function bad(r){ if(!r||typeof r!=='object') return false; var u=String(r.url||''); try{ u=decodeURIComponent(decodeURIComponent(u)); }catch(e){} var t=(String(r.name||'')+' '+(u.match(/https?:\/\/[^\/?#&]+/g)||[]).join(' ')).toLowerCase(); for(var i=0;i<B.length;i++){ if(t.indexOf(B[i])>=0) return true; } return false; }
   function num(v){ var n=parseFloat(String(v==null?'':v).replace(',','.').replace(/[^0-9.]/g,'')); return isNaN(n)?0:n; }
   function incomplete(e){
     if(e.retailers&&e.retailers.length) return false;
@@ -36,7 +36,9 @@
         if(v&&typeof v==='object'&&!Array.isArray(v)&&v.id){
           if(Array.isArray(v.retailers)&&v.retailers.length){
             var k=v.retailers.filter(function(r){return !bad(r);});
-            if(k.length!==v.retailers.length){ if(!k.length) continue; v=Object.assign({},v,{retailers:k}); }
+            k=k.map(function(r){ return r&&/["<>\s]/.test(r.url||'')?Object.assign({},r,{url:r.url.replace(/["<>\s]/g,encodeURIComponent)}):r; });
+            if(!k.length) continue;
+            v=Object.assign({},v,{retailers:k});
           }
           if(ms.indexOf(v.id)>=0||incomplete(v)) continue;
         }
@@ -48,10 +50,21 @@
     if(x&&typeof x==='object'){ var y={}; for(var key in x){ y[key]=clean(x[key],ms); } return y; }
     return x;
   }
+  /* Données lues sur GitHub : si GitHub est en panne, bloqué ou trop lent, on lit la copie du site */
+  function lire(ctx,args,s){
+    var m=s.match(/^https:\/\/raw\.githubusercontent\.com\/sneakerdropfr\/sneakerdropfr\.github\.io\/main\/([\w-]+\.json)/);
+    if(!m) return F.apply(ctx,args);
+    var secours=function(){ return F.call(window,'/'+m[1]+'?t='+Date.now()); };
+    return new Promise(function(ok,ko){
+      var fini=false, fin=function(p){ if(!fini){ fini=true; p.then(ok,ko); } };
+      var h=setTimeout(function(){ fin(secours()); },6000);
+      F.apply(ctx,args).then(function(r){ clearTimeout(h); fin(r.ok?Promise.resolve(r):secours()); },function(){ clearTimeout(h); fin(secours()); });
+    });
+  }
   window.fetch=function(u){
     var s=String(u&&u.url?u.url:u);
     if(!/(releases|releases_past|weekly_data|bstn_upcoming)\.json/.test(s)) return F.apply(this,arguments);
-    return Promise.all([F.apply(this,arguments),mask()]).then(function(a){
+    return Promise.all([lire(this,arguments,s),mask()]).then(function(a){
       var r=a[0]; if(!r.ok) return r;
       return r.clone().json().then(function(j){
         return new Response(JSON.stringify(clean(j,a[1]||[])),{status:200,headers:{'Content-Type':'application/json'}});
