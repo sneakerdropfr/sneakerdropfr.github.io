@@ -314,6 +314,11 @@
         "name": "Footshop",
         "url": "https://www.footshop.eu/en/women-s-sneakers/597634-nike-moon-shoe-black-black-linen-gum-dark-brown.html?size=35",
         "price": "120€"
+      },
+      {
+        "name": "Nike",
+        "url": "https://www.nike.com/fr/t/chaussure-nike-moon-shoe-pour-femme-aCz9uqrJ/JU4302-001",
+        "price": "120€"
       }
     ],
     "colorway": "Black"
@@ -373,6 +378,11 @@
       {
         "name": "Asics",
         "url": "https://www.asics.com/fr/fr-fr/gel-kayano-14/p/1203B248-001.html?size=14&amp%3Bwidth=Standard",
+        "price": "180€"
+      },
+      {
+        "name": "FOOTDISTRICT",
+        "url": "https://footdistrict.com/fr/products/asics-gel-kayano-14-1203b248-001",
         "price": "180€"
       }
     ],
@@ -465,6 +475,11 @@
       {
         "name": "43einhalb",
         "url": "https://www.43einhalb.com/fr/p/asics-sportstyle-gel-ds-trainer-sp-dark-truffle-pink-sand-1537088",
+        "price": "120€"
+      },
+      {
+        "name": "FOOTDISTRICT",
+        "url": "https://footdistrict.com/fr/products/asics-gel-ds-trainer-sp-1203b482-020",
         "price": "120€"
       }
     ],
@@ -681,6 +696,16 @@
       {
         "name": "Size?",
         "url": "https://www.sizeofficial.fr/products/19792870?variant=55167134269763",
+        "price": "150€"
+      },
+      {
+        "name": "Adidas",
+        "url": "https://www.adidas.fr/chaussure-bw-trainer/LB5509.html",
+        "price": "150€"
+      },
+      {
+        "name": "HHV",
+        "url": "https://www.hhv.de/clothing/artikel/adidas-bw-trainer-core-black-core-black-gum-3-1462264",
         "price": "150€"
       }
     ],
