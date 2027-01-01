@@ -1008,7 +1008,11 @@ function escapeHtml(t) { return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;
       var in7 = new Date(now); in7.setDate(now.getDate() + 7);
       var dated = (list || []).filter(function(r){ return /^\d{4}-\d{2}-\d{2}$/.test(r.date || '') && r.date >= today; });
       var pick = function(max){ return dated.filter(function(r){ return r.date <= max; }).sort(function(a, b){ return topPickScore(b) - topPickScore(a); })[0]; };
-      return pick(iso(sun)) || pick(iso(in7)) || null;
+      var p = pick(iso(sun)) || pick(iso(in7)); if (p) return p;
+      // Aucune sortie dans les 7 jours : meilleure paire récente encore en stock, sinon la prochaine sortie
+      var il14 = new Date(now); il14.setDate(now.getDate() - 14);
+      var recentes = (list || []).filter(function(r){ return /^\d{4}-\d{2}-\d{2}$/.test(r.date || '') && r.date < today && r.date >= iso(il14) && sdfStock(r.id); });
+      return recentes.sort(function(a, b){ return topPickScore(b) - topPickScore(a); })[0] || sortByDate(dated)[0] || null;
     }
     function sortByScore(arr) {
       return arr.slice().sort(function(a, b) { return getScore(b) - getScore(a); });
@@ -1089,9 +1093,9 @@ function escapeHtml(t) { return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;
       if (!r || !topPickCard) return;
       var released = isReleased(r.date);
       var img = r.image_url ? '<img src="' + r.image_url + '" alt="' + r.title + '" class="top-pick__img" loading="lazy" onerror="this.style.display=\'none\'">' : '';
-      var alertDiv = released
+      var alertDiv = released || sdfStock(r.id)
         ? '<div class="top-pick__alert' + (sdfStock(r.id) ? ' drop-card__stock--ok">' + sdfStockTexte(r.id) : ' drop-card__stock--neutre">Déjà sortie : vérifie les tailles chez les magasins') + '</div>'
-        : '<div class="top-pick__alert top-pick__alert--upcoming">📅 Drop le ' + formatDate(r.date) + ' — Active ton alerte maintenant</div>';
+        : '<div class="top-pick__alert top-pick__alert--upcoming">📅 ' + (isToday(r.date) ? 'Sort aujourd\'hui : vérifie les tailles chez les magasins' : 'Drop le ' + formatDate(r.date) + ' — Active ton alerte maintenant') + '</div>';
       topPickCard.innerHTML =
         '<div class="top-pick__tag">🔥 Top Pick de la semaine</div>' +
         '<div class="top-pick__img-wrap">' + img + '</div>' +
