@@ -543,6 +543,15 @@ function escapeHtml(t) { return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;
 </script>
 
   <div class="urgency-bar" id="urgency-bar"><a href="/en-stock.html" style="color:inherit;text-decoration:none">👟 Trouve ta taille parmi les paires encore en stock →</a></div>
+  <script>/* voeux 2027 : du 1er au 3 janvier, heure de Paris */
+  (function(){try{
+    var j=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    var a=document.querySelector('#urgency-bar a');
+    if(!a||j<'2027-01-01'||j>'2027-01-03')return;
+    a.textContent=j==='2027-01-01'?'🎉 Bonne année 2027 ! Voir les sorties du jour →':'🎉 Bonne année 2027 ! Merci de suivre SneakerDropFR';
+    a.setAttribute('href','#drops-semaine');
+  }catch(e){}})();
+  </script>
 
   <!-- ═══ HEADER ═══ -->
   <header class="header">
