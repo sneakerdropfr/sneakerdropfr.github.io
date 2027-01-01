@@ -184,6 +184,16 @@
         "name": "Slam Jam",
         "url": "https://slamjam.com/en-fr/products/new-balance-footwear-u204l3mj-beige-j373627",
         "price": "130€"
+      },
+      {
+        "name": "New Balance",
+        "url": "https://www.newbalance.fr/pd/204l/U204LV1_LI-FTW-888641.html?dwvar_U204LV1__LI-FTW-888641_style=U204L3MJ",
+        "price": "130€"
+      },
+      {
+        "name": "HHV",
+        "url": "https://www.hhv.de/clothing/artikel/new-balance-u204l-turtledove-sea-salt-1445773",
+        "price": "130€"
       }
     ]
   },
@@ -204,6 +214,11 @@
       {
         "name": "BSTN",
         "url": "https://www.awin1.com/cread.php?awinmid=104979&awinaffid=2855487&clickref=U9837DI&ued=https%3A%2F%2Fwww.bstn.com%2Feu_fr%2Fp%2Fnew-balance-983-u9837di-0365832",
+        "price": "190€"
+      },
+      {
+        "name": "New Balance",
+        "url": "https://www.newbalance.fr/pd/983/U983V1_LI-FTW-870441.html?dwvar_U983V1__LI-FTW-870441_style=U9837DI",
         "price": "190€"
       }
     ],
@@ -256,6 +271,16 @@
       {
         "name": "SNS",
         "url": "https://www.sneakersnstuff.com/products/adidas-bw-trainer-lb5508?variant=56478517330261",
+        "price": "150€"
+      },
+      {
+        "name": "Adidas",
+        "url": "https://www.adidas.fr/chaussure-bw-trainer/LB5508.html",
+        "price": "150€"
+      },
+      {
+        "name": "HHV",
+        "url": "https://www.hhv.de/clothing/artikel/adidas-bw-trainer-off-white-off-white-gum-3-1462263",
         "price": "150€"
       }
     ],
@@ -311,6 +336,11 @@
         "name": "Afew",
         "url": "https://en.afew-store.com/products/asics-gel-kayano-20-anthracite-pebble",
         "price": "170€"
+      },
+      {
+        "name": "Asics",
+        "url": "https://www.asics.com/fr/fr-fr/gel-kayano-20/p/1203A388-030.html?size=14&amp%3Bwidth=Standard",
+        "price": "170€"
       }
     ],
     "silhouette": "Asics Gel-Kayano",
@@ -338,6 +368,11 @@
       {
         "name": "43einhalb",
         "url": "https://www.43einhalb.com/fr/p/asics-sportstyle-gel-kayano-14-black-dusted-brown-1537010",
+        "price": "180€"
+      },
+      {
+        "name": "Asics",
+        "url": "https://www.asics.com/fr/fr-fr/gel-kayano-14/p/1203B248-001.html?size=14&amp%3Bwidth=Standard",
         "price": "180€"
       }
     ],
@@ -399,6 +434,11 @@
         "name": "FOOTDISTRICT",
         "url": "https://footdistrict.com/fr/products/asics-gel-nyc-1203a383-030",
         "price": "150€"
+      },
+      {
+        "name": "Asics",
+        "url": "https://www.asics.com/fr/fr-fr/gel-nyc/p/1203A383-030.html?size=14&amp%3Bwidth=Standard",
+        "price": "150€"
       }
     ],
     "colorway": "Anthracite/Fog"
@@ -453,6 +493,11 @@
         "name": "43einhalb",
         "url": "https://www.43einhalb.com/fr/p/asics-sportstyle-gel-kayano-14-linen-stone-1537049",
         "price": "180€"
+      },
+      {
+        "name": "Asics",
+        "url": "https://www.asics.com/fr/fr-fr/gel-kayano-14/p/1203B248-020.html?size=14&amp%3Bwidth=Standard",
+        "price": "180€"
       }
     ],
     "silhouette": "Asics Gel-Kayano",
@@ -480,6 +525,11 @@
       {
         "name": "FOOTDISTRICT",
         "url": "https://footdistrict.com/fr/products/asics-gel-kayano-14-1203b248-100",
+        "price": "180€"
+      },
+      {
+        "name": "Asics",
+        "url": "https://www.asics.com/fr/fr-fr/gel-kayano-14/p/1203B248-100.html?size=14&amp%3Bwidth=Standard",
         "price": "180€"
       }
     ],
@@ -681,6 +731,11 @@
       {
         "name": "FootDistrict",
         "url": "https://footdistrict.com/fr/products/asics-gel-nyc-2-0-1203b236-001",
+        "price": "160€"
+      },
+      {
+        "name": "Asics",
+        "url": "https://www.asics.com/fr/fr-fr/gel-nyc-2.0/p/1203B236-001.html?size=14&amp%3Bwidth=Standard",
         "price": "160€"
       }
     ],
