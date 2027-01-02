@@ -146,7 +146,50 @@ def marques(racine):
     return fait
 
 
+# Guides du blog proposés en bas des fiches : (adresse, titre, mots qui le rendent pertinent ; vide = toutes les paires)
+GUIDES = (("travis-scott-jordan-histoire-collab", "Travis Scott x Jordan : l'histoire d'une collaboration", ("travis scott",)),
+          ("air-jordan-1-guide-achat-2026", "Air Jordan 1 : le guide d'achat complet", ("jordan",)),
+          ("new-balance-550-pourquoi-tout-le-monde-en-veut", "New Balance 550 : l'histoire de son grand retour", ("new balance",)),
+          ("histoire-adidas-samba-pourquoi-si-populaire", "L'histoire de l'Adidas Samba", ("adidas",)),
+          ("comment-ne-pas-rater-un-drop-nike-2026", "Comment ne pas rater un drop Nike", ("nike", "jordan")),
+          ("comment-authentifier-sneakers-fake-vs-real", "Comment authentifier une paire de sneakers", ()),
+          ("comment-suivre-drops-sneakers-temps-reel", "Comment suivre les drops en temps réel", ()),
+          ("guide-complet-raffles-sneakers-2026", "Raffles sneakers : le guide complet", ()),
+          ("meilleurs-sites-acheter-sneakers-france", "Où acheter ses sneakers en France", ()),
+          ("glossaire-sneakers-termes-a-connaitre", "Glossaire : tous les termes à connaître", ()))
+
+
+def guides(racine):
+    """Trois guides du blog en bas de chaque fiche : un ou deux sur la marque, puis des guides généraux qui tournent d'une fiche à l'autre."""
+    la = [g for g in GUIDES if os.path.exists(os.path.join(racine, "blog", g[0] + ".html"))]; n = 0
+    gen = [g for g in la if not g[2]]; d = os.path.join(racine, "sorties")
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".html"):
+            continue
+        p = os.path.join(d, f)
+        with open(p, encoding="utf-8") as h:
+            s = h.read()
+        if s.count('<div class="article__cta">') != 1 or 'id="sdf-guides"' in s:
+            continue
+        m = re.search(r'class="article__brand"[^>]*>([^<]*)<', s); t = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+        mots = ((m.group(1) if m else "") + " " + (t.group(1) if t else f.replace("-", " "))).lower()
+        choix = [g for g in la if g[2] and any(k in mots for k in g[2])][:2]; i = sum(map(ord, f))
+        choix += [gen[(i + k) % len(gen)] for k in range(min(3 - len(choix), len(gen)))] if gen else []
+        if not choix:
+            continue
+        bloc = ('<section id="sdf-guides" style="margin:2.5rem 0"><h2 style="font-family:var(--font-display);font-size:1.8rem;text-transform:uppercase;margin-bottom:1rem">À lire sur le blog</h2>'
+                '<div style="display:grid;gap:.6rem">' + "".join(f'<a href="/blog/{a}.html" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;padding:.6rem 1.1rem;'
+                f'border:1px solid var(--border);border-radius:10px;color:var(--text);text-decoration:none;font-weight:600">{html.escape(b, quote=False)}<span aria-hidden="true">→</span></a>' for a, b, _ in choix) + "</div></section>\n      ")
+        with open(p, "w", encoding="utf-8") as h:
+            h.write(s.replace('<div class="article__cta">', bloc + '<div class="article__cta">', 1)); n += 1
+    return n
+
+
 def finitions(racine):
+    try:
+        print(f"  guides du blog : {guides(racine)} fiches")
+    except Exception as err:
+        print(f"  guides du blog : non ajoutés ({type(err).__name__} {err})")
     try:
         m = marques(racine)
     except Exception as err:
