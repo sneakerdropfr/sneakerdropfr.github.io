@@ -11,7 +11,7 @@ TODAY = date.today().isoformat()
 
 # Vraie date de modification de chaque page. L'empreinte de son contenu est gardée à côté de la date, en commentaire (<!-- v:... -->) :
 # même empreinte = même date ; empreinte différente = page modifiée aujourd'hui. Google peut ainsi repérer les pages à relire.
-FICHES_REFAITES = "2026-12-30"      # dernière modification de toutes les fiches (présentation). À changer seulement si elles changent vraiment toutes.
+FICHES_REFAITES = "2027-01-02"      # dernière modification de toutes les fiches (02/01 : guides du blog). Aucune fiche n'a une date plus ancienne. À changer seulement si elles changent vraiment toutes.
 MODIFIEES_DEPUIS = {"adidas-bw-trainer-core-black-gum-lb5509": "2027-01-01", "adidas-bw-trainer-off-white-gum-lb5508": "2027-01-01", "asics-gel-ds-trainer-sp-wmns-dark-truffle-pink-sand-1203b482-020": "2027-01-01", "asics-gel-kayano-14-black-dusted-brown-1203b248-001": "2027-01-01", "asics-gel-kayano-14-linen-stone-1203b248-020": "2027-01-01", "asics-gel-kayano-14-white-black-1203b248-100": "2027-01-01", "asics-gel-kayano-20-anthracite-pebble-1203a388-030": "2027-01-01", "asics-gel-nyc-2-0-black-graphite-grey-1203b236-001": "2027-01-01", "asics-gel-nyc-anthracite-fog-1203a383-030": "2027-01-01", "new-balance-204l-turtledove-sea-salt-u204l3mj": "2027-01-01", "new-balance-983-bright-sky-u9837di": "2027-01-01", "nike-air-max-goadome-low-sp-smoke-grey-iq0641-002": "2026-12-31", "nike-moon-shoe-wmns-black-linen-ju4302-001": "2027-01-01", "perks-and-mini-asics-gel-stratus-mc-black-black-1203b168-002": "2026-12-31"}
 CHAQUE_JOUR = {"index.html", "restocks.html", "en-stock.html", "deals.html", "bstn-deals.html", "bstn-promos.html"}      # contenu renouvelé chaque jour
 
@@ -48,13 +48,13 @@ def derniere_modif(f):
         return ""
 
 
-def dates(loc, contenu, depart):
+def dates(loc, contenu, depart, mini=""):
     """Date et empreinte. « depart » : date utilisée la première fois, tant qu'aucune empreinte n'existe."""
     v = hashlib.sha1(contenu.encode("utf-8")).hexdigest()[:10]
     d, w = AVANT.get(loc, ("", None))
     if w:
-        return {"lastmod": d if w == v else TODAY, "v": v}
-    return {"lastmod": min((depart if d else "") or TODAY, TODAY), "v": v}
+        return {"lastmod": min(max(d, mini), TODAY) if w == v else TODAY, "v": v}
+    return {"lastmod": min(max((depart if d else "") or TODAY, mini), TODAY), "v": v}
 
 
 def fiches_de(f):
@@ -133,7 +133,7 @@ for fpath in sorted(glob.glob("sorties/*.html")):
     loc = f"{BASE_URL}/sorties/{slug}.html"
     urls.append({
         "loc": loc,
-        **dates(loc, FICHES[slug][1] if slug in FICHES else texte(fpath), MODIFIEES_DEPUIS.get(slug, FICHES_REFAITES)),
+        **dates(loc, FICHES[slug][1] if slug in FICHES else texte(fpath), MODIFIEES_DEPUIS.get(slug, FICHES_REFAITES), FICHES_REFAITES),
         "changefreq": "monthly",
         "priority": "0.6"
     })
